@@ -1,0 +1,72 @@
+kind,name,aliases,wikidata,dbpedia,relation,checked
+org,OpenAI,,Q21708200,OpenAI,sameAs,proposal 2026-12-09
+org,Google DeepMind,,Q15733006,Google_DeepMind,sameAs,proposal 2026-12-09
+org,Meta AI,,Q112114913,Meta_AI,sameAs,proposal 2026-12-09
+org,Anthropic,,Q116758847,Anthropic,sameAs,proposal 2026-12-09
+org,DeepSeek,,Q131577453,DeepSeek,sameAs,proposal 2026-12-09
+org,Alibaba,Alibaba Group,Q1359568,Alibaba_Group,sameAs,proposal 2026-12-09
+org,Mistral AI,,Q119718658,Mistral_AI,sameAs,proposal 2026-12-09
+org,NVIDIA,Nvidia,Q182477,Nvidia,sameAs,proposal 2026-12-09
+org,Google,,Q95,Google,sameAs,wikidata label checked 2026-12-16
+org,AMD,Advanced Micro Devices,Q128896,AMD,sameAs,wikidata label checked 2026-12-16
+org,Intel,,Q248,Intel,sameAs,wikidata label checked 2026-12-16
+org,Huawei,,Q160120,Huawei,sameAs,wikidata label checked 2026-12-16
+hardware,NVIDIA H100,,Q125348558,,sameAs,proposal 2026-12-09
+model,GPT-4,,Q116709136,GPT-4,sameAs,proposal 2026-12-09
+model,Llama 3.1-405B,,Q125522232,Llama_(language_model),closeMatch,proposal 2026-12-09 (family item)
+model,Llama 3.1-70B,,Q125522232,Llama_(language_model),closeMatch,proposal 2026-12-09 (family item)
+model,Llama 3.1-8B,,Q125522232,Llama_(language_model),closeMatch,proposal 2026-12-09 (family item)
+country,United States,,Q30,United_States,sameAs,proposal 2026-12-09
+country,China,,Q148,China,sameAs,proposal 2026-12-09
+country,United Kingdom,,Q145,United_Kingdom,sameAs,wikidata label checked 2026-12-16
+country,France,,Q142,France,sameAs,wikidata label checked 2026-12-16
+country,Canada,,Q16,Canada,sameAs,wikidata label checked 2026-12-16
+country,Germany,,Q183,Germany,sameAs,wikidata label checked 2026-12-16
+country,Israel,,Q801,Israel,sameAs,wikidata label checked 2026-12-16
+country,Japan,,Q17,Japan,sameAs,wikidata label checked 2026-12-16
+country,South Korea,,Q884,South_Korea,sameAs,wikidata label checked 2026-12-16
+country,United Arab Emirates,,Q878,United_Arab_Emirates,sameAs,wikidata label checked 2026-12-16
+country,Singapore,,Q334,Singapore,sameAs,wikidata label checked 2026-12-16
+country,India,,Q668,India,sameAs,wikidata label checked 2026-12-16
+country,Switzerland,,Q39,Switzerland,sameAs,wikidata label checked 2026-12-16
+country,Netherlands,,Q55,Netherlands,sameAs,wikidata label checked 2026-12-16
+country,Russia,,Q159,Russia,sameAs,wikidata label checked 2026-12-16
+country,Taiwan,,Q865,Taiwan,sameAs,wikidata label checked 2026-12-16
+country,Hong Kong,,Q8646,Hong_Kong,sameAs,wikidata label checked 2026-12-16
+country,Finland,,Q33,Finland,sameAs,wikidata label checked 2026-12-16
+country,Sweden,,Q34,Sweden,sameAs,wikidata label checked 2026-12-16
+country,Italy,,Q38,Italy,sameAs,wikidata label checked 2026-12-16
+country,Spain,,Q29,Spain,sameAs,wikidata label checked 2026-12-16
+country,Australia,,Q408,Australia,sameAs,wikidata label checked 2026-12-16
+country,Saudi Arabia,,Q851,Saudi_Arabia,sameAs,wikidata label checked 2026-12-16
+country,Denmark,,Q35,Denmark,sameAs,wikidata label checked 2026-12-16
+country,Belgium,,Q31,Belgium,sameAs,wikidata label checked 2026-12-16
+country,Austria,,Q40,Austria,sameAs,wikidata label checked 2026-12-16
+country,Poland,,Q36,Poland,sameAs,wikidata label checked 2026-12-16
+country,Ireland,,Q27,Republic_of_Ireland,sameAs,wikidata label checked 2026-12-16
+country,Brazil,,Q155,Brazil,sameAs,wikidata label checked 2026-12-16
+country,Norway,,Q20,Norway,sameAs,wikidata label checked 2026-12-16
+country,Vietnam,,Q881,Vietnam,sameAs,wikidata label checked 2026-12-16
+country,Iran,,Q794,Iran,sameAs,wikidata label checked 2026-12-16
+country,Turkey,,Q43,Turkey,sameAs,wikidata label checked 2026-12-16
+country,Pakistan,,Q843,Pakistan,sameAs,wikidata label checked 2026-12-16
+country,Qatar,,Q846,Qatar,sameAs,wikidata label checked 2026-12-16
+country,Luxembourg,,Q32,Luxembourg,sameAs,wikidata label checked 2026-12-16
+country,Greece,,Q41,Greece,sameAs,wikidata label checked 2026-12-16
+country,Portugal,,Q45,Portugal,sameAs,wikidata label checked 2026-12-16
+country,New Zealand,,Q664,New_Zealand,sameAs,wikidata label checked 2026-12-16
+country,Czech Republic,Czechia,Q213,Czech_Republic,sameAs,wikidata label checked 2026-12-16
+country,Hungary,,Q28,Hungary,sameAs,wikidata label checked 2026-12-16
+country,Argentina,,Q414,Argentina,sameAs,wikidata label checked 2026-12-16
+country,Malaysia,,Q833,Malaysia,sameAs,wikidata label checked 2026-12-16
+country,Croatia,,Q224,Croatia,sameAs,wikidata label checked 2026-12-16
+org,Amazon,,Q3884,Amazon_(company),sameAs,wikidata label checked 2026-12-16
+org,Microsoft,,Q2283,Microsoft,sameAs,wikidata label checked 2026-12-16
+org,xAI,,Q120599684,,sameAs,wbsearchentities 2026-12-16 (alias xAI Corp.)
+org,ByteDance,,Q55606242,ByteDance,sameAs,wbsearchentities 2026-12-16
+org,Cursor,Anysphere,Q135683783,,sameAs,wbsearchentities 2026-12-16 (Anysphere Inc.)
+org,Inflection AI,,Q113270365,,sameAs,wbsearchentities 2026-12-16
+org,Thinking Machines,Thinking Machines Lab,Q132532850,,sameAs,wbsearchentities 2026-12-16
+org,Moonshot,Moonshot AI,Q130270266,,sameAs,wbsearchentities 2026-12-16
+org,Meituan Inc,Meituan,Q15907772,Meituan,sameAs,wbsearchentities 2026-12-16
+org,Saudi Aramco,,Q679322,Saudi_Aramco,sameAs,wbsearchentities 2026-12-16

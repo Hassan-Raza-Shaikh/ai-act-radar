@@ -40,6 +40,48 @@ def _neighbours(x: str) -> list[tuple[str, str, str, str]]:
     return out
 
 
+# What a hop costs when picking the route to show. Following a link forwards (model to lab,
+# lab to country, model to chip) is cheap. Going backwards from a shared chip, access level
+# or regulation to some other model is a detour that says little, so it costs more. All
+# routes still have to fit within the hop limit.
+BACK_COST = {"trainedOn": 3.0, "hasAccessLevel": 4.0, "subjectTo": 2.5,
+             "developedBy": 1.5, "basedIn": 1.5, "manufacturedBy": 1.5}
+
+
+def _cost(x: str, s: str, p: str) -> float:
+    forward = s == x
+    return 1.0 if forward else BACK_COST.get(_short(p), 1.0)
+
+
+def _best_route(a: str, b: str, max_hops: int, allowed: set[str]):
+    """Cheapest route from a to b with at most max_hops links, over the nodes the search reached."""
+    best = {a: (0.0, None, None)}          # node -> (cost, previous node, edge)
+    layers = [best]
+    for _ in range(max_hops):
+        nxt = dict(layers[-1])
+        for x, (c, _, _) in layers[-1].items():
+            for _, y, s, p in _neighbours(x):
+                if y not in allowed:
+                    continue
+                cy = c + _cost(x, s, p)
+                if y not in nxt or cy < nxt[y][0] - 1e-9:
+                    nxt[y] = (cy, x, (s, p, y if s == x else x))
+        layers.append(nxt)
+    # walk back through the layers to rebuild the route
+    edges, nodes, cur = [], [b], b
+    for L in range(max_hops, 0, -1):
+        if cur == a:
+            break
+        c, prev, edge = layers[L][cur]
+        if prev is None:
+            continue
+        edges.append(edge)
+        nodes.append(prev)
+        cur = prev
+    edges.reverse(); nodes.reverse()
+    return edges, nodes
+
+
 def path(a: str, b: str, max_hops: int = MAX_HOPS) -> dict:
     """Breadth-first search from a to b, as animation steps."""
     parent: dict[str, tuple[str, tuple[str, str, str]]] = {a: ("", ("", "", ""))}
@@ -60,18 +102,7 @@ def path(a: str, b: str, max_hops: int = MAX_HOPS) -> dict:
         layers.append({"hop": hop, "explored": explored, "new": nxt})
         frontier = nxt
 
-    path_edges: list[tuple[str, str, str]] = []
-    path_nodes: list[str] = []
-    if found:
-        cur = b
-        while cur != a:
-            prev, edge = parent[cur]
-            path_edges.append(edge)
-            path_nodes.append(cur)
-            cur = prev
-        path_nodes.append(a)
-        path_nodes.reverse()
-        path_edges.reverse()
+    path_edges, path_nodes = _best_route(a, b, max_hops, set(parent)) if found else ([], [])
     on_path = set(path_edges)
 
     draw: list[tuple[str, str, str]] = list(path_edges)
@@ -99,10 +130,10 @@ def path(a: str, b: str, max_hops: int = MAX_HOPS) -> dict:
         result = {"found": True, "hops": hops, "text": chain}
     else:
         reached = len(parent) - 1
-        steps.append({"text": f"No path within {max_hops} hops. The search reached {reached} nodes "
+        steps.append({"text": f"No path within {max_hops} hop{'s' if max_hops != 1 else ''}. The search reached {reached} nodes "
                               f"without meeting {names.get(b, b)}.", "status": "fail", "nodes": [a, b], "edges": [],
                       "final": True})
-        result = {"found": False, "hops": None, "text": f"No path within {max_hops} hops"}
+        result = {"found": False, "hops": None, "text": f"No path within {max_hops} hop{'s' if max_hops != 1 else ''}"}
     return {"graph": graph, "steps": steps, "result": result,
             "query": _path_sparql(a, b, len(path_edges) if found else max_hops)}
 

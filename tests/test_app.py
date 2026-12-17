@@ -113,3 +113,15 @@ def test_checker_chip_family_and_generic_developer():
     assert checker._chip("A100") == checker._chip("NVIDIA A100 SXM4 80 GB")
     devs = [c for c in checker.extract_rules("It was developed by AI researchers.") if c.kind == "developer"]
     assert devs == []
+
+
+
+def test_trace_path_wording(client):
+    miss = client.get(f"/api/trace/path?a={M}alpha-tune-2&b=http://example.org/ara/country/germany&hops=1").json()
+    assert "1 hops" not in miss["steps"][-1]["text"] and "1 hops" not in miss["result"]["text"]
+
+
+def test_route_prefers_forward_links():
+    from app import trace
+    # a forward hop is cheaper than stepping back from a shared chip to another model
+    assert trace._cost("m", "m", trace.O + "trainedOn") < trace._cost("chip", "other", trace.O + "trainedOn")

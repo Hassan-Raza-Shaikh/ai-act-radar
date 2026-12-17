@@ -6,12 +6,13 @@
 <title>Graph · AI Act Radar</title>
 <script src="/static/vis-network/vis-network.min.js"></script>
 <style>
+@font-face{font-family:"Inter";src:url(/static/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --ink:#1b2230; --panel:#222b3b; --panel-2:#2a3446; --rule:#34405560;
-  --paper:#ece7dc; --muted:#94a0b4; --faint:#5d6a80;
-  --trace:#f2b544; --found:#5ee0b0; --fail:#ef5b5b; --unknown:#9aa6bd;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --ink:#fbfcfd; --panel:#f4f6f9; --panel-2:#ffffff; --rule:#d5dce4; --grid:#e6ebf0; --line:#c4ccd6;
+  --paper:#1d2a35; --muted:#5f6b78; --faint:#98a3b0;
+  --trace:#d98a00; --found:#17885a; --fail:#c8312b; --unknown:#6b7785;
+  --serif:"Inter",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -19,7 +20,7 @@ body{background:var(--ink);color:var(--paper);font:14px/1.5 var(--sans);display:
 a{color:var(--paper)}
 aside{background:var(--panel);border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
 .brand{padding:18px 22px 12px}
-.brand h1{font:600 22px/1.15 var(--serif);margin:0;letter-spacing:.2px}
+.brand h1{font:650 24px/1.1 var(--sans);margin:0;letter-spacing:-.5px}
 .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .brand nav{margin-top:10px;display:flex;gap:14px;font-size:13px}
 .brand nav a{color:var(--muted);text-decoration:none}.brand nav a:hover{color:var(--paper)}
@@ -29,16 +30,16 @@ aside{background:var(--panel);border-right:1px solid var(--rule);display:flex;fl
 .pane{padding:16px 22px;display:none}.pane.on{display:block}
 label.f{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
 .pick{position:relative}
-input[type=text],select{width:100%;background:var(--ink);color:var(--paper);border:1px solid #3a465c;border-radius:6px;padding:9px 10px;font:inherit}
+input[type=text],select{width:100%;background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:0;padding:9px 10px;font:inherit}
 input[type=text]:focus,select:focus,button:focus-visible{outline:2px solid var(--trace);outline-offset:1px}
-.sugg{position:absolute;z-index:5;left:0;right:0;top:100%;background:var(--panel-2);border:1px solid #3a465c;border-radius:6px;margin-top:2px;max-height:240px;overflow:auto;display:none}
+.sugg{position:absolute;z-index:5;left:0;right:0;top:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:0;margin-top:2px;max-height:240px;overflow:auto;display:none}
 .sugg div{padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.sugg div:hover,.sugg div.act{background:#34405a}
+.sugg div:hover,.sugg div.act{background:var(--panel)}
 .sugg small{color:var(--muted)}
 .row{display:flex;gap:8px;align-items:center;margin-top:12px}
-.go{background:var(--trace);color:#1b2230;border:0;border-radius:6px;padding:9px 16px;font:600 14px var(--sans);cursor:pointer}
+.go{background:var(--paper);color:#fff;border:0;border-radius:0;padding:9px 16px;font:600 14px var(--sans);cursor:pointer}
 .go:disabled{opacity:.4;cursor:default}
-.ghost{background:none;border:1px solid #3a465c;color:var(--paper);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--paper);border-radius:0;padding:8px 12px;font:inherit;cursor:pointer}
 .chk{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin-top:10px}
 .hint{color:var(--muted);font-size:12.5px;margin:10px 0 0}
 #log{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--rule);padding:14px 22px 18px}
@@ -52,10 +53,10 @@ input[type=text]:focus,select:focus,button:focus-visible{outline:2px solid var(-
 #log .q{margin-top:12px;font-size:12px;color:var(--muted);word-break:break-all}
 #log details summary{cursor:pointer;color:var(--muted);font-size:12.5px;margin-top:10px}
 main{position:relative;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
-#net{position:relative;min-height:0}
+#net{position:relative;min-height:0;background-color:var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 #foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid var(--rule);background:var(--panel)}
 #verdict{position:absolute;top:22px;left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;
-  font:600 26px/1.2 var(--serif);padding:12px 22px;border-radius:8px;background:#1b2230e6;border:1px solid currentColor;
+  font:600 26px/1.2 var(--serif);padding:12px 22px;border-radius:0;background:#ffffffee;box-shadow:0 2px 0 currentColor;border:1px solid currentColor;
   transition:opacity .35s,transform .35s;max-width:80%;text-align:center}
 #verdict small{display:block;font:400 13.5px/1.4 var(--sans);color:var(--paper);margin-top:4px}
 #verdict.show{opacity:1;transform:translate(-50%,0)}
@@ -69,7 +70,7 @@ main{position:relative;min-width:0;display:grid;grid-template-rows:minmax(0,1fr)
 #card h3{font:600 17px/1.25 var(--serif);margin:0 0 4px}
 #card .k{color:var(--muted);font-size:12.5px}
 #card .tags{margin:8px 0}
-#card .tags span{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#34405a;margin:2px 4px 2px 0}
+#card .tags span{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);margin:2px 4px 2px 0}
 #card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #card .acts button,#card .acts a{font-size:12.5px;padding:5px 9px;text-decoration:none}
 #card .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
@@ -83,7 +84,7 @@ main{position:relative;min-width:0;display:grid;grid-template-rows:minmax(0,1fr)
   <div class="brand">
     <h1>AI Act Radar</h1>
     <p>The knowledge graph, and how queries move through it.</p>
-    <nav><a href="/">Model lookup</a><a href="/graph" aria-current="page">Graph</a><a href="/checker">Answer checker</a><a href="/docs">API</a></nav>
+    <nav><a href="/">Models</a><a href="/graph" aria-current="page">Graph</a><a href="/checker">Answer checker</a><a href="/docs">API</a></nav>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
@@ -139,19 +140,19 @@ const C = {trace:CSSV('--trace'), found:CSSV('--found'), fail:CSSV('--fail'), un
 
 // How each kind of node looks. Systemic-risk models are drawn larger by their compute.
 const KIND = {
-  model:     {shape:'dot',      color:'#8ea8d8', name:'Model'},
-  org:       {shape:'dot',      color:'#c3a3e0', name:'Organisation'},
-  country:   {shape:'square',   color:'#d9c08c', name:'Country'},
-  chip:      {shape:'diamond',  color:'#e88b7d', name:'Export-controlled chip'},
-  hardware:  {shape:'diamond',  color:'#9cc7d6', name:'Other hardware'},
-  access:    {shape:'triangle', color:'#a9b3c4', name:'Access level'},
-  regulation:{shape:'box',      color:'#e9d9a8', name:'Regulation'},
-  class:     {shape:'hexagon',  color:'#6f7fa0', name:'Inferred class'},
-  dataset:   {shape:'dot',      color:'#7c8799', name:'Dataset'},
-  task:      {shape:'dot',      color:'#7c8799', name:'Task'},
-  external:  {shape:'dot',      color:'#5d6a80', name:'Wikidata / DBpedia'},
-  value:     {shape:'box',      color:'#3a465c', name:'Value'},
-  other:     {shape:'dot',      color:'#7c8799', name:'Other'},
+  model:     {shape:'dot',      color:'#4f6d9a', name:'Model'},
+  org:       {shape:'dot',      color:'#7d5ba6', name:'Organisation'},
+  country:   {shape:'square',   color:'#a07a2c', name:'Country'},
+  chip:      {shape:'diamond',  color:'#b5523f', name:'Export-controlled chip'},
+  hardware:  {shape:'diamond',  color:'#3f8aa0', name:'Other hardware'},
+  access:    {shape:'triangle', color:'#7b8696', name:'Access level'},
+  regulation:{shape:'box',      color:'#1d2a35', name:'Regulation'},
+  class:     {shape:'hexagon',  color:'#2f6b66', name:'Inferred class'},
+  dataset:   {shape:'dot',      color:'#9aa5b1', name:'Dataset'},
+  task:      {shape:'dot',      color:'#9aa5b1', name:'Task'},
+  external:  {shape:'dot',      color:'#b4bfcc', name:'Wikidata / DBpedia'},
+  value:     {shape:'box',      color:'#eef1f5', name:'Value'},
+  other:     {shape:'dot',      color:'#9aa5b1', name:'Other'},
 };
 $('#legend').innerHTML = ['model','org','country','chip','hardware','access','class','regulation'].map(k => {
   const s = KIND[k], cls = s.shape==='square'?'sq':s.shape==='diamond'?'di':'';
@@ -164,8 +165,8 @@ const network = new vis.Network($('#net'), {nodes, edges}, {
   physics:{solver:'forceAtlas2Based', forceAtlas2Based:{gravitationalConstant:-55, springLength:110, avoidOverlap:.4}, stabilization:{iterations:220}},
   interaction:{hover:true, tooltipDelay:180, keyboard:{enabled:true, bindToWindow:false}},
   nodes:{font:{color:C.paper, size:13, face:'system-ui', strokeWidth:3, strokeColor:C.ink}, borderWidth:1.5},
-  edges:{color:{color:'#4a5568', highlight:'#8a96ad', hover:'#8a96ad'}, width:1.2, smooth:{type:'continuous'},
-         arrows:{to:{enabled:true, scaleFactor:.45}}, font:{color:'#94a0b4', size:10, strokeWidth:0, align:'middle'}},
+  edges:{color:{color:'#b4bfcc', highlight:'#5f6b78', hover:'#5f6b78'}, width:1.2, smooth:{type:'continuous'},
+         arrows:{to:{enabled:true, scaleFactor:.45}}, font:{color:'#5f6b78', size:10, strokeWidth:0, align:'middle'}},
 });
 
 function size(n){
@@ -179,7 +180,7 @@ function styleNode(n){
   return {id:n.id, label, _label:label, shape:k.shape, size:size(n), _base:k.color, _n:n,
     color:{background:k.color, border:risk?C.paper:k.color, highlight:{background:k.color,border:C.paper}, hover:{background:k.color,border:C.paper}},
     borderWidth: risk?2.5:1.5,
-    font: n.kind==='regulation' ? {color:'#1b2230', size:12, strokeWidth:0} : n.kind==='value' ? {color:C.paper, size:12, strokeWidth:0} : undefined,
+    font: n.kind==='regulation' ? {color:'#ffffff', size:12, strokeWidth:0} : n.kind==='value' ? {color:C.paper, size:12, strokeWidth:0} : undefined,
     title: n.title || `${n.label}${n.compute?`\n${n.compute.toExponential(2)} FLOP`:''}${n.date?`\n${n.date}`:''}`};
 }
 // keep labels readable when zoomed out: grow the font as the view shrinks, and when the
@@ -193,7 +194,7 @@ function relabel(){
   const busy = nodes.length > 60 && sc < 0.75;
   nodes.update(nodes.get().map(n => {
     const show = !busy || lit.has(n.id) || (!lit.size && (KEY_KINDS.has(n._n.kind) || n.size >= 20));
-    const base = n._n.kind==='regulation' ? {color:'#1b2230', strokeWidth:0} : n._n.kind==='value' ? {color:C.paper, strokeWidth:0} : {};
+    const base = n._n.kind==='regulation' ? {color:'#ffffff', strokeWidth:0} : n._n.kind==='value' ? {color:C.paper, strokeWidth:0} : {};
     return {id:n.id, label: show ? n._label : ' ', font:{...base, size: show ? fs : 1}};
   }));
 }
@@ -228,7 +229,7 @@ let timer = null, run = 0;
 function dimAll(){
   lit.clear();
   nodes.update(nodes.get().map(n => ({id:n.id, opacity:.22, shadow:false})));
-  edges.update(edges.get().map(e => ({id:e.id, color:{color:'#4a5568', opacity:.18}, width:1})));
+  edges.update(edges.get().map(e => ({id:e.id, color:{color:'#b4bfcc', opacity:.25}, width:1})));
 }
 function paint(step, colour, emphasis){
   step.nodes.forEach(id => lit.add(id)); queueRelabel();

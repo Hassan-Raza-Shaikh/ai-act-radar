@@ -1,0 +1,5 @@
+countryName,models,dbpedia,population,gdpNominalUSD,gdpPppUSD
+United States,19,http://dbpedia.org/resource/United_States,340110988,3.0507E13,3.0507E13
+China,5,http://dbpedia.org/resource/China,1408280000,1.9232E13,4.0716E13
+France,1,http://dbpedia.org/resource/France,68605616,3.211E12,4.504E12
+Saudi Arabia,1,http://dbpedia.org/resource/Saudi_Arabia,,1.084E12,2.23E12

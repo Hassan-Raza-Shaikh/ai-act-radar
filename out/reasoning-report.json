@@ -1,0 +1,29 @@
+{
+  "consistent": true,
+  "reasoner": "HermiT (owlready2 0.51)",
+  "seconds": 164.4,
+  "asserted_triples": 26815,
+  "inferred_triples": 2140,
+  "class_sizes_asserted": {
+    "SystemicRiskModel": 0,
+    "OpenModel": 0,
+    "OpenFrontierModel": 0,
+    "ClosedModel": 0,
+    "ExportExposedModel": 0,
+    "CollaborativeModel": 0,
+    "FineTunedModel": 0,
+    "AIModel": 1148
+  },
+  "class_sizes_after_reasoning": {
+    "SystemicRiskModel": 26,
+    "OpenModel": 352,
+    "OpenFrontierModel": 6,
+    "ClosedModel": 501,
+    "ExportExposedModel": 124,
+    "CollaborativeModel": 295,
+    "FineTunedModel": 144,
+    "AIModel": 1148
+  },
+  "subjectTo_Art51": 26,
+  "derivedFrom_edges": 169
+}

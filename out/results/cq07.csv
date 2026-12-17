@@ -1,0 +1,314 @@
+orgName,modelName,params,date
+xAI,Grok 3,3000000000000.0,2025-02-17T00:00:00
+xAI,Grok 4,3000000000000.0,2025-07-09T00:00:00
+Microsoft,MAI-Base-2,2800000000000.0,2026-10-15T00:00:00
+Moonshot,Kimi K3,2800000000000.0,2026-07-16T00:00:00
+Alibaba,Qwen 3.8 Max,2400000000000.0,2026-07-19T00:00:00
+Alibaba,Qwen3.8-2.4T-A95B,2400000000000.0,2026-08-08T00:00:00
+Meta AI,Llama 4 Behemoth (preview),2000000000000.0,2025-04-05T00:00:00
+OpenAI,GPT-4 (Jun 2023),1800000000000.0,2023-06-13T00:00:00
+OpenAI,GPT-4 (Mar 2023),1800000000000.0,2023-03-15T00:00:00
+DeepSeek,DeepSeek-V4-Pro,1600000000000.0,2026-04-24T00:00:00
+Meituan Inc,LongCat-2.0,1600000000000.0,2026-06-29T00:00:00
+Google,Switch,1571000000000.0,2021-01-11T00:00:00
+Huawei Noah's Ark Lab,PanGu-Σ,1085000000000.0,2023-03-20T00:00:00
+Mistral AI,Mistral Large 4,1050000000000.0,2026-10-06T00:00:00
+Cursor,Composer 2.5,1040000000000.0,2026-05-18T00:00:00
+Cursor,Composer 2,1040000000000.0,2026-03-19T00:00:00
+Xiaomi Corp,MiMo-V2.5-Pro,1020000000000.0,2026-04-23T00:00:00
+Xiaomi Corp,MiMo-V2.6 Pro,1020000000000.0,2026-09-22T00:00:00
+Xiaomi Corp,MiMo-V2-Pro,1020000000000.0,2026-03-18T00:00:00
+Ant Group,Ling-1T,1000000000000.0,2025-10-10T00:00:00
+Thinking Machines,Inkling,975000000000.0,2026-07-15T00:00:00
+Tencent,Tencent Hy4 preview,770000000000.0,2026-08-28T00:00:00
+Z.ai (Zhipu AI),GLM-5.1,754000000000.0,2026-04-07T00:00:00
+LG AI Research,K-EXAONE 2.0,750000000000.0,2026-07-31T00:00:00
+SK Telecom,A.X K2,688000000000.0,2026-07-29T00:00:00
+SenseTime,SenseChat 5.5,600000000000.0,2024-07-06T00:00:00
+StepFun,Step 5 Preview,600000000000.0,2026-09-18T00:00:00
+TU Berlin,PaLM-E,562000000000.0,2023-03-06T00:00:00
+Nvidia,Nemotron 3 Ultra,550000000000.0,2026-06-04T00:00:00
+Google Research,PaLM (540B),540350000000.0,2022-04-04T00:00:00
+University of Illinois Urbana-Champaign (UIUC),LMSI-Palm,540000000000.0,2022-10-20T00:00:00
+Peking University,MegaScale (Production),530000000000.0,2024-02-23T00:00:00
+ByteDance,MegaScale (Production),530000000000.0,2024-02-23T00:00:00
+Reflection,Beam 1.0,501000000000.0,2026-10-05T00:00:00
+MiniMax,MiniMax-M3,428000000000.0,2026-06-01T00:00:00
+Baidu,ERNIE-4.5-VL-424B-A47B (文心大模型4.5),424000000000.0,2025-03-16T00:00:00
+AI21 Labs,Jamba 1.5-Large,398000000000.0,2024-08-22T00:00:00
+Tsinghua University,GLM-4.6,357000000000.0,2025-09-30T00:00:00
+DeepMind,Med-PaLM 2,340000000000.0,2023-05-16T00:00:00
+Motif Technologies,Motif-3,314000000000.0,2026-08-07T00:00:00
+Google Brain,ST-MoE,269000000000.0,2022-02-17T00:00:00
+Peng Cheng Laboratory,ERNIE 3.0 Titan,260000000000.0,2021-12-23T00:00:00
+Upstage,Solar Open2 250B,250300000000.0,2026-06-28T00:00:00
+Saudi Aramco,Aramco Metabrain AI,250000000000.0,2024-03-04T00:00:00
+Inspur,Yuan 1.0,245730000000.0,2021-10-12T00:00:00
+Shanghai AI Lab,P1-235B-A22B,235000000000.0,2025-11-17T00:00:00
+NAVER,HyperCLOVA 204B,204000000000.0,2021-09-10T00:00:00
+Amazon,Amazon Titan,200000000000.0,2023-09-28T00:00:00
+Technology Innovation Institute,Falcon-180B,180000000000.0,2023-09-06T00:00:00
+Hugging Face,BLOOM-176B,176247271424.0,2022-07-11T00:00:00
+BigScience,BLOOM-176B,176247271424.0,2022-07-11T00:00:00
+University of Turku,BLUUMI,176000000000.0,2023-11-03T00:00:00
+McGill University,BlenderBot 3,175000000000.0,2022-08-10T00:00:00
+Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),BlenderBot 3,175000000000.0,2022-08-10T00:00:00
+Writer,Palmyra X 004,150000000000.0,2024-10-09T00:00:00
+Huawei,Pangu Ultra,135000000000.0,2025-04-10T00:00:00
+Databricks,DBRX,132000000000.0,2024-03-27T00:00:00
+China Telecom,Telechat2-115B,115000000000.0,2024-09-20T00:00:00
+Cohere,Cohere Command A,111000000000.0,2025-03-13T00:00:00
+Character.ai,Kaiju Large,110000000000.0,2025-11-07T00:00:00
+Facebook AI,DLRM-2020,100000000000.0,2019-05-31T00:00:00
+NC AI,VAETKI,100000000000.0,2025-12-30T00:00:00
+BioMap Research,xTrimoPGLM -100B,100000000000.0,2023-07-06T00:00:00
+01.AI,Yi-Large,100000000000.0,2024-05-13T00:00:00
+University of California (UC) Berkeley,ESM3 (98B),98500000000.0,2024-06-25T00:00:00
+EvolutionaryScale,ESM3 (98B),98500000000.0,2024-06-25T00:00:00
+Chinese University of Hong Kong (CUHK),LLaVA-OV-72B,72000000000.0,2024-08-06T00:00:00
+Nanyang Technological University,LLaVA-OV-72B,72000000000.0,2024-08-06T00:00:00
+Kunlun Inc.,MindLink-72B,72000000000.0,2025-08-01T00:00:00
+Hong Kong University of Science and Technology (HKUST),LLaVA-OV-72B,72000000000.0,2024-08-06T00:00:00
+Saudi Data and Artificial Intelligence Authority,ALLaM adapted 70B,70000000000.0,2024-05-21T00:00:00
+Perplexity,PPLX-70B-Online,70000000000.0,2023-11-29T00:00:00
+Reka AI,Reka Core,67000000000.0,2024-04-15T00:00:00
+Ricursive Intelligence,Ripple-65B Preview,65000000000.0,2026-11-04T00:00:00
+Google DeepMind,RT-2-X,55000000000.0,2023-10-13T00:00:00
+Google DeepMind,RT-2,55000000000.0,2023-07-28T00:00:00
+Bloomberg,BloombergGPT,50558868480.0,2023-03-30T00:00:00
+Johns Hopkins University,BloombergGPT,50558868480.0,2023-03-30T00:00:00
+New York University (NYU),Cambrian-1-34B,34000000000.0,2024-06-24T00:00:00
+Allen Institute for AI,Olmo 3,32000000000.0,2025-11-20T00:00:00
+Apple,MM1-30B,30000000000.0,2024-03-14T00:00:00
+Technical University of Munich,GenSLM,25000000000.0,2022-10-11T00:00:00
+Harvard University,GenSLM,25000000000.0,2022-10-11T00:00:00
+California Institute of Technology,GenSLM,25000000000.0,2022-10-11T00:00:00
+Cerebras Systems,GenSLM,25000000000.0,2022-10-11T00:00:00
+University of Chicago,GenSLM,25000000000.0,2022-10-11T00:00:00
+EleutherAI,GPT-NeoX-20B,20000000000.0,2022-02-09T00:00:00
+ShanghaiTech University,SPHINX (Llama 2 13B),19900000000.0,2023-11-13T00:00:00
+Beihang University,CogVLM-17B,17000000000.0,2023-11-06T00:00:00
+Salesforce,CodeT5+,16000000000.0,2023-05-20T00:00:00
+Stanford University,StarCoder,15500000000.0,2023-05-09T00:00:00
+Technion - Israel Institute of Technology,StarCoder,15500000000.0,2023-05-09T00:00:00
+Alan Turing Institute,StarCoder,15500000000.0,2023-05-09T00:00:00
+Columbia University,StarCoder,15500000000.0,2023-05-09T00:00:00
+Carnegie Mellon University (CMU),StarCoder,15500000000.0,2023-05-09T00:00:00
+IBM,StarCoder,15500000000.0,2023-05-09T00:00:00
+Massachusetts Institute of Technology (MIT),StarCoder,15500000000.0,2023-05-09T00:00:00
+Monash University,StarCoder,15500000000.0,2023-05-09T00:00:00
+CSIRO,StarCoder,15500000000.0,2023-05-09T00:00:00
+Data61,StarCoder,15500000000.0,2023-05-09T00:00:00
+Discover Dollar,StarCoder,15500000000.0,2023-05-09T00:00:00
+Forschungszentrum Julich,StarCoder,15500000000.0,2023-05-09T00:00:00
+Leipzig University,StarCoder,15500000000.0,2023-05-09T00:00:00
+Northeastern University,StarCoder,15500000000.0,2023-05-09T00:00:00
+Queen Mary University of London,StarCoder,15500000000.0,2023-05-09T00:00:00
+Roblox,StarCoder,15500000000.0,2023-05-09T00:00:00
+Saama,StarCoder,15500000000.0,2023-05-09T00:00:00
+SAP,StarCoder,15500000000.0,2023-05-09T00:00:00
+ScaDS.AI,StarCoder,15500000000.0,2023-05-09T00:00:00
+Sea AI Lab,StarCoder,15500000000.0,2023-05-09T00:00:00
+ServiceNow,StarCoder,15500000000.0,2023-05-09T00:00:00
+Telefonica,StarCoder,15500000000.0,2023-05-09T00:00:00
+Toloka,StarCoder,15500000000.0,2023-05-09T00:00:00
+UnfoldML,StarCoder,15500000000.0,2023-05-09T00:00:00
+University of Allahabad,StarCoder,15500000000.0,2023-05-09T00:00:00
+University of British Columbia (UBC),StarCoder,15500000000.0,2023-05-09T00:00:00
+University of Notre Dame,StarCoder,15500000000.0,2023-05-09T00:00:00
+University of Vermont,StarCoder,15500000000.0,2023-05-09T00:00:00
+Weizmann Institute of Science,StarCoder,15500000000.0,2023-05-09T00:00:00
+Wellesley College,StarCoder,15500000000.0,2023-05-09T00:00:00
+University of Washington,NVILA 15B,15000000000.0,2024-12-05T00:00:00
+University of California San Diego,NVILA 15B,15000000000.0,2024-12-05T00:00:00
+rinna,nekomata-14b,14200000000.0,2023-12-21T00:00:00
+Salesforce Research,InstructBLIP,13000000000.0,2023-05-11T00:00:00
+Brown University,Aya,13000000000.0,2024-02-12T00:00:00
+University of California Los Angeles (UCLA),FinGPT-13B,13000000000.0,2023-10-07T00:00:00
+Microsoft Research,LLaVA,13000000000.0,2023-04-17T00:00:00
+Microsoft Research,LLaVA 1.5,13000000000.0,2023-11-05T00:00:00
+Korea University,Volcano 13B,13000000000.0,2023-11-13T00:00:00
+Korea Advanced Institute of Science and Technology (KAIST),Volcano 13B,13000000000.0,2023-11-13T00:00:00
+Inception G42,Jais,13000000000.0,2023-08-29T00:00:00
+Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Jais,13000000000.0,2023-08-29T00:00:00
+Cohere Labs (formerly Cohere for AI),Aya,13000000000.0,2024-02-12T00:00:00
+University of Wisconsin Madison,LLaVA,13000000000.0,2023-04-17T00:00:00
+University of Wisconsin Madison,LLaVA 1.5,13000000000.0,2023-11-05T00:00:00
+LG,Volcano 13B,13000000000.0,2023-11-13T00:00:00
+Grammarly,CoEdiT-xxl,11000000000.0,2023-05-17T00:00:00
+University of Minnesota,CoEdiT-xxl,11000000000.0,2023-05-17T00:00:00
+Facebook AI Research,XLMR-XXL,10700000000.0,2021-08-17T00:00:00
+Beijing Academy of Artificial Intelligence / BAAI,CogVideo,9400000000.0,2022-05-29T00:00:00
+Hong Kong Polytechnic University,Eagle 2,8930000000.0,2025-01-20T00:00:00
+Nanjing University,Eagle 2,8930000000.0,2025-01-20T00:00:00
+Jagiellonian University,MoE-Multi,8700000000.0,2017-01-23T00:00:00
+Stability AI,Stable Diffusion 3,8000000000.0,2024-02-22T00:00:00
+Physical Intelligence,OpenVLA,7188100000.0,2024-06-13T00:00:00
+Toyota Research Institute,OpenVLA,7188100000.0,2024-06-13T00:00:00
+National University of Singapore,Goat-7B,7000000000.0,2023-05-23T00:00:00
+CUHK Shenzhen Research Institute,Eurus-2-7B-PRIME,7000000000.0,2025-01-02T00:00:00
+Shanghai Jiao Tong University,Eurus-2-7B-PRIME,7000000000.0,2025-01-02T00:00:00
+Prime Intellect,INTELLECT-MATH,7000000000.0,2025-01-17T00:00:00
+Toyota Technological Institute at Chicago,Incoder-6.7B,6700000000.0,2023-04-09T00:00:00
+Chongqing University of Posts and Telecommunications,Vega v2,6000000000.0,2022-12-04T00:00:00
+JD Explore Academy,Vega v2,6000000000.0,2022-12-04T00:00:00
+University of Sydney,Vega v2,6000000000.0,2022-12-04T00:00:00
+Washington University in St Louis,Vega v2,6000000000.0,2022-12-04T00:00:00
+Wuhan University,Vega v2,6000000000.0,2022-12-04T00:00:00
+University of Pennsylvania,MolmoAct 2,5485309424.0,2026-04-05T00:00:00
+Cortex AI,MolmoAct 2,5485309424.0,2026-04-05T00:00:00
+Google Cloud,PaLI-3,5000000000.0,2023-10-17T00:00:00
+Georgia Institute of Technology,W.A.L.T,4719000000.0,2023-12-11T00:00:00
+Alibaba DAMO Academy,CogView,4000000000.0,2021-05-26T00:00:00
+Huazhong University of Science and Technology,ONE-PEACE,4000000000.0,2023-05-18T00:00:00
+Chinese Academy of Sciences,Zidong Taichu,3200000000.0,2021-08-11T00:00:00
+Wuhan AI Computing Center,Zidong Taichu,3200000000.0,2021-08-11T00:00:00
+Karolinska Institute,LEP-AD,3007381000.0,2023-03-15T00:00:00
+King Abdullah University of Science and Technology (KAUST),LEP-AD,3007381000.0,2023-03-15T00:00:00
+Microsoft Research Asia,Swin Transformer V2 (SwinV2-G),3000000000.0,2021-11-18T00:00:00
+Seoul National University,ProtT5-XL-U50,3000000000.0,2021-05-04T00:00:00
+Med AI Technology,ProtT5-XL-U50,3000000000.0,2021-05-04T00:00:00
+Oak Ridge National Laboratory,ProtT5-XL-U50,3000000000.0,2021-05-04T00:00:00
+CZ Biohub Network,DPO on Pythia-2.8B,2800000000.0,2023-05-29T00:00:00
+Princeton University,GPT3-2.7B (FlashAttention-2),2700000000.0,2023-07-18T00:00:00
+University at Buffalo,Hybrid H3-2.7B,2700000000.0,2022-12-28T00:00:00
+InstaDeep,Nucleotide Transformer,2500000000.0,2023-01-15T00:00:00
+Facebook,SeamlessM4T,2300000000.0,2023-12-08T00:00:00
+INRIA,SeamlessM4T,2300000000.0,2023-12-08T00:00:00
+Tel Aviv University,ViT-G (model soup),1843000000.0,2022-03-10T00:00:00
+University College London (UCL),Phenaki,1800000000.0,2022-10-05T00:00:00
+University of Michigan,Phenaki,1800000000.0,2022-10-05T00:00:00
+University of Waterloo,AR-LDM,1500000000.0,2022-11-20T00:00:00
+Vector Institute,AR-LDM,1500000000.0,2022-11-20T00:00:00
+Runway,LDM-1.45B,1450000000.0,2021-12-20T00:00:00
+Runway,Stable Diffusion (LDM-KL-8-G),1450000000.0,2022-04-13T00:00:00
+Heidelberg University,LDM-1.45B,1450000000.0,2021-12-20T00:00:00
+Heidelberg University,Stable Diffusion (LDM-KL-8-G),1450000000.0,2022-04-13T00:00:00
+Ludwig Maximilian University of Munich,Stable Diffusion (LDM-KL-8-G),1450000000.0,2022-04-13T00:00:00
+University of Toronto,Diffusion Renderer,1100000000.0,2025-03-22T00:00:00
+Beijing Institute of Technology,EVA-01,1011000000.0,2022-11-14T00:00:00
+Zhejiang University (ZJU),EVA-01,1011000000.0,2022-11-14T00:00:00
+Hebrew University of Jerusalem,AudioGen,1000000000.0,2023-03-05T00:00:00
+Shenzhen Institute of Advanced Technology,VideoMAE V2,1000000000.0,2023-03-29T00:00:00
+Universite de Technologie de Compiègne – CNRS,TransE,942000000.0,2013-12-05T00:00:00
+Westlake University,DITTO,750000000.0,2022-06-06T00:00:00
+University of Oxford,Tranception,700000000.0,2022-05-27T00:00:00
+Harvard Medical School,Tranception,700000000.0,2022-05-27T00:00:00
+ETH Zurich,DiT-XL/2 + CADS,675000000.0,2023-10-26T00:00:00
+Disney Research,DiT-XL/2 + CADS,675000000.0,2023-10-26T00:00:00
+National Institute of Informatics,LUKE,483000000.0,2020-10-02T00:00:00
+Google AI,Meta Pseudo Labels,480000000.0,2021-03-01T00:00:00
+Bar-Ilan University,NMT Transformer 437M,437700000.0,2019-02-28T00:00:00
+LORIA,Adaptive Inputs + LayerDrop,423000000.00000006,2019-09-25T00:00:00
+Sorbonne University,CamemBERT,335000000.0,2019-11-10T00:00:00
+Bayerische Staatsbibliothek Muenchen,German ELECTRA Large,335000000.0,2020-10-21T00:00:00
+deepset,German ELECTRA Large,335000000.0,2020-10-21T00:00:00
+Samsung,Fusion in Encoder,330000000.0,2022-11-18T00:00:00
+Utrecht University,DDPM-IP (CelebA),295000000.0,2023-01-27T00:00:00
+Shannon.AI,base LM+GNN+kNN,274000000.0,2021-10-17T00:00:00
+University of Edinburgh,Transformer-XL + RMS dynamic eval,256999999.99999997,2019-04-17T00:00:00
+Soochow University,Adaptive Input Transformer + RD,247000000.00000003,2021-06-28T00:00:00
+Carleton University,TaLK Convolution,240000000.0,2020-02-08T00:00:00
+ASAPP,SRU++ Large,234000000.0,2021-02-24T00:00:00
+NTT Communication Science Laboratories,(ensemble): AWD-LSTM-DOC (fin) × 5 (WT2),185000000.0,2018-08-30T00:00:00
+Tohoku University,(ensemble): AWD-LSTM-DOC (fin) × 5 (WT2),185000000.0,2018-08-30T00:00:00
+Intel Labs,TrellisNet,180000000.0,2018-10-15T00:00:00
+Bosch Center for Artificial Intelligence,TrellisNet,180000000.0,2018-10-15T00:00:00
+JD.com,TransformerXL + spectrum control,151000000.0,2020-03-11T00:00:00
+UT Austin,LRCN,142552000.0,2014-11-07T00:00:00
+University of Massachusetts Lowell,LRCN,142552000.0,2014-11-07T00:00:00
+IEEE,CMS-RCNN,138000000.0,2016-06-17T00:00:00
+UC Irvine,LRR-4X,138000000.0,2016-05-08T00:00:00
+Panasonic R&D,SAF R-CNN,138000000.0,2015-10-28T00:00:00
+Sun Yat-sen University,SAF R-CNN,138000000.0,2015-10-28T00:00:00
+University of Lorraine,Feedback Transformer,126000000.0,2020-02-21T00:00:00
+University of Montreal / Université de Montréal,KEPLER,125000000.0,2020-11-23T00:00:00
+CIFAR AI Research,KEPLER,125000000.0,2020-11-23T00:00:00
+HEC,KEPLER,125000000.0,2020-11-23T00:00:00
+Zhuiyi Technology,RoFormer,110000000.0,2023-11-08T00:00:00
+Waseda University,BERT-RBP,110000000.0,2022-04-07T00:00:00
+PSL University,Contriever,110000000.0,2021-12-16T00:00:00
+Université Grenoble Alpes,Contriever,110000000.0,2021-12-16T00:00:00
+RWTH Aachen University,LSTM LM,102720000.0,2012-09-09T00:00:00
+University of Southern California,STORM-B/8,100598707.0,2024-12-31T00:00:00
+AT&T,Support Vector Machines,100000000.0,1995-09-01T00:00:00
+Bell Laboratories,Support Vector Machines,100000000.0,1995-09-01T00:00:00
+Megvii Inc,YOLOX-X,99100000.0,2021-08-06T00:00:00
+Cornell University,Transformer + Simple Recurrent Unit,90000000.0,2018-09-17T00:00:00
+University of Texas at Austin,Detic,88000000.0,2022-01-07T00:00:00
+University of Cambridge,"Variational (untied weights, MC) LSTM (Large)",66000000.0,2015-12-16T00:00:00
+Samsung R&D Institute Russia,Fine-tuned-AWD-LSTM-DOC (fin),46000000.0,2018-11-12T00:00:00
+National Tsing Hua University,CT-MoS (WT2),45000000.0,2020-12-25T00:00:00
+Reed College,ProBERTa,44000000.0,2020-09-01T00:00:00
+Ben-Gurion University of the Negev,GL-LWGC-AWD-MoS-LSTM + dynamic evaluation (WT2),38000000.0,2017-08-29T00:00:00
+University of Freiburg,U-Net,37676160.0,2015-05-18T00:00:00
+IDIAP,AWD-LSTM-DRILL + dynamic evaluation† (WT2),34000000.0,2019-05-14T00:00:00
+Beijing University of Posts and Telecommunications,MMLSTM (WT-2),32300000.0,2019-12-05T00:00:00
+University of West London,MMLSTM (WT-2),32300000.0,2019-12-05T00:00:00
+University of Manchester,aLSTM(depth-2)+RecurrentPolicy (WT2),32000000.0,2018-05-22T00:00:00
+Aalto University,StyleGAN2,30000000.0,2019-12-03T00:00:00
+Fraunhofer Heinrich Hertz Institute,UDSMProt,28303800.0,2019-09-04T00:00:00
+University of Warwick,Fractional Max-Pooling,27000000.0,2014-12-18T00:00:00
+Sapient Intelligence,Hierarchical Reasoning Model (HPM),27000000.0,2025-08-04T00:00:00
+University of Technology Sydney,EN^2AS with performance reward,23000000.0,2019-07-22T00:00:00
+Kingsoft,NAS+ESS (23M),23000000.0,2020-05-06T00:00:00
+NiuTrans Research,NAS+ESS (23M),23000000.0,2020-05-06T00:00:00
+Northeastern University (China),NAS+ESS (23M),23000000.0,2020-05-06T00:00:00
+MetaMind Inc,Pointer Sentinel-LSTM (medium),21000000.0,2016-09-26T00:00:00
+Duke University,OR-WideResNet,18200000.0,2017-01-07T00:00:00
+University of Chinese Academy of Sciences,OR-WideResNet,18200000.0,2017-01-07T00:00:00
+University of Texas at Houston,MedBERT,17000000.0,2021-05-20T00:00:00
+Deep Trading,ProteinBERT,16000000.0,2022-02-10T00:00:00
+University of Bonn,LCNP LabelMe,13729792.0,2009-11-22T00:00:00
+Texas A&M,Fold2Seq,12427904.0,2021-06-24T00:00:00
+Brno University of Technology,RNN+LDA+KN5+cache,9000000.0,2012-12-01T00:00:00
+York University,Gated HORNN (3rd order),8970000.0,2016-04-30T00:00:00
+Dublin City University,genCNN + dyn eval,8000000.0,2015-03-17T00:00:00
+MIT-IBM Watson AI Lab,Once for All,7700000.0,2020-04-29T00:00:00
+University of Hyderabad,Multi-cell LSTM,7200000.0,2018-11-15T00:00:00
+Mobvoi,True-Regularization+Finetune+Dynamic-Eval,7000000.0,2019-04-08T00:00:00
+Williams College,True-Regularization+Finetune+Dynamic-Eval,7000000.0,2019-04-08T00:00:00
+University of North Carolina,GoogLeNet / InceptionV1,6797700.0,2014-09-17T00:00:00
+Institute for Research in Fundamental Sciences (IPM),SimpleNet,5480000.0,2016-08-22T00:00:00
+Islamic Azad University,SimpleNet,5480000.0,2016-08-22T00:00:00
+Sensifai,SimpleNet,5480000.0,2016-08-22T00:00:00
+Technicolor R&I,SimpleNet,5480000.0,2016-08-22T00:00:00
+Michigan State University,3DDFA,5355584.0,2015-11-23T00:00:00
+Rutgers University,DCNN,5006000.0,2015-08-07T00:00:00
+University of Maryland,DCNN,5006000.0,2015-08-07T00:00:00
+NEC Laboratories,NLP from scratch,5000000.0,2011-11-08T00:00:00
+DSO National Laboratories,SPN-4+KN5,5000000.0,2014-09-14T00:00:00
+Singapore University of Technology & Design,SPN-4+KN5,5000000.0,2014-09-14T00:00:00
+IDSIA,High Performance CNN (NORB),4878300.0,2011-07-16T00:00:00
+SUPSI,High Performance CNN (NORB),4878300.0,2011-07-16T00:00:00
+Charles University,DeepStack,2500000.0,2017-01-06T00:00:00
+Czech Technical University,DeepStack,2500000.0,2017-01-06T00:00:00
+University of Alberta,DeepStack,2500000.0,2017-01-06T00:00:00
+Jane Street,KataGo,2500000.0,2019-02-27T00:00:00
+University of Amsterdam,ADAM (CIFAR-10),2370000.0,2014-12-22T00:00:00
+ESAT - PSI,LSTM+NeuralCache,2100000.0,2018-09-24T00:00:00
+KU Leuven,LSTM+NeuralCache,2100000.0,2018-09-24T00:00:00
+TU Darmstadt,Rational DQN Average,1683456.0,2021-02-18T00:00:00
+DeepScale,SqueezeNet,1200000.0,2016-02-24T00:00:00
+NHK Broadcasting Science Research Laboratories,Neocognitron,1140576.0,1980-04-01T00:00:00
+Max Planck Institute for Intelligent Systems,EnhanceNet,814464.0,2016-12-23T00:00:00
+Shanghai Qi Zhi institute,Robot Parkour,500000.0,2023-09-12T00:00:00
+Dezhou University,SPIDER2,409536.0,2016-10-28T00:00:00
+Griffith University,SPIDER2,409536.0,2016-10-28T00:00:00
+University of Iowa,SPIDER2,409536.0,2016-10-28T00:00:00
+University of Bern,BLSTM for handwriting (2),100881.0,2007-12-03T00:00:00
+Oregon State University,NETtalk reimplementation,27480.0,1990-06-01T00:00:00
+Biological Cybernetics,Cognitron,21600.0,1975-09-01T00:00:00
+Advanced Telecommunications Research Institute,Bidirectional RNN,13000.0,1997-11-01T00:00:00
+Compaq CRL,Decision tree (classification),12000.0,2001-12-08T00:00:00
+Mitsubishi Electric Research Labs,Decision tree (classification),12000.0,2001-12-08T00:00:00
+Helsinki University of Technology,Kohonen network,4096.0,1981-07-25T00:00:00
+Sandia Corporation,Pattern recognition and reading by machine,2625.0,1959-12-01T00:00:00
+Tokyo Medical and Dental University,Decision tree adaline,2450.0,1969-05-01T00:00:00
+Sapienza Università di Roma,Ceramic-MLP,1888.0,1994-01-07T00:00:00
+Cornell Aeronautical Laboratory,Perceptron (1960),1000.0,1960-03-30T00:00:00
+Cornell Aeronautical Laboratory,Perceptron Mark I,1000.0,1957-01-01T00:00:00
+National Cancer Institute,Cancer drug mechanism prediction,594.0,1992-10-16T00:00:00
+University of Kansas,Piecewise linear model,357.0,1973-11-01T00:00:00
+University of Massachusetts Amherst,ASE+ACE,324.0,1983-09-01T00:00:00
+University of Siena,GNN,30.0,2008-12-09T00:00:00

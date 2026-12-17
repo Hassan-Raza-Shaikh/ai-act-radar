@@ -1,0 +1,22 @@
+{
+  "rows": 1104,
+  "duplicate_model_names": 2,
+  "has_access": 853,
+  "has_params": 736,
+  "has_compute": 548,
+  "has_dataset_size": 671,
+  "has_power": 223,
+  "has_hw_qty": 258,
+  "has_hardware": 371,
+  "has_hours": 246,
+  "has_base_model": 144,
+  "models_with_multiple_orgs": 295,
+  "has_cost": 180,
+  "has_citations": 624,
+  "stub_base_models": 44,
+  "organisations": 376,
+  "countries": 27,
+  "hardware_families": 60,
+  "triples": 26394,
+  "missing_columns": []
+}

@@ -1,0 +1,125 @@
+modelName,chips,developers,chineseDeveloper
+AR-LDM,NVIDIA A100,"Alibaba, University of Waterloo, Vector Institute",1
+AliceMind-MMU,NVIDIA A100,Alibaba,1
+CoRe,NVIDIA A100,Tsinghua University,1
+DeepSeek-V3,NVIDIA H800,DeepSeek,1
+DeepSeek-V3 (Mar 2025),NVIDIA H800,DeepSeek,1
+EVA-01,NVIDIA A100,"Beijing Academy of Artificial Intelligence / BAAI, Beijing Institute of Technology, Huazhong University of Science and Technology, Zhejiang University (ZJU)",1
+Eagle 2,NVIDIA H100,"Hong Kong Polytechnic University, Johns Hopkins University, Nanjing University, New York University (NYU), Nvidia, Tsinghua University",1
+GGNN,NVIDIA A100,"Toyota Technological Institute at Chicago, Tsinghua University, Westlake University",1
+GLM-130B,NVIDIA A100,Tsinghua University,1
+InternLM,NVIDIA A100,"SenseTime, Shanghai AI Lab",1
+Kimi K2,NVIDIA H800,Moonshot,1
+Kimi K2.5,NVIDIA H800,Moonshot,1
+MegaScale (Production),NVIDIA A100,"ByteDance, Peking University",1
+MindLink-72B,NVIDIA A800,Kunlun Inc.,1
+NVILA 15B,NVIDIA H100,"Massachusetts Institute of Technology (MIT), Nvidia, Tsinghua University, University of California San Diego, University of California (UC) Berkeley, University of Washington",1
+NÜWA,NVIDIA A100,"Microsoft Research, Peking University",1
+OmegaPLM,NVIDIA A100,"Massachusetts Institute of Technology (MIT), Westlake University",1
+Oryx 34B,NVIDIA A800,"Nanyang Technological University, Tencent, Tsinghua University",1
+PLUG,NVIDIA A100,Alibaba,1
+RDT-1B,NVIDIA H100,Tsinghua University,1
+SPHINX (Llama 2 13B),NVIDIA A100,"Chinese University of Hong Kong (CUHK), Shanghai AI Lab, ShanghaiTech University",1
+Seed1.5-VL,NVIDIA H800,ByteDance,1
+Skywork-13B,NVIDIA A800,Kunlun Inc.,1
+Swin Transformer V2 (SwinV2-G),NVIDIA A100,Microsoft Research Asia,1
+Vega v2,NVIDIA A100,"Chongqing University of Posts and Telecommunications, JD Explore Academy, Nanyang Technological University, Shanghai AI Lab, University of Sydney, Washington University in St Louis, Wuhan University",1
+VideoMAE V2,NVIDIA A100,"Nanjing University, Shanghai AI Lab, Shenzhen Institute of Advanced Technology",1
+Yi-34B,NVIDIA A100,01.AI,1
+Yi-Lightning,NVIDIA H100,01.AI,1
+xTrimoPGLM -100B,NVIDIA A100,"BioMap Research, Tsinghua University",1
+ALLaM adapted 70B,NVIDIA A100,Saudi Data and Artificial Intelligence Authority,0
+AlexaTM 20B,NVIDIA A100,Amazon,0
+AlphaFold 3,NVIDIA A100,"Google DeepMind, Isomorphic Labs",0
+Amazon Nova Pro,"NVIDIA H100, NVIDIA A100",Amazon,0
+Amazon Titan,NVIDIA A100,Amazon,0
+Apollo 7B,NVIDIA A100,"Meta AI, Stanford University",0
+AudioGen,NVIDIA A100,"Hebrew University of Jerusalem, Meta AI",0
+BLIP-2 (Q-Former),NVIDIA A100,Salesforce Research,0
+BLOOM-176B,NVIDIA A100,"BigScience, Hugging Face",0
+BlenderBot 3,NVIDIA A100,"McGill University, Meta AI, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",0
+BloombergGPT,NVIDIA A100,"Bloomberg, Johns Hopkins University",0
+CHAI-1,NVIDIA A100,Chai discovery,0
+CoEdiT-xxl,NVIDIA A100,"Grammarly, University of Minnesota",0
+CodeT5+,NVIDIA A100,Salesforce,0
+CodeT5-base,NVIDIA A100,"Nanyang Technological University, Salesforce",0
+CodeT5-large,NVIDIA A100,Salesforce,0
+DBRX,NVIDIA H100,Databricks,0
+DINOv2,NVIDIA A100,"Facebook AI Research, INRIA",0
+DiT-XL/2 + Discriminator Guidance,NVIDIA A100,"Korea Advanced Institute of Science and Technology (KAIST), NAVER",0
+Diffusion Renderer,NVIDIA A100,"Nvidia, University of Illinois Urbana-Champaign (UIUC), University of Toronto, Vector Institute",0
+Discriminator Guidance,NVIDIA A100,"Korea Advanced Institute of Science and Technology (KAIST), NAVER",0
+EMDR,NVIDIA A100,"DeepMind, McGill University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",0
+EXAONE Deep 32B,NVIDIA H100,LG AI Research,0
+EnCodec,NVIDIA A100,Meta AI,0
+Falcon-180B,NVIDIA A100,Technology Innovation Institute,0
+Falcon-40B,NVIDIA A100,Technology Innovation Institute,0
+Ferret (13B),NVIDIA A100,"Apple, Columbia University",0
+Florence,NVIDIA A100,Microsoft,0
+FourCastNet,NVIDIA A100,"California Institute of Technology, Lawrence Berkeley National Laboratory, NERSC, Nvidia, Purdue University, Rice University, University of Michigan",0
+Fugatto 1,NVIDIA A100,Nvidia,0
+Fusion in Encoder,NVIDIA A100,Samsung,0
+GPT-2 Medium (FlashAttention),NVIDIA A100,"Stanford University, University at Buffalo",0
+GPT-3.5 (davinci-002),NVIDIA A100,OpenAI,0
+GPT-4 (Jun 2023),NVIDIA A100,OpenAI,0
+GPT-4 (Mar 2023),NVIDIA A100,OpenAI,0
+GPT-NeoX-20B,NVIDIA A100,EleutherAI,0
+GPT3-2.7B (FlashAttention-2),NVIDIA A100,"Princeton University, Stanford University",0
+Galactica,NVIDIA A100,Meta AI,0
+Grok 3,NVIDIA H100,xAI,0
+Grok-2,NVIDIA H100,xAI,0
+Hybrid H3-2.7B,NVIDIA A100,"Stanford University, University at Buffalo",0
+HyenaDNA,NVIDIA A100,"Harvard University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), Stanford University, University of Montreal / Université de Montréal",0
+HyperCLOVA 204B,NVIDIA A100,NAVER,0
+ImageBind,NVIDIA A100,Meta AI,0
+Inflection-2,NVIDIA H100,Inflection AI,0
+Inflection-2.5,NVIDIA H100,Inflection AI,0
+InstructBLIP,NVIDIA A100,"Hong Kong University of Science and Technology (HKUST), Nanyang Technological University, Salesforce Research",0
+Jamba 1.5-Large,NVIDIA H100,AI21 Labs,0
+Jurassic-1-Jumbo,NVIDIA A100,AI21 Labs,0
+LDM-1.45B,NVIDIA A100,"Heidelberg University, Runway",0
+LLaMA-65B,NVIDIA A100,Meta AI,0
+LLaVA,NVIDIA A100,"Columbia University, Microsoft Research, University of Wisconsin Madison",0
+LLaVA 1.5,NVIDIA A100,"Microsoft Research, University of Wisconsin Madison",0
+Llama 2-70B,NVIDIA A100,Meta AI,0
+Llama 2-7B,NVIDIA A100,Meta AI,0
+Llama 3-70B,NVIDIA H100,Meta AI,0
+Llama 3.1-405B,NVIDIA H100,Meta AI,0
+Llama 3.2 11B,NVIDIA H100,Meta AI,0
+Llama 3.3 70B,NVIDIA H100,Meta AI,0
+Llama 4 Behemoth (preview),NVIDIA H100,Meta AI,0
+Llama Guard,NVIDIA A100,Meta AI,0
+Megatron-Turing NLG 530B,NVIDIA A100,"Microsoft, Nvidia",0
+Mistral Large,NVIDIA H100,Mistral AI,0
+MolmoAct 2,NVIDIA H100,"Allen Institute for AI, Amazon, Cortex AI, Johns Hopkins University, National University of Singapore, University of Pennsylvania, University of Washington",0
+Movie Gen Video,NVIDIA H100,Meta AI,0
+NLLB,NVIDIA A100,Meta AI,0
+NVLM-D 72B,NVIDIA H100,Nvidia,0
+NVLM-H 72B,NVIDIA H100,Nvidia,0
+NVLM-X 72B,NVIDIA H100,Nvidia,0
+Nemotron 3-Nano-30B-A3B,NVIDIA H100,Nvidia,0
+Nemotron-3-8B,NVIDIA A100,Nvidia,0
+Nemotron-4 340B,NVIDIA H100,Nvidia,0
+Nucleotide Transformer,NVIDIA A100,"InstaDeep, Nvidia, Technical University of Munich",0
+OPT-175B,NVIDIA A100,Meta AI,0
+Olmo 3,NVIDIA H100,Allen Institute for AI,0
+OpenVLA,NVIDIA A100,"Google DeepMind, Massachusetts Institute of Technology (MIT), Physical Intelligence, Stanford University, Toyota Research Institute, University of California (UC) Berkeley",0
+Reka Core,"NVIDIA H100, NVIDIA A100",Reka AI,0
+S4,NVIDIA A100,Stanford University,0
+STORM-B/8,NVIDIA A100,"Georgia Institute of Technology, Nvidia, Stanford University, University of Southern California",0
+SauTech,NVIDIA A100,"Saudi Company for Artificial Intelligence, Saudi Data and Artificial Intelligence Authority",0
+Segment Anything Model,NVIDIA A100,Meta AI,0
+Show-1,NVIDIA A100,National University of Singapore,0
+Stable Diffusion (LDM-KL-8-G),NVIDIA A100,"Heidelberg University, Ludwig Maximilian University of Munich, Runway",0
+StarCoder,NVIDIA A100,"Alan Turing Institute, Carnegie Mellon University (CMU), Columbia University, CSIRO, Data61, Discover Dollar, EleutherAI, Forschungszentrum Julich, Hugging Face, IBM, Johns Hopkins University, Leipzig University, Massachusetts Institute of Technology (MIT), McGill University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), Monash University, New York University (NYU), Northeastern University, Queen Mary University of London, Roblox, Saama, SAP, ScaDS.AI, Sea AI Lab, ServiceNow, Stanford University, Technical University of Munich, Technion - Israel Institute of Technology, Telefonica, Toloka, UnfoldML, University of Allahabad, University of British Columbia (UBC), University of Notre Dame, University of Vermont, Weizmann Institute of Science, Wellesley College",0
+Statement Curriculum Learning,NVIDIA A100,OpenAI,0
+Tranception,NVIDIA A100,"Cohere, Harvard Medical School, University of Oxford",0
+Turing ULRv5,NVIDIA A100,Microsoft,0
+VAETKI,NVIDIA H100,NC AI,0
+VILA-13B,NVIDIA A100,"Massachusetts Institute of Technology (MIT), Nvidia",0
+VILA1.5-13B,NVIDIA A100,"Massachusetts Institute of Technology (MIT), Nvidia",0
+Volcano 13B,NVIDIA A100,"Korea Advanced Institute of Science and Technology (KAIST), Korea University, LG",0
+XGLM-7.5B,NVIDIA A100,"Facebook AI Research, Meta AI",0
+eDiff-I,NVIDIA A100,Nvidia,0
+gpt-oss-120b,NVIDIA H100,OpenAI,0
+gpt-oss-20b,NVIDIA H100,OpenAI,0

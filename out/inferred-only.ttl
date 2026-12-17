@@ -1,0 +1,3454 @@
+@prefix ara-o: <http://example.org/ara/ontology#> .
+
+<http://example.org/ara/hardware/amd-mi250x> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v1> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v2> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v3> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v4> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v5e> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v5p> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v6e> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/google-tpu-v7> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-a10> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-a100> a ara-o:ExportControlledChip,
+        ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-a800> a ara-o:ExportControlledChip,
+        ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-b200> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-b300> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-c2075> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gb200> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gb300> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gp100> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-1080> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-285> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-480> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-580> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-590> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-780> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-980> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-titan> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-titan-black> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-gtx-titan-x> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-h100> a ara-o:ExportControlledChip,
+        ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-h200> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-h800> a ara-o:ExportControlledChip,
+        ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k20m> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k20x> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k40c> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k40m> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k40s> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k40t> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k6000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-k80> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-m40> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-p100> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-p600> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-2080> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-3090> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-4000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-4090> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-5000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-6000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-8000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-rtx-a6000> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-s1070> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-titan-rtx> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-titan-xp> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-v100> a ara-o:Hardware .
+
+<http://example.org/ara/hardware/nvidia-v100s> a ara-o:Hardware .
+
+<http://example.org/ara/model/3ddfa> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/3dmm-cnn> a ara-o:OpenModel .
+
+<http://example.org/ara/model/4-layer-qrnn-h-2500> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/6-act-tether> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/a-x-k1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/a-x-k2> a ara-o:OpenModel .
+
+<http://example.org/ara/model/a3c-ff-hs> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ablang-heavy-sequences> a ara-o:OpenModel .
+
+<http://example.org/ara/model/acf-wider> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/adam-cifar-10> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/adaptive-input-transformer-rd> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/adaptive-inputs-layerdrop> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/adaptive-subgrad> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/adm> a ara-o:OpenModel .
+
+<http://example.org/ara/model/afm-on-device> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/afm-server> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/agent57> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/agile-soccer-robot> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/albert> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/albert-xxlarge> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/alexatm-20b> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/alicemind-mmu> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/align> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alm-1-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphacode> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphafold> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphafold-3> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/alphageometry> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/alphago-fan> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphago-lee> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphago-master> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphago-zero> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphaproteo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphastar> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphatensor> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alphax-1> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/alphazero> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/alstm-depth-2-recurrentpolicy-wt2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/amazon-nova-pro> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/amazon-titan> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/andesgpt> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ankh-large> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/aramco-metabrain-ai> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/audiogen> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/audiolm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/awd-lstm> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/awd-lstm-3-layer-lstm-tied-continuous-cache-pointer-wt2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/awd-lstm-drill-dynamic-evaluation-wt2> a ara-o:OpenModel .
+
+<http://example.org/ara/model/awd-lstm-mos-dynamic-evaluation-wt2-2017> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/awd-lstm-mos-dynamic-evaluation-wt2-2018> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/awd-lstm-mos-partial-shuffled> a ara-o:OpenModel .
+
+<http://example.org/ara/model/awd-lstm-mos-pdr-dynamic-evaluation-wt2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/awd-lstm-wt-cache-iog-wt2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/bart-large> a ara-o:OpenModel .
+
+<http://example.org/ara/model/base-lm-knn-lm-continuous-cache> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/basic-l> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/basic-l-lion> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/bayesian-automated-hyperparameter-tuning> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/beam-1-0> a ara-o:OpenModel .
+
+<http://example.org/ara/model/beit-3> a ara-o:OpenModel .
+
+<http://example.org/ara/model/bert-large-cas-ptb-wt2-wt103> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/bidaf> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/big-little-net> a ara-o:OpenModel .
+
+<http://example.org/ara/model/big-little-net-speech> a ara-o:OpenModel .
+
+<http://example.org/ara/model/big-transfer-bit-l> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/big-transformer-for-back-translation> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/bigbigan> a ara-o:OpenModel .
+
+<http://example.org/ara/model/bigssl> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/blip-2-q-former> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/bloomberggpt> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/blstm-for-handwriting-1> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/blstm-for-handwriting-2> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/bp-dbn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/byt5-xxl> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/calm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/camembert> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/ccl> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/cfss> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/chai-1> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/char-cnn-bilstm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/chatglm3-6b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/chatgpt-images-2-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/cicero> a ara-o:OpenModel .
+
+<http://example.org/ara/model/claude> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-3-5-sonnet> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/claude-3-5-sonnet-october-2024> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-3-7-sonnet> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/claude-3-opus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-3-sonnet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-fable-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-fable-5-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-fable-5-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-haiku-4-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-mythos-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-mythos-5-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-mythos-preview> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-4> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-4-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-4-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-4-7> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-4-8> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-opus-5-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-sonnet-4> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-sonnet-4-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/claude-sonnet-5-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/clip-resnet-50> a ara-o:OpenModel .
+
+<http://example.org/ara/model/cnn-committee-mnist> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/cnn-committee-nist> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/cnn-committee-traffic-sign> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/coatnet> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/coca> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/codefusion-python> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/codet5> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/codet5-base> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/codet5-large> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/cogview> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/cohere-command-a> a ara-o:OpenModel .
+
+<http://example.org/ara/model/cohere-embed> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/composer-2-5> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/computer-using-agent-cua> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/conformer> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/conformer-wav2vec-2-0-noisy-student> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/context-dependent-rnn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/contextnet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/contextnet-noisy-student> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/cpc-v2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/cpm-large> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/crazy-stone> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/cross-lingual-pos-tagger> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ct-mos-wt2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ctm-cifar-10> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/curl> a ara-o:OpenModel .
+
+<http://example.org/ara/model/dac-csr> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dall-e> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dalle-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dalle-3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/data2vec-language> a ara-o:OpenModel .
+
+<http://example.org/ara/model/data2vec-speech> a ara-o:OpenModel .
+
+<http://example.org/ara/model/data2vec-vision> a ara-o:OpenModel .
+
+<http://example.org/ara/model/dbrx> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/dcn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dcnn> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dd-ppo> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ddpm-ip-celeba> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deberta> a ara-o:OpenModel .
+
+<http://example.org/ara/model/decision-tree-classification> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deep-belief-nets> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deep-blue> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/deep-cnn-cots> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/deepface> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deepl-llm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/deeplab-2017> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deeploc> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deepnash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/deepnet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/deepseek-v2-5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deepseek-v3-mar-2025> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/deepseek-v4-1-flash> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deepseek-v4-1-flash-1017> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deepseek-v4-flash> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deepseek-v4-pro> a ara-o:OpenModel .
+
+<http://example.org/ara/model/deepstack> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/deit-b> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/delight> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/denoising-diffusion-probabilistic-models-lsun-bedroom> a ara-o:OpenModel .
+
+<http://example.org/ara/model/densenet-264> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/densephrases> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/detic> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/detr> a ara-o:OpenModel .
+
+<http://example.org/ara/model/diffdock> a ara-o:OpenModel .
+
+<http://example.org/ara/model/diffusion-gan> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/dinov2> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/diplodocus> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/discriminator-guidance> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/distilbert> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ditto> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dl-scaling-image> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dl-scaling-lm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dl-scaling-speech> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dlrm-2020> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dlwp> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dncnn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dnn-em-segmentation> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/doubao-1-5-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/doubao-pro> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/doubao-seed-2-0-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/double-dqn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dreamerv3> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dropout-cifar> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dropout-imagenet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dropout-lstm-noise-bernoulli-wt2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/dropout-mnist> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dropout-svhn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dropout-timit> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dtn-domain-transfer-network> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/dueling-dqn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ediff-i> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/efficientdet> a ara-o:OpenModel .
+
+<http://example.org/ara/model/efficientnet-l2> a ara-o:OpenModel .
+
+<http://example.org/ara/model/efficientnetv2-xl> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/efficientzero> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ei-rehn-1000d> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/electra> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/emdr> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/en-2as-with-performance-reward> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/encodec> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/enhancenet> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ensemble-awd-lstm-doc-fin-5-wt2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/ernie-3-0> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ernie-3-0-titan> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ernie-3-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ernie-4-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ernie-4-0-turbo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ernie-doc-247m> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ernie-gen-large> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ernie-vilg> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/error-propagation> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/esm1b> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/esm2-15b> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/esm3-98b> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/eva-01> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/eve> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/exaone-4-0-32b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/exaone-4-5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/exaone-path-2-0> a ara-o:OpenModel .
+
+<http://example.org/ara/model/falcon-180b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/falcon-40b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/faster-r-cnn> a ara-o:OpenModel .
+
+<http://example.org/ara/model/feedback-transformer> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ffn-swiglu> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/fgn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/firefly> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/fixres-resnext-101-wsl> a ara-o:OpenModel .
+
+<http://example.org/ara/model/florence> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/fold2seq> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/fourcastnet> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/fraternal-dropout-awd-lstm-3-layer-wt2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ftw-for-the-win> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/fugatto-1> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/fusion-in-encoder> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/galactica> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gan-advancer> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gated-hornn-3rd-order> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gato> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gawwn> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/gemini-1-0-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-1-0-ultra> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gemini-1-5-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-2-0-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-2-5-deep-think> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/gemini-2-5-pro-jun-2025> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-2-5-pro-mar-2025> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-2-5-pro-may-2025> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-0-flash-lite> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-5-flash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-8-flash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-deep-think> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-3-pro-image-nano-banana-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-4-argon> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-4-carbon> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-embedding> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-exp-1114> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-flash-3-1-tts> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-nano-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-nano-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gemini-robotics-er-1-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gen-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gen-1-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gen-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gencast> a ara-o:OpenModel .
+
+<http://example.org/ara/model/gencnn-dyn-eval> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/generative-bst> a ara-o:OpenModel .
+
+<http://example.org/ara/model/genslm> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/german-electra-large> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gl-lwgc-awd-mos-lstm-dynamic-evaluation-wt2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/glam> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/glm-130b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/glm-4-6> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/glm-4-plus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/glm-5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/glm-5-1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/glm-5-3-flash> a ara-o:OpenModel .
+
+<http://example.org/ara/model/gnmt> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gnn> a ara-o:OpenModel .
+
+<http://example.org/ara/model/gnome-for-crystal-discovery> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/go-explore> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/goat> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gopher-280b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt-2-1-5b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt-2-medium-flashattention> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt-3-5-davinci-002> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/gpt-3-5-turbo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-3-5-turbo-instruct> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-4-5> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gpt-4o-mini> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gpt-5-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-1-codex> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-1-codex-max> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-1-instant> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-2-codex> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-2-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-3-codex> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-3-codex-spark> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-4-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-5-instant> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-5-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-mini> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-nano> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-5-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-6-1-sol> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-6-astra> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gpt-6-sol> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-image-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-image-1-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-image-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-image-2-5-flare> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-image-2-5-sunburst> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gpt-neox-20b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt-oss-120b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt-oss-20b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/gpt3-2-7b-flashattention-2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/gr-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/graphcast> a ara-o:OpenModel .
+
+<http://example.org/ara/model/grok-1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/grok-2> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/grok-3> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/grok-4> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/grok-4-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grok-4-1-fast> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grok-4-20> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grok-4-7> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grok-4-heavy> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grok-voice-3-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/grus> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/gshard-dense> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/gsm> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/hairuo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/hanabi-4-player> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/harrison-rad-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/hierarchical-reasoning-model-hpm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/hierarchical-scene-labeling-stanford-background> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/high-performance-cnn-norb> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/hopfield-networks-2020> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/hra> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/hubert> a ara-o:OpenModel .
+
+<http://example.org/ara/model/hunyuan-large> a ara-o:OpenModel .
+
+<http://example.org/ara/model/hunyuan-turbo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/hunyuan-turbos> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/hybrid-h3-2-7b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/hyenadna> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/hyperclova-204b> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/hyperclova-x-seed-32b-think> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ibm-model-4> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/icccp> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/imagen> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/imagen-4> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/impala> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/inception-v3> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/incoder-6-7b> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/infinity> a ara-o:OpenModel .
+
+<http://example.org/ara/model/inflated-3d-convnet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/inflection-2> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/inflection-2-5> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/inkling> a ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/inkling-2-small> a ara-o:OpenModel .
+
+<http://example.org/ara/model/internimage> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/internlm> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/iss> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/jais> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/jamba-1-5-large> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/jft> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/jurassic-1-jumbo> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/k0-math> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/kaiju-large> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/kaiju-medium> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/kaiju-small> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/katago> a ara-o:OpenModel .
+
+<http://example.org/ara/model/kimi-explorer> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/kimi-k1-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/kimi-k3> a ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/lanet-l-cifar-10> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/latent-semantic-analysis> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ldm-1-45b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/lf-mmi> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/libratus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ling-1t> a ara-o:OpenModel .
+
+<http://example.org/ara/model/llama-3-1-405b> a ara-o:ExportExposedModel,
+        ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/llama-3-3-70b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/llama-3-70b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/llama-4-behemoth-preview> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/llama-4-maverick> a ara-o:OpenModel .
+
+<http://example.org/ara/model/llama-4-scout> a ara-o:OpenModel .
+
+<http://example.org/ara/model/llama-65b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/local-binary-patterns-for-facial-recognition> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/longcat-2-0> a ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/longcat-flash> a ara-o:OpenModel .
+
+<http://example.org/ara/model/longt5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/lrcn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/lstm-dynamic-eval> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/lstm-neuralcache> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/ltm-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/m4-50b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/m6-t> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mai-base-2> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/mai-code-1-flash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mai-image-2-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mai-image-2-5-flash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/make-a-scene> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/make-a-video> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mamba-24m-sc09> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/manigaussian> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/matrixfac-for-recommenders> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/meb> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/medbert> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/meena> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/megascale-production> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/megasyn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/megatron-bert> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/megatron-lm-1-2b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/megatron-lm-8-3b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/megatron-turing-nlg-530b> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/memoreader> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mercury> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mercury-2-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mesh-tensorflow-transformer-2-9b-translation> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mesh-tensorflow-transformer-4-9b-language> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/meta-pseudo-labels> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/meta-s-generative-ads-model-gem> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/metalm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/metnet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/midjourney-v1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mimo-v2-5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mimo-v2-5-pro> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mimo-v2-6-pro> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mimo-v2-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/minimax-m2> a ara-o:OpenModel .
+
+<http://example.org/ara/model/minimax-m2-1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/minimax-m3> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mistral-large> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/mistral-large-4> a ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/mistral-medium-3-5> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mistral-ocr> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mixtral-8x7b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/mlp-with-back-propagation> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mm1-30b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/mmlstm-ptb> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mmlstm-wt-2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mnemonic-reader> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/moco> a ara-o:OpenModel .
+
+<http://example.org/ara/model/moe-multi> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mogrifier-d2-mos2-mc-dynamic-eval> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/mogrifier-rlstm-wt2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/molmoact-2> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/motif-3> a ara-o:OpenModel .
+
+<http://example.org/ara/model/movie-gen-video> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/ms-ensemble-speech-recognition> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/msa-transformer> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/mt-dnn> a ara-o:OpenModel .
+
+<http://example.org/ara/model/multi-cell-lstm> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/multi-scale-dilated-cnn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/multiband-diffusion> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/multiresolution-cnn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/muse-spark> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/muse-spark-1-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/muse-spark-1-3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/muse-wonder> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/muse-wonder-full> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/musenet> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/musicgen> a ara-o:OpenModel .
+
+<http://example.org/ara/model/muzero> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/nas-ess-23m> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/nas-with-base-8-and-shared-embeddings> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/nemotron-3-8b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/nemotron-3-nano-30b-a3b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/nemotron-3-super> a ara-o:OpenModel .
+
+<http://example.org/ara/model/nemotron-3-ultra> a ara-o:OpenModel .
+
+<http://example.org/ara/model/nemotron-4-340b> a ara-o:ExportExposedModel,
+        ara-o:OpenFrontierModel,
+        ara-o:OpenModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/netsurfp-2-0> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/neumf-pinterest> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/neuro-symbolic-concept-learner> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/nllb> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/nlp-from-scratch> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/nmt-transformer-437m> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/noisy-student-l2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/noisynet-dueling> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/npd> a ara-o:OpenModel .
+
+<http://example.org/ara/model/nucleotide-transformer> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/nuwa> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/nvila-15b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/o1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/o1-mini> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/o1-preview> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/o1-pro> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/o3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/o3-mini> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/octo-base> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/olmo-3> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/omegaplm> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/once-for-all> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/one-peace> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/openai-five> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/openai-five-rerun> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/openevidence-darwin> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/or-wideresnet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/pali> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/palmyra-x-003> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/palmyra-x-004> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/pangu> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/pangu-ultra> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/pangu-weather> a ara-o:OpenModel .
+
+<http://example.org/ara/model/parti> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/perceiver-io-optical-flow> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/perceptron-mark-i> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/permuteformer> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/pg-swgan> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/phenaki> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/photo-geometric-autoencoder> a ara-o:OpenModel .
+
+<http://example.org/ara/model/phrasecond> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/pixeldance> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/plato-xl> a ara-o:OpenModel .
+
+<http://example.org/ara/model/plug> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/pluribus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/pointer-sentinel-lstm-medium> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/polycoder> a ara-o:OpenModel .
+
+<http://example.org/ara/model/pooling-cnn-caltech-101> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/pooling-cnn-norb> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/proberta> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/progen2-xlarge> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/projected-gan> a ara-o:OpenModel .
+
+<http://example.org/ara/model/proteinbert> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/prototypical-networks> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/prott5-xl-u50> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/pyramidnet> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qrnn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen-3-6-plus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen-3-8-max> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen-72b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen-audio-chat> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen-vl-max> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen1-5-72b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen2-5-32b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-235b-a22b-jul-2025> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-235b-a22b-thinking-jul-2025> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-5-122b-a10b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-5-35b-a3b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-5-397b-a17b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-5-omni-flash> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen3-5-omni-plus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen3-7-plus> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen3-8-2-4t-a95b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-coder-480b-a35b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/qwen3-max> a ara-o:ClosedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/qwen3-max-thinking> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/qwen3-omni-30b-a3b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/r-fcn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/rainbow-dqn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ranknet> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/raptorx-contact> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/rational-dqn-average> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/rdt-1b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/reka-core> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/relational-memory-core> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/relu-speech> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/resnet-200> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/resnext-101-32x48d> a ara-o:OpenModel .
+
+<http://example.org/ara/model/resnext-101-644d> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/resnext-101-billion-scale> a ara-o:OpenModel .
+
+<http://example.org/ara/model/resnext-50> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/retrieval-augmented-generator> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/retro-7b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/ripple-65b-preview> a ara-o:OpenModel .
+
+<http://example.org/ara/model/rnn-lda-kn5-cache> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/rnn-wer> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/rnnsearch-50> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/rntn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/robot-parkour> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/roformer> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/rosettafold-all-atom-rfaa> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/routing-transformer-wt-103> a ara-o:OpenModel .
+
+<http://example.org/ara/model/rt-1> a ara-o:OpenModel .
+
+<http://example.org/ara/model/rt-trajectory> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/s-norm> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/s4> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/sandwich-transformer> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/sautech> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/sde> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/seed-1-6-thinking> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/seed1-5-vl> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/seedance-2-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/seededit> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/seedrealtime> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/seer> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/segatron-xl-large-m-384-hcp> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/segmental-rnn> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/selective-search> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/semexp> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/senet-imagenet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/sensechat-5-5> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/show-1> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/simclr> a ara-o:OpenModel .
+
+<http://example.org/ara/model/simplenet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/skywork-13b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/solar-open-100b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/solar-open2-250b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/sora> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/sora-2-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/sora-turbo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/sparse-all-mlp> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/spatial-pyramid-matching> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/spider2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/spn-4-kn5> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/spn-imagenet-128> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/sppnet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/squeezenet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/srgan> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/sru-large> a ara-o:OpenModel .
+
+<http://example.org/ara/model/st-moe> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/stable-diffusion-3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/stable-diffusion-xl-sdxl> a ara-o:OpenModel .
+
+<http://example.org/ara/model/stable-point-aware-3d-spar3d> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/stacked-denoising-autoencoders> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/starcoder> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/stargan-v2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/statement-curriculum-learning> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/step-5-preview> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/storm-b-8> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/student-of-games> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/stylegan> a ara-o:OpenModel .
+
+<http://example.org/ara/model/stylegan2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/stylegan3-r> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/stylegan3-t> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/suno-v4> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/super-vector-coding> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/support-vector-machines> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/svm-cnn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/swe-1-6> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/swift> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/swin-transformer-v2-swinv2-g> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/switch> a ara-o:OpenModel .
+
+<http://example.org/ara/model/t-dmca> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/t-nlrv5-xxl> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/t5-3b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/ta-cnn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/table-tennis-agent> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/talk-convolution> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/tc-dnn-blstm-dnn> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/tcan-wt2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/tcn-p-mnist> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/telechat2-115b> a ara-o:OpenModel .
+
+<http://example.org/ara/model/tencent-hy3> a ara-o:OpenModel .
+
+<http://example.org/ara/model/tencent-hy3-preview> a ara-o:OpenModel .
+
+<http://example.org/ara/model/tencent-hy4-preview> a ara-o:OpenModel .
+
+<http://example.org/ara/model/tensor-transformer-1core-pn-wt103> a ara-o:OpenModel .
+
+<http://example.org/ara/model/tfe-svm> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/thumbs-up> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/tml-interaction-small> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/top-down-frozen-classifier> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transe> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transfer-learning> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/transformer> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transformer-elmo> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transformer-librivox-decoding-rescoring> a ara-o:OpenModel .
+
+<http://example.org/ara/model/transformer-local-attention-nest-b> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/transformer-simple-recurrent-unit> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transformer-xl-define-141m> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/transformer-xl-rms-dynamic-eval> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/transformerxl-spectrum-control> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/trellisnet> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/trinet> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/trocr> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/trpo> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/trrosetta> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/true-regularization-finetune-dynamic-eval> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/turing-nlg> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/turing-ulrv5> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/two-stage-feature-extraction-mnist> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/u-net> a ara-o:OpenModel .
+
+<http://example.org/ara/model/udsmprot> a ara-o:OpenModel .
+
+<http://example.org/ara/model/vaetki> a ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/vall-e> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/variational-untied-weights-mc-lstm-large> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/vd-lstm-real-large> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/vega-v2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/veo-2> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/veo-3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/veo-3-1> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/vit-22b> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/vit-base-32> a ara-o:OpenModel .
+
+<http://example.org/ara/model/vit-g-model-soup> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/vq-vae> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/vqgan-clip> a ara-o:OpenModel .
+
+<http://example.org/ara/model/w-a-l-t> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/walking-minotaur-robot> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/wave2vec-2-0-large> a ara-o:OpenModel .
+
+<http://example.org/ara/model/weathernext-3> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/wenet-penn-treebank> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/wgan-gp> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/whisper> a ara-o:OpenModel .
+
+<http://example.org/ara/model/xglm-7-5b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/xlm> a ara-o:OpenModel .
+
+<http://example.org/ara/model/xlm-roberta> a ara-o:OpenModel .
+
+<http://example.org/ara/model/xlmr-xxl> a ara-o:OpenModel .
+
+<http://example.org/ara/model/xlnet> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/xmc-gan> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/xtrimopglm-100b> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/yi-large> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/yi-lightning> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel .
+
+<http://example.org/ara/model/yolo> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/model/yolov2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/yolov3> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/yolox-x> a ara-o:OpenModel .
+
+<http://example.org/ara/model/yuan-1-0> a ara-o:ClosedModel .
+
+<http://example.org/ara/model/zidong-taichu> a ara-o:CollaborativeModel,
+        ara-o:OpenModel .
+
+<http://example.org/ara/model/zip-cnn> a ara-o:CollaborativeModel .
+
+<http://example.org/ara/org/01-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/aalto-university> a ara-o:Organization .
+
+<http://example.org/ara/org/adobe> a ara-o:Organization .
+
+<http://example.org/ara/org/advanced-telecommunications-research-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/ai21-labs> a ara-o:Organization .
+
+<http://example.org/ara/org/aimst-university> a ara-o:Organization .
+
+<http://example.org/ara/org/alan-turing-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/alibaba> a ara-o:Organization .
+
+<http://example.org/ara/org/alibaba-damo-academy> a ara-o:Organization .
+
+<http://example.org/ara/org/allen-institute-for-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/amazon> a ara-o:Organization .
+
+<http://example.org/ara/org/amd> a ara-o:Organization .
+
+<http://example.org/ara/org/ant-group> a ara-o:Organization .
+
+<http://example.org/ara/org/anthropic> a ara-o:Organization .
+
+<http://example.org/ara/org/apple> a ara-o:Organization .
+
+<http://example.org/ara/org/asapp> a ara-o:Organization .
+
+<http://example.org/ara/org/at-t> a ara-o:Organization .
+
+<http://example.org/ara/org/baidu> a ara-o:Organization .
+
+<http://example.org/ara/org/bar-ilan-university> a ara-o:Organization .
+
+<http://example.org/ara/org/bayerische-staatsbibliothek-muenchen> a ara-o:Organization .
+
+<http://example.org/ara/org/beihang-university> a ara-o:Organization .
+
+<http://example.org/ara/org/beijing-academy-of-artificial-intelligence-baai> a ara-o:Organization .
+
+<http://example.org/ara/org/beijing-institute-of-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/beijing-university-of-posts-and-telecommunications> a ara-o:Organization .
+
+<http://example.org/ara/org/bell-laboratories> a ara-o:Organization .
+
+<http://example.org/ara/org/ben-gurion-university-of-the-negev> a ara-o:Organization .
+
+<http://example.org/ara/org/bigscience> a ara-o:Organization .
+
+<http://example.org/ara/org/biological-cybernetics> a ara-o:Organization .
+
+<http://example.org/ara/org/biomap-research> a ara-o:Organization .
+
+<http://example.org/ara/org/bloomberg> a ara-o:Organization .
+
+<http://example.org/ara/org/brno-university-of-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/brown-university> a ara-o:Organization .
+
+<http://example.org/ara/org/bytedance> a ara-o:Organization .
+
+<http://example.org/ara/org/california-institute-of-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/capital-one> a ara-o:Organization .
+
+<http://example.org/ara/org/carleton-university> a ara-o:Organization .
+
+<http://example.org/ara/org/carnegie-mellon-university-cmu> a ara-o:Organization .
+
+<http://example.org/ara/org/cenparmi> a ara-o:Organization .
+
+<http://example.org/ara/org/centre-de-recherche-en-automatique-de-nancy-cran> a ara-o:Organization .
+
+<http://example.org/ara/org/cerebras> a ara-o:Organization .
+
+<http://example.org/ara/org/chai-discovery> a ara-o:Organization .
+
+<http://example.org/ara/org/character-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/charles-university> a ara-o:Organization .
+
+<http://example.org/ara/org/china-telecom> a ara-o:Organization .
+
+<http://example.org/ara/org/chinese-academy-of-sciences> a ara-o:Organization .
+
+<http://example.org/ara/org/chinese-university-of-hong-kong-cuhk> a ara-o:Organization .
+
+<http://example.org/ara/org/chongqing-university-of-posts-and-telecommunications> a ara-o:Organization .
+
+<http://example.org/ara/org/cognition> a ara-o:Organization .
+
+<http://example.org/ara/org/cohere> a ara-o:Organization .
+
+<http://example.org/ara/org/collaborations-pharmaceuticals> a ara-o:Organization .
+
+<http://example.org/ara/org/columbia-university> a ara-o:Organization .
+
+<http://example.org/ara/org/compaq-crl> a ara-o:Organization .
+
+<http://example.org/ara/org/complutense-university-of-madrid> a ara-o:Organization .
+
+<http://example.org/ara/org/cornell-aeronautical-laboratory> a ara-o:Organization .
+
+<http://example.org/ara/org/cornell-university> a ara-o:Organization .
+
+<http://example.org/ara/org/courant-institute-of-mathematical-sciences> a ara-o:Organization .
+
+<http://example.org/ara/org/cuhk-shenzhen-research-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/cursor> a ara-o:Organization .
+
+<http://example.org/ara/org/cz-biohub-network> a ara-o:Organization .
+
+<http://example.org/ara/org/czech-technical-university> a ara-o:Organization .
+
+<http://example.org/ara/org/databricks> a ara-o:Organization .
+
+<http://example.org/ara/org/deepl> a ara-o:Organization .
+
+<http://example.org/ara/org/deepmind> a ara-o:Organization .
+
+<http://example.org/ara/org/deepscale> a ara-o:Organization .
+
+<http://example.org/ara/org/deepseek> a ara-o:Organization .
+
+<http://example.org/ara/org/deepset> a ara-o:Organization .
+
+<http://example.org/ara/org/dezhou-university> a ara-o:Organization .
+
+<http://example.org/ara/org/disney-research> a ara-o:Organization .
+
+<http://example.org/ara/org/dso-national-laboratories> a ara-o:Organization .
+
+<http://example.org/ara/org/duke-university> a ara-o:Organization .
+
+<http://example.org/ara/org/ecole-normale-superieure> a ara-o:Organization .
+
+<http://example.org/ara/org/eleutherai> a ara-o:Organization .
+
+<http://example.org/ara/org/eth-zurich> a ara-o:Organization .
+
+<http://example.org/ara/org/evolutionaryscale> a ara-o:Organization .
+
+<http://example.org/ara/org/facebook> a ara-o:Organization .
+
+<http://example.org/ara/org/facebook-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/facebook-ai-research> a ara-o:Organization .
+
+<http://example.org/ara/org/fraunhofer-heinrich-hertz-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/fudan-university> a ara-o:Organization .
+
+<http://example.org/ara/org/generalist> a ara-o:Organization .
+
+<http://example.org/ara/org/georgia-institute-of-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/google> a ara-o:Organization .
+
+<http://example.org/ara/org/google-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/google-brain> a ara-o:Organization .
+
+<http://example.org/ara/org/google-cloud> a ara-o:Organization .
+
+<http://example.org/ara/org/google-deepmind> a ara-o:Organization .
+
+<http://example.org/ara/org/google-research> a ara-o:Organization .
+
+<http://example.org/ara/org/grammarly> a ara-o:Organization .
+
+<http://example.org/ara/org/griffith-university> a ara-o:Organization .
+
+<http://example.org/ara/org/harrison-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/harvard-medical-school> a ara-o:Organization .
+
+<http://example.org/ara/org/harvard-university> a ara-o:Organization .
+
+<http://example.org/ara/org/hebrew-university-of-jerusalem> a ara-o:Organization .
+
+<http://example.org/ara/org/heidelberg-university> a ara-o:Organization .
+
+<http://example.org/ara/org/helsinki-university-of-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/huawei> a ara-o:Organization .
+
+<http://example.org/ara/org/huawei-noah-s-ark-lab> a ara-o:Organization .
+
+<http://example.org/ara/org/huazhong-university-of-science-and-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/hugging-face> a ara-o:Organization .
+
+<http://example.org/ara/org/ibm> a ara-o:Organization .
+
+<http://example.org/ara/org/idiap> a ara-o:Organization .
+
+<http://example.org/ara/org/idsia> a ara-o:Organization .
+
+<http://example.org/ara/org/ieee> a ara-o:Organization .
+
+<http://example.org/ara/org/inception-labs> a ara-o:Organization .
+
+<http://example.org/ara/org/inflection-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/inria> a ara-o:Organization .
+
+<http://example.org/ara/org/inspur> a ara-o:Organization .
+
+<http://example.org/ara/org/institute-for-advanced-study> a ara-o:Organization .
+
+<http://example.org/ara/org/institute-of-advanced-research-in-artificial-intelligence> a ara-o:Organization .
+
+<http://example.org/ara/org/intel-labs> a ara-o:Organization .
+
+<http://example.org/ara/org/isomorphic-labs> a ara-o:Organization .
+
+<http://example.org/ara/org/jacobs-university> a ara-o:Organization .
+
+<http://example.org/ara/org/jacobs-university-bremen> a ara-o:Organization .
+
+<http://example.org/ara/org/jagiellonian-university> a ara-o:Organization .
+
+<http://example.org/ara/org/jane-street> a ara-o:Organization .
+
+<http://example.org/ara/org/jd-com> a ara-o:Organization .
+
+<http://example.org/ara/org/jd-explore-academy> a ara-o:Organization .
+
+<http://example.org/ara/org/jiangnan-university> a ara-o:Organization .
+
+<http://example.org/ara/org/johannes-kepler-university-linz> a ara-o:Organization .
+
+<http://example.org/ara/org/johns-hopkins-university> a ara-o:Organization .
+
+<http://example.org/ara/org/karolinska-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/king-abdullah-university-of-science-and-technology-kaust> a ara-o:Organization .
+
+<http://example.org/ara/org/korea-advanced-institute-of-science-and-technology-kaist> a ara-o:Organization .
+
+<http://example.org/ara/org/korea-university> a ara-o:Organization .
+
+<http://example.org/ara/org/kunlun-inc> a ara-o:Organization .
+
+<http://example.org/ara/org/lg-ai-research> a ara-o:Organization .
+
+<http://example.org/ara/org/loria> a ara-o:Organization .
+
+<http://example.org/ara/org/magic> a ara-o:Organization .
+
+<http://example.org/ara/org/maluuba> a ara-o:Organization .
+
+<http://example.org/ara/org/massachusetts-institute-of-technology-mit> a ara-o:Organization .
+
+<http://example.org/ara/org/max-planck-institute-for-informatics> a ara-o:Organization .
+
+<http://example.org/ara/org/max-planck-institute-for-intelligent-systems> a ara-o:Organization .
+
+<http://example.org/ara/org/mcgill-university> a ara-o:Organization .
+
+<http://example.org/ara/org/megvii-inc> a ara-o:Organization .
+
+<http://example.org/ara/org/meituan-inc> a ara-o:Organization .
+
+<http://example.org/ara/org/meta-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/metamind-inc> a ara-o:Organization .
+
+<http://example.org/ara/org/michigan-state-university> a ara-o:Organization .
+
+<http://example.org/ara/org/microsoft> a ara-o:Organization .
+
+<http://example.org/ara/org/microsoft-research> a ara-o:Organization .
+
+<http://example.org/ara/org/microsoft-research-asia> a ara-o:Organization .
+
+<http://example.org/ara/org/midjourney> a ara-o:Organization .
+
+<http://example.org/ara/org/mila-quebec-ai-originally-montreal-institute-for-learning-algorithms> a ara-o:Organization .
+
+<http://example.org/ara/org/minimax> a ara-o:Organization .
+
+<http://example.org/ara/org/mistral-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/mitsubishi-electric-research-labs> a ara-o:Organization .
+
+<http://example.org/ara/org/mobvoi> a ara-o:Organization .
+
+<http://example.org/ara/org/monash-university> a ara-o:Organization .
+
+<http://example.org/ara/org/moonshot> a ara-o:Organization .
+
+<http://example.org/ara/org/motif-technologies> a ara-o:Organization .
+
+<http://example.org/ara/org/nanjing-university> a ara-o:Organization .
+
+<http://example.org/ara/org/nankai-university> a ara-o:Organization .
+
+<http://example.org/ara/org/nanyang-technological-university> a ara-o:Organization .
+
+<http://example.org/ara/org/national-cancer-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/national-institute-of-informatics> a ara-o:Organization .
+
+<http://example.org/ara/org/national-tsing-hua-university> a ara-o:Organization .
+
+<http://example.org/ara/org/national-university-of-singapore> a ara-o:Organization .
+
+<http://example.org/ara/org/naver> a ara-o:Organization .
+
+<http://example.org/ara/org/nc-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/nec-laboratories> a ara-o:Organization .
+
+<http://example.org/ara/org/netflix> a ara-o:Organization .
+
+<http://example.org/ara/org/new-york-university-nyu> a ara-o:Organization .
+
+<http://example.org/ara/org/nhk-broadcasting-science-research-laboratories> a ara-o:Organization .
+
+<http://example.org/ara/org/northeastern-university> a ara-o:Organization .
+
+<http://example.org/ara/org/ntt-communication-science-laboratories> a ara-o:Organization .
+
+<http://example.org/ara/org/nvidia> a ara-o:Organization .
+
+<http://example.org/ara/org/openai> a ara-o:Organization .
+
+<http://example.org/ara/org/oppo-mobile-telecommunications> a ara-o:Organization .
+
+<http://example.org/ara/org/oregon-state-university> a ara-o:Organization .
+
+<http://example.org/ara/org/peking-university> a ara-o:Organization .
+
+<http://example.org/ara/org/peng-cheng-laboratory> a ara-o:Organization .
+
+<http://example.org/ara/org/perplexity> a ara-o:Organization .
+
+<http://example.org/ara/org/physical-intelligence> a ara-o:Organization .
+
+<http://example.org/ara/org/pragmatic-theory-inc> a ara-o:Organization .
+
+<http://example.org/ara/org/prime-intellect> a ara-o:Organization .
+
+<http://example.org/ara/org/princeton-university> a ara-o:Organization .
+
+<http://example.org/ara/org/purdue-university> a ara-o:Organization .
+
+<http://example.org/ara/org/reed-college> a ara-o:Organization .
+
+<http://example.org/ara/org/reflection> a ara-o:Organization .
+
+<http://example.org/ara/org/reka-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/ricursive-intelligence> a ara-o:Organization .
+
+<http://example.org/ara/org/rinna> a ara-o:Organization .
+
+<http://example.org/ara/org/runway> a ara-o:Organization .
+
+<http://example.org/ara/org/rutgers-university> a ara-o:Organization .
+
+<http://example.org/ara/org/rwth-aachen-university> a ara-o:Organization .
+
+<http://example.org/ara/org/salesforce> a ara-o:Organization .
+
+<http://example.org/ara/org/salesforce-research> a ara-o:Organization .
+
+<http://example.org/ara/org/samsung> a ara-o:Organization .
+
+<http://example.org/ara/org/samsung-r-d-institute-russia> a ara-o:Organization .
+
+<http://example.org/ara/org/sandia-corporation> a ara-o:Organization .
+
+<http://example.org/ara/org/sapienza-universita-di-roma> a ara-o:Organization .
+
+<http://example.org/ara/org/saudi-company-for-artificial-intelligence> a ara-o:Organization .
+
+<http://example.org/ara/org/saudi-data-and-artificial-intelligence-authority> a ara-o:Organization .
+
+<http://example.org/ara/org/science-applications-international-corporation-saic> a ara-o:Organization .
+
+<http://example.org/ara/org/sensetime> a ara-o:Organization .
+
+<http://example.org/ara/org/seoul-national-university> a ara-o:Organization .
+
+<http://example.org/ara/org/shandong-university> a ara-o:Organization .
+
+<http://example.org/ara/org/shanghai-ai-lab> a ara-o:Organization .
+
+<http://example.org/ara/org/shanghai-jiao-tong-university> a ara-o:Organization .
+
+<http://example.org/ara/org/shanghai-qi-zhi-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/shanghaitech-university> a ara-o:Organization .
+
+<http://example.org/ara/org/shenzhen-institute-of-advanced-technology> a ara-o:Organization .
+
+<http://example.org/ara/org/singapore-university-of-technology-design> a ara-o:Organization .
+
+<http://example.org/ara/org/sk-telecom> a ara-o:Organization .
+
+<http://example.org/ara/org/sony> a ara-o:Organization .
+
+<http://example.org/ara/org/soochow-university> a ara-o:Organization .
+
+<http://example.org/ara/org/sorbonne-university> a ara-o:Organization .
+
+<http://example.org/ara/org/stability-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/stanford-university> a ara-o:Organization .
+
+<http://example.org/ara/org/stepfun> a ara-o:Organization .
+
+<http://example.org/ara/org/suno> a ara-o:Organization .
+
+<http://example.org/ara/org/supsi> a ara-o:Organization .
+
+<http://example.org/ara/org/technical-university-of-denmark> a ara-o:Organization .
+
+<http://example.org/ara/org/technical-university-of-munich> a ara-o:Organization .
+
+<http://example.org/ara/org/technology-innovation-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/tel-aviv-university> a ara-o:Organization .
+
+<http://example.org/ara/org/tencent> a ara-o:Organization .
+
+<http://example.org/ara/org/tensortour> a ara-o:Organization .
+
+<http://example.org/ara/org/texas-a-m> a ara-o:Organization .
+
+<http://example.org/ara/org/thinking-machines> a ara-o:Organization .
+
+<http://example.org/ara/org/tianjin-university> a ara-o:Organization .
+
+<http://example.org/ara/org/tohoku-university> a ara-o:Organization .
+
+<http://example.org/ara/org/tokyo-medical-and-dental-university> a ara-o:Organization .
+
+<http://example.org/ara/org/toshiba-cambridge-research-laboratory> a ara-o:Organization .
+
+<http://example.org/ara/org/toyota-technological-institute-at-chicago> a ara-o:Organization .
+
+<http://example.org/ara/org/tsinghua-university> a ara-o:Organization .
+
+<http://example.org/ara/org/tu-berlin> a ara-o:Organization .
+
+<http://example.org/ara/org/tu-darmstadt> a ara-o:Organization .
+
+<http://example.org/ara/org/twitter> a ara-o:Organization .
+
+<http://example.org/ara/org/uber-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/uc-irvine> a ara-o:Organization .
+
+<http://example.org/ara/org/universidad-nacional-de-san-martin> a ara-o:Organization .
+
+<http://example.org/ara/org/universite-de-technologie-de-compiegne-cnrs> a ara-o:Organization .
+
+<http://example.org/ara/org/universite-paris-est> a ara-o:Organization .
+
+<http://example.org/ara/org/university-at-buffalo> a ara-o:Organization .
+
+<http://example.org/ara/org/university-college-london-ucl> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-alberta> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-amsterdam> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-bern> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-bonn> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-california-los-angeles-ucla> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-california-san-diego> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-california-uc-berkeley> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-cambridge> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-chinese-academy-of-sciences> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-copenhagen> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-edinburgh> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-freiburg> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-hyderabad> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-illinois-urbana-champaign-uiuc> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-iowa> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-kansas> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-london> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-lubeck> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-maine> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-manchester> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-maryland> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-massachusetts-amherst> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-massachusetts-lowell> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-michigan> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-minnesota> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-montreal-universite-de-montreal> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-oslo> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-oulu> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-oxford> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-pittsburgh> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-sheffield> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-sherbrooke> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-siena> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-southern-california> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-surrey> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-sydney> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-technology-sydney> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-texas-at-austin> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-texas-at-houston> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-toronto> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-trento> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-turku> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-warwick> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-washington> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-waterloo> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-west-london> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-wisconsin-madison> a ara-o:Organization .
+
+<http://example.org/ara/org/university-of-zagreb> a ara-o:Organization .
+
+<http://example.org/ara/org/upstage> a ara-o:Organization .
+
+<http://example.org/ara/org/ut-austin> a ara-o:Organization .
+
+<http://example.org/ara/org/utrecht-university> a ara-o:Organization .
+
+<http://example.org/ara/org/visual-computing-institute> a ara-o:Organization .
+
+<http://example.org/ara/org/waseda-university> a ara-o:Organization .
+
+<http://example.org/ara/org/washington-university-in-st-louis> a ara-o:Organization .
+
+<http://example.org/ara/org/westlake-university> a ara-o:Organization .
+
+<http://example.org/ara/org/williams-college> a ara-o:Organization .
+
+<http://example.org/ara/org/writer> a ara-o:Organization .
+
+<http://example.org/ara/org/wuhan-ai-computing-center> a ara-o:Organization .
+
+<http://example.org/ara/org/wuhan-university> a ara-o:Organization .
+
+<http://example.org/ara/org/xai> a ara-o:Organization .
+
+<http://example.org/ara/org/xiaomi-corp> a ara-o:Organization .
+
+<http://example.org/ara/org/yahoo-research> a ara-o:Organization .
+
+<http://example.org/ara/org/york-university> a ara-o:Organization .
+
+<http://example.org/ara/org/z-ai-zhipu-ai> a ara-o:Organization .
+
+<http://example.org/ara/org/zhejiang-university-zju> a ara-o:Organization .
+
+<http://example.org/ara/org/zhuiyi-technology> a ara-o:Organization .
+
+<http://example.org/ara/model/0-5-pi-0-5> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/paligemma> .
+
+<http://example.org/ara/model/0-6-pi-0-6> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gemma-3-4b> .
+
+<http://example.org/ara/model/agentfounder-30b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-30b-a3b> .
+
+<http://example.org/ara/model/alexnet> ara-o:isBaseModelOf <http://example.org/ara/model/compact-deep> .
+
+<http://example.org/ara/model/allam-adapted-70b> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-70b> .
+
+<http://example.org/ara/model/alphafold-multimer> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/alphafold-2> .
+
+<http://example.org/ara/model/alphamissense> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/alphafold-2> .
+
+<http://example.org/ara/model/altclip-m9> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/clip-vit-l-14-336px> .
+
+<http://example.org/ara/model/apollo-7b> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/siglip-400m> .
+
+<http://example.org/ara/model/ar-ldm> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/stable-diffusion-1-2>,
+        <http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> .
+
+<http://example.org/ara/model/awd-lstm-doc-fin-23m> ara-o:isBaseModelOf <http://example.org/ara/model/fine-tuned-awd-lstm-doc-fin> .
+
+<http://example.org/ara/model/aya> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/mt5-xxl> .
+
+<http://example.org/ara/model/base-lm-gnn-knn> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/transformer-adaptive-input-embeddings-wt103> .
+
+<http://example.org/ara/model/batchnorm> a ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/googlenet-inceptionv1> .
+
+<http://example.org/ara/model/bert-rbp> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/dnabert> .
+
+<http://example.org/ara/model/blenderbot-3> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/opt-175b> .
+
+<http://example.org/ara/model/bloom-176b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/bluumi> .
+
+<http://example.org/ara/model/bluumi> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/bloom-176b> .
+
+<http://example.org/ara/model/cambrian-1-34b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/yi-34b> .
+
+<http://example.org/ara/model/chinchilla> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/flamingo> .
+
+<http://example.org/ara/model/claude-2> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/claude-2-1> .
+
+<http://example.org/ara/model/claude-2-1> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/claude-2> .
+
+<http://example.org/ara/model/clip-vit-l-14-336px> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/altclip-m9> .
+
+<http://example.org/ara/model/cms-rcnn> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg16> .
+
+<http://example.org/ara/model/codex> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-3-13b> .
+
+<http://example.org/ara/model/coedit-xxl> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/flan-t5-11b> .
+
+<http://example.org/ara/model/cogagent> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/cogvlm-17b>,
+        <http://example.org/ara/model/vicuna-7b-v0> .
+
+<http://example.org/ara/model/cogvideo> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/cogview2> .
+
+<http://example.org/ara/model/cogview2> ara-o:isBaseModelOf <http://example.org/ara/model/cogvideo> .
+
+<http://example.org/ara/model/compact-deep> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/alexnet> .
+
+<http://example.org/ara/model/composer-2> a ara-o:ClosedModel,
+        ara-o:FineTunedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/kimi-k2-5> ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/contriever> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/bert-large> .
+
+<http://example.org/ara/model/core> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-j-6b> .
+
+<http://example.org/ara/model/cross-lingual-alignment> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/elmo> .
+
+<http://example.org/ara/model/debertav3large> ara-o:isBaseModelOf <http://example.org/ara/model/debertav3large-kear> .
+
+<http://example.org/ara/model/debertav3large-kear> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/debertav3large> .
+
+<http://example.org/ara/model/deepseek-coder-v2-236b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/deepseek-v2-moe-236b> .
+
+<http://example.org/ara/model/deepseek-r1> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/deepseek-v3> .
+
+<http://example.org/ara/model/deepseek-r1-may-2025> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/deepseek-v3> .
+
+<http://example.org/ara/model/deepseek-v2-moe-236b> ara-o:isBaseModelOf <http://example.org/ara/model/deepseek-coder-v2-236b> .
+
+<http://example.org/ara/model/deepseek-v3-2-exp-base> ara-o:isBaseModelOf <http://example.org/ara/model/deepseekmath-v2> .
+
+<http://example.org/ara/model/deepseekmath-v2> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/deepseek-v3-2-exp-base> .
+
+<http://example.org/ara/model/diffusion-renderer> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/stable-video-diffusion> .
+
+<http://example.org/ara/model/dit-xl-2-cads> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/dit-xl-2>,
+        <http://example.org/ara/model/stable-diffusion-1-2>,
+        <http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> .
+
+<http://example.org/ara/model/dit-xl-2-discriminator-guidance> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/dit-xl-2>,
+        <http://example.org/ara/model/stable-diffusion-1-2>,
+        <http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> .
+
+<http://example.org/ara/model/dldl-pascal> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg16> .
+
+<http://example.org/ara/model/dnabert> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/bert-rbp> .
+
+<http://example.org/ara/model/dpo-on-pythia-2-8b> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/pythia-2-8b> .
+
+<http://example.org/ara/model/eagle-2> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-7b> .
+
+<http://example.org/ara/model/elmo> a ara-o:CollaborativeModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/cross-lingual-alignment> .
+
+<http://example.org/ara/model/ernie-4-5-300b-a47b> ara-o:isBaseModelOf <http://example.org/ara/model/ernie-4-5-vl-424b-a47b-4-5> .
+
+<http://example.org/ara/model/ernie-4-5-vl-424b-a47b-4-5> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/ernie-4-5-300b-a47b> .
+
+<http://example.org/ara/model/esm2-3b> ara-o:isBaseModelOf <http://example.org/ara/model/lep-ad> .
+
+<http://example.org/ara/model/esm2-650m> ara-o:isBaseModelOf <http://example.org/ara/model/ggnn> .
+
+<http://example.org/ara/model/eurus-2-7b-prime> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-math-7b-base> .
+
+<http://example.org/ara/model/exaone-3-5-32b> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/exaone-deep-32b> .
+
+<http://example.org/ara/model/exaone-deep-32b> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/exaone-3-5-32b> .
+
+<http://example.org/ara/model/ferret-13b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vicuna-13b-v0> .
+
+<http://example.org/ara/model/fine-tuned-awd-lstm-doc-fin> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/awd-lstm-doc-fin-23m> .
+
+<http://example.org/ara/model/fingpt-13b> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-13b> .
+
+<http://example.org/ara/model/flamingo> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/chinchilla> .
+
+<http://example.org/ara/model/flan-137b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/lamda> .
+
+<http://example.org/ara/model/flan-palm-540b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-540b> .
+
+<http://example.org/ara/model/funsearch> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-2> .
+
+<http://example.org/ara/model/gemini-2-5-flash> ara-o:isBaseModelOf <http://example.org/ara/model/gemini-2-5-flash-image-nano-banana> .
+
+<http://example.org/ara/model/gemini-2-5-flash-image-nano-banana> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gemini-2-5-flash> .
+
+<http://example.org/ara/model/gemini-2-5-flash-lite> ara-o:isBaseModelOf <http://example.org/ara/model/sima-2> .
+
+<http://example.org/ara/model/gemma-3-4b> ara-o:isBaseModelOf <http://example.org/ara/model/0-6-pi-0-6> .
+
+<http://example.org/ara/model/ggnn> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/esm2-650m> .
+
+<http://example.org/ara/model/glm-4-0116> ara-o:isBaseModelOf <http://example.org/ara/model/glm-4-0520> .
+
+<http://example.org/ara/model/glm-4-0520> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/glm-4-0116> .
+
+<http://example.org/ara/model/glm-4-5> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/glm-4-7> .
+
+<http://example.org/ara/model/glm-4-7> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/glm-4-5> .
+
+<http://example.org/ara/model/glm-5-2> ara-o:isBaseModelOf <http://example.org/ara/model/glm-5-3> .
+
+<http://example.org/ara/model/glm-5-3> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/glm-5-2> .
+
+<http://example.org/ara/model/goat-7b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-7b> .
+
+<http://example.org/ara/model/googlenet-inceptionv1> a ara-o:CollaborativeModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/batchnorm> .
+
+<http://example.org/ara/model/gpt-3-13b> ara-o:isBaseModelOf <http://example.org/ara/model/codex> .
+
+<http://example.org/ara/model/gpt-3-175b-davinci> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/instructgpt-175b> .
+
+<http://example.org/ara/model/gpt-3-6-7b> ara-o:isBaseModelOf <http://example.org/ara/model/instructgpt-6b> .
+
+<http://example.org/ara/model/gpt-3-xl> ara-o:isBaseModelOf <http://example.org/ara/model/instructgpt-1-3b> .
+
+<http://example.org/ara/model/gpt-4-jun-2023> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4-mar-2023> ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gpt-4-turbo-apr-2024> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4-turbo-nov-2023> .
+
+<http://example.org/ara/model/gpt-4-turbo-nov-2023> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4-turbo-apr-2024> .
+
+<http://example.org/ara/model/gpt-4o-mar-2025> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4o>,
+        <http://example.org/ara/model/gpt-4o-aug-2024>,
+        <http://example.org/ara/model/gpt-4o-jan-2025>,
+        <http://example.org/ara/model/gpt-4o-nov-2024> .
+
+<http://example.org/ara/model/gpt-4v> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4-mar-2023> .
+
+<http://example.org/ara/model/gpt-5-4> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-5-4-cyber> .
+
+<http://example.org/ara/model/gpt-5-4-cyber> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-5-4> .
+
+<http://example.org/ara/model/gpt-5-5> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-5-5-cyber> .
+
+<http://example.org/ara/model/gpt-5-5-cyber> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-5-5> .
+
+<http://example.org/ara/model/gpt-5-6-cyber> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-5-6-sol> .
+
+<http://example.org/ara/model/gpt-5-6-sol> ara-o:isBaseModelOf <http://example.org/ara/model/gpt-5-6-cyber> .
+
+<http://example.org/ara/model/gpt-6-luna> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-6-luna-decisions> .
+
+<http://example.org/ara/model/gpt-6-luna-decisions> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-6-luna> .
+
+<http://example.org/ara/model/gpt-j-6b> ara-o:isBaseModelOf <http://example.org/ara/model/core> .
+
+<http://example.org/ara/model/gqa-8-xxl> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/t5-11b> .
+
+<http://example.org/ara/model/hr-resnet101> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/resnet-101-imagenet> .
+
+<http://example.org/ara/model/imagebind> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vit-huge-14> .
+
+<http://example.org/ara/model/instructblip> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vicuna-13b-v0> .
+
+<http://example.org/ara/model/instructgpt-1-3b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-3-xl> .
+
+<http://example.org/ara/model/instructgpt-175b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-3-175b-davinci> .
+
+<http://example.org/ara/model/instructgpt-6b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-3-6-7b> .
+
+<http://example.org/ara/model/intellect-math> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-math-7b-base> .
+
+<http://example.org/ara/model/k-exaone> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/k-exaone-2-0> .
+
+<http://example.org/ara/model/k-exaone-2-0> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/k-exaone> .
+
+<http://example.org/ara/model/kepler> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/roberta-base> .
+
+<http://example.org/ara/model/kimi-k2> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/kimi-k2-thinking> .
+
+<http://example.org/ara/model/kimi-k2-6> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/kimi-k2-5> .
+
+<http://example.org/ara/model/kimi-k2-thinking> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/kimi-k2> .
+
+<http://example.org/ara/model/lamda> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/flan-137b> .
+
+<http://example.org/ara/model/lep-ad> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/esm2-3b> .
+
+<http://example.org/ara/model/llama-3-1-70b> ara-o:isBaseModelOf <http://example.org/ara/model/llama-3-1-nemotron-70b-instruct> .
+
+<http://example.org/ara/model/llama-3-1-8b> ara-o:isBaseModelOf <http://example.org/ara/model/llama-3-2-11b> .
+
+<http://example.org/ara/model/llama-3-1-nemotron-70b-instruct> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-3-1-70b> .
+
+<http://example.org/ara/model/llama-3-2-11b> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-3-1-8b> .
+
+<http://example.org/ara/model/llama-7b> ara-o:isBaseModelOf <http://example.org/ara/model/goat-7b> .
+
+<http://example.org/ara/model/llama-guard> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-7b> .
+
+<http://example.org/ara/model/llava> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vicuna-13b-v0> .
+
+<http://example.org/ara/model/llava-ov-72b> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-72b> .
+
+<http://example.org/ara/model/lmsi-palm> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-540b> .
+
+<http://example.org/ara/model/lrr-4x> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg16> .
+
+<http://example.org/ara/model/luke> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/roberta-large> .
+
+<http://example.org/ara/model/masked-autoencoders-vit-h> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vit-huge-14> .
+
+<http://example.org/ara/model/mathstral> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/mistral-7b> .
+
+<http://example.org/ara/model/med-palm-2> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-2> .
+
+<http://example.org/ara/model/mindlink-72b> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-72b> .
+
+<http://example.org/ara/model/minerva-540b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-540b> .
+
+<http://example.org/ara/model/mistral-7b> ara-o:isBaseModelOf <http://example.org/ara/model/mathstral> .
+
+<http://example.org/ara/model/mistral-large-2> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/pixtral-large> .
+
+<http://example.org/ara/model/mplug-owl2> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-7b> .
+
+<http://example.org/ara/model/mt0-13b> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/mt5-xxl> .
+
+<http://example.org/ara/model/musiclm> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/w2v-bert> .
+
+<http://example.org/ara/model/nekomata-14b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen-14b> .
+
+<http://example.org/ara/model/nvlm-d-72b> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-72b> .
+
+<http://example.org/ara/model/nvlm-h-72b> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-72b> .
+
+<http://example.org/ara/model/nvlm-x-72b> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-72b> .
+
+<http://example.org/ara/model/omnivec> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/bert-large> .
+
+<http://example.org/ara/model/ontoprotein> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/protbert-bfd> .
+
+<http://example.org/ara/model/openvla> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-7b> .
+
+<http://example.org/ara/model/opt-175b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/blenderbot-3> .
+
+<http://example.org/ara/model/oryx-34b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/yi-1-5-34b> .
+
+<http://example.org/ara/model/p1-235b-a22b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-235b-a22b> .
+
+<http://example.org/ara/model/pali-3> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/ul2> .
+
+<http://example.org/ara/model/paligemma> ara-o:isBaseModelOf <http://example.org/ara/model/0-5-pi-0-5> .
+
+<http://example.org/ara/model/palm-e> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-540b> .
+
+<http://example.org/ara/model/peptidebert> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/protbert-uniref> .
+
+<http://example.org/ara/model/pixtral-large> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/mistral-large-2> .
+
+<http://example.org/ara/model/pplx-70b-online> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-70b> .
+
+<http://example.org/ara/model/protbert-bfd> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/ontoprotein> .
+
+<http://example.org/ara/model/protbert-uniref> ara-o:isBaseModelOf <http://example.org/ara/model/peptidebert> .
+
+<http://example.org/ara/model/proteindt> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/scibert> .
+
+<http://example.org/ara/model/pythia-2-8b> ara-o:isBaseModelOf <http://example.org/ara/model/dpo-on-pythia-2-8b> .
+
+<http://example.org/ara/model/qwen-14b> ara-o:isBaseModelOf <http://example.org/ara/model/nekomata-14b> .
+
+<http://example.org/ara/model/qwen-7b> ara-o:isBaseModelOf <http://example.org/ara/model/qwen-vl> .
+
+<http://example.org/ara/model/qwen-image> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-vl-7b> .
+
+<http://example.org/ara/model/qwen-vl> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen-7b> .
+
+<http://example.org/ara/model/qwen2-5-7b> ara-o:isBaseModelOf <http://example.org/ara/model/eagle-2> .
+
+<http://example.org/ara/model/qwen2-5-coder-32b> ara-o:isBaseModelOf <http://example.org/ara/model/qwq-32b> .
+
+<http://example.org/ara/model/qwen2-5-instruct-72b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-72b> .
+
+<http://example.org/ara/model/qwen2-5-vl-7b> ara-o:isBaseModelOf <http://example.org/ara/model/qwen-image> .
+
+<http://example.org/ara/model/qwen3-8b> ara-o:isBaseModelOf <http://example.org/ara/model/qwen3-embedding> .
+
+<http://example.org/ara/model/qwen3-coder-next> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-next-80b-a3b> .
+
+<http://example.org/ara/model/qwen3-embedding> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-8b> .
+
+<http://example.org/ara/model/qwen3-next-80b-a3b> ara-o:isBaseModelOf <http://example.org/ara/model/qwen3-coder-next> .
+
+<http://example.org/ara/model/qwen3-vl-235b-a22b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-235b-a22b> .
+
+<http://example.org/ara/model/qwq-32b> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen2-5-coder-32b> .
+
+<http://example.org/ara/model/realm> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/flan-t5-11b> .
+
+<http://example.org/ara/model/resnet-101-imagenet> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/hr-resnet101> .
+
+<http://example.org/ara/model/roberta-base> ara-o:isBaseModelOf <http://example.org/ara/model/kepler> .
+
+<http://example.org/ara/model/rt-2-x> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/pali-x>,
+        <http://example.org/ara/model/rt-2>,
+        <http://example.org/ara/model/ul2> .
+
+<http://example.org/ara/model/saf-r-cnn> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg16> .
+
+<http://example.org/ara/model/scibert> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/proteindt> .
+
+<http://example.org/ara/model/seamlessm4t> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/w2v-bert> .
+
+<http://example.org/ara/model/segment-anything-model> a ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vit-huge-14> .
+
+<http://example.org/ara/model/sima-2> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gemini-2-5-flash-lite> .
+
+<http://example.org/ara/model/simcse> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/roberta-large> .
+
+<http://example.org/ara/model/sphinx-llama-2-13b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-13b> .
+
+<http://example.org/ara/model/ssd> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg16> .
+
+<http://example.org/ara/model/stable-video-diffusion> ara-o:isBaseModelOf <http://example.org/ara/model/diffusion-renderer> .
+
+<http://example.org/ara/model/template-adaptation> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vgg-face> .
+
+<http://example.org/ara/model/theseus-6-768> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/bert-large> .
+
+<http://example.org/ara/model/tongyi-deepresearch> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/qwen3-30b-a3b> .
+
+<http://example.org/ara/model/trancepteve> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/tranception> .
+
+<http://example.org/ara/model/tranception> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/trancepteve> .
+
+<http://example.org/ara/model/transformer-adaptive-input-embeddings-wt103> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/base-lm-gnn-knn> .
+
+<http://example.org/ara/model/transformer-xl-257m> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/transformer-xl-large-phrase-induction> .
+
+<http://example.org/ara/model/transformer-xl-large-phrase-induction> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/transformer-xl-257m> .
+
+<http://example.org/ara/model/u-palm-540b> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/palm-540b> .
+
+<http://example.org/ara/model/unicorn> a ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/t5-11b> .
+
+<http://example.org/ara/model/unifiedqa> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/t5-11b> .
+
+<http://example.org/ara/model/vgg-face> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/template-adaptation> .
+
+<http://example.org/ara/model/videomae-v2> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vit-g-14> .
+
+<http://example.org/ara/model/vila-13b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llama-2-13b> .
+
+<http://example.org/ara/model/vila1-5-13b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/siglip-400m> .
+
+<http://example.org/ara/model/vit-g-14-lit> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vit-g-14> .
+
+<http://example.org/ara/model/volcano-13b> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/llava-1-5>,
+        <http://example.org/ara/model/vicuna-13b-v0> .
+
+<http://example.org/ara/model/yi-1-5-34b> ara-o:isBaseModelOf <http://example.org/ara/model/oryx-34b> .
+
+<http://example.org/ara/model/yi-34b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/cambrian-1-34b> .
+
+<http://example.org/ara/model/alphafold-2> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/alphafold-multimer>,
+        <http://example.org/ara/model/alphamissense> .
+
+<http://example.org/ara/model/cogvlm-17b> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vicuna-7b-v0> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/cogagent> .
+
+<http://example.org/ara/model/deepseek-v3> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/deepseek-r1>,
+        <http://example.org/ara/model/deepseek-r1-may-2025> .
+
+<http://example.org/ara/model/flan-t5-11b> ara-o:isBaseModelOf <http://example.org/ara/model/coedit-xxl>,
+        <http://example.org/ara/model/realm> .
+
+<http://example.org/ara/model/gpt-4-mar-2023> a ara-o:ClosedModel,
+        ara-o:ExportExposedModel,
+        ara-o:SystemicRiskModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4-jun-2023>,
+        <http://example.org/ara/model/gpt-4v> ;
+    ara-o:subjectTo ara-o:EU_AI_Act_Art51 .
+
+<http://example.org/ara/model/gpt-4o-jan-2025> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4o>,
+        <http://example.org/ara/model/gpt-4o-aug-2024>,
+        <http://example.org/ara/model/gpt-4o-nov-2024> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4o-mar-2025> .
+
+<http://example.org/ara/model/kimi-k2-5> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/composer-2>,
+        <http://example.org/ara/model/kimi-k2-6> .
+
+<http://example.org/ara/model/llama-2-70b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/allam-adapted-70b>,
+        <http://example.org/ara/model/pplx-70b-online> .
+
+<http://example.org/ara/model/llava-1-5> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/vicuna-13b-v0> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/volcano-13b> .
+
+<http://example.org/ara/model/mt5-xxl> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/aya>,
+        <http://example.org/ara/model/mt0-13b> .
+
+<http://example.org/ara/model/palm-2> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/funsearch>,
+        <http://example.org/ara/model/med-palm-2> .
+
+<http://example.org/ara/model/qwen2-5-72b> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/mindlink-72b>,
+        <http://example.org/ara/model/qwen2-5-instruct-72b> .
+
+<http://example.org/ara/model/qwen2-5-math-7b-base> ara-o:isBaseModelOf <http://example.org/ara/model/eurus-2-7b-prime>,
+        <http://example.org/ara/model/intellect-math> .
+
+<http://example.org/ara/model/qwen3-235b-a22b> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/p1-235b-a22b>,
+        <http://example.org/ara/model/qwen3-vl-235b-a22b> .
+
+<http://example.org/ara/model/qwen3-30b-a3b> ara-o:isBaseModelOf <http://example.org/ara/model/agentfounder-30b>,
+        <http://example.org/ara/model/tongyi-deepresearch> .
+
+<http://example.org/ara/model/roberta-large> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/luke>,
+        <http://example.org/ara/model/simcse> .
+
+<http://example.org/ara/model/rt-2> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/pali-x>,
+        <http://example.org/ara/model/ul2> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/rt-2-x> .
+
+<http://example.org/ara/model/siglip-400m> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/apollo-7b>,
+        <http://example.org/ara/model/vila1-5-13b> .
+
+<http://example.org/ara/model/vicuna-7b-v0> ara-o:isBaseModelOf <http://example.org/ara/model/cogvlm-17b> .
+
+<http://example.org/ara/model/vit-g-14> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/videomae-v2>,
+        <http://example.org/ara/model/vit-g-14-lit> .
+
+<http://example.org/ara/model/w2v-bert> a ara-o:ClosedModel,
+        ara-o:CollaborativeModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/musiclm>,
+        <http://example.org/ara/model/seamlessm4t> .
+
+<http://example.org/ara/model/bert-large> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/contriever>,
+        <http://example.org/ara/model/omnivec>,
+        <http://example.org/ara/model/theseus-6-768> .
+
+<http://example.org/ara/model/dit-xl-2> a ara-o:CollaborativeModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/stable-diffusion-1-2>,
+        <http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/dit-xl-2-cads>,
+        <http://example.org/ara/model/dit-xl-2-discriminator-guidance> .
+
+<http://example.org/ara/model/gpt-4o-nov-2024> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4o>,
+        <http://example.org/ara/model/gpt-4o-aug-2024> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4o-jan-2025> .
+
+<http://example.org/ara/model/llama-2-13b> ara-o:isBaseModelOf <http://example.org/ara/model/fingpt-13b>,
+        <http://example.org/ara/model/sphinx-llama-2-13b>,
+        <http://example.org/ara/model/vila-13b> .
+
+<http://example.org/ara/model/llama-2-7b> a ara-o:ExportExposedModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/llama-guard>,
+        <http://example.org/ara/model/mplug-owl2>,
+        <http://example.org/ara/model/openvla> .
+
+<http://example.org/ara/model/pali-x> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/ul2> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/rt-2> .
+
+<http://example.org/ara/model/t5-11b> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gqa-8-xxl>,
+        <http://example.org/ara/model/unicorn>,
+        <http://example.org/ara/model/unifiedqa> .
+
+<http://example.org/ara/model/vit-huge-14> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/imagebind>,
+        <http://example.org/ara/model/masked-autoencoders-vit-h>,
+        <http://example.org/ara/model/segment-anything-model> .
+
+<http://example.org/ara/model/gpt-4o> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4o-aug-2024> .
+
+<http://example.org/ara/model/gpt-4o-aug-2024> a ara-o:ClosedModel,
+        ara-o:FineTunedModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/gpt-4o> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/gpt-4o-nov-2024> .
+
+<http://example.org/ara/model/qwen2-72b> a ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/llava-ov-72b>,
+        <http://example.org/ara/model/nvlm-d-72b>,
+        <http://example.org/ara/model/nvlm-h-72b>,
+        <http://example.org/ara/model/nvlm-x-72b> .
+
+<http://example.org/ara/model/ul2> a ara-o:CollaborativeModel,
+        ara-o:OpenModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/pali-3>,
+        <http://example.org/ara/model/pali-x> .
+
+<http://example.org/ara/model/palm-540b> a ara-o:ClosedModel ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/flan-palm-540b>,
+        <http://example.org/ara/model/lmsi-palm>,
+        <http://example.org/ara/model/minerva-540b>,
+        <http://example.org/ara/model/palm-e>,
+        <http://example.org/ara/model/u-palm-540b> .
+
+<http://example.org/ara/model/stable-diffusion-1-2> ara-o:isBaseModelOf <http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> .
+
+<http://example.org/ara/model/stable-diffusion-ldm-kl-8-g> a ara-o:CollaborativeModel,
+        ara-o:ExportExposedModel,
+        ara-o:FineTunedModel,
+        ara-o:OpenModel ;
+    ara-o:derivedFrom <http://example.org/ara/model/stable-diffusion-1-2> ;
+    ara-o:isBaseModelOf <http://example.org/ara/model/ar-ldm>,
+        <http://example.org/ara/model/dit-xl-2> .
+
+<http://example.org/ara/model/vgg16> ara-o:isBaseModelOf <http://example.org/ara/model/cms-rcnn>,
+        <http://example.org/ara/model/dldl-pascal>,
+        <http://example.org/ara/model/lrr-4x>,
+        <http://example.org/ara/model/saf-r-cnn>,
+        <http://example.org/ara/model/ssd> .
+
+<http://example.org/ara/model/vicuna-13b-v0> ara-o:isBaseModelOf <http://example.org/ara/model/ferret-13b>,
+        <http://example.org/ara/model/instructblip>,
+        <http://example.org/ara/model/llava>,
+        <http://example.org/ara/model/llava-1-5> .
+

@@ -1,0 +1,7 @@
+sector,accessLabel,models,example
+Academia,Unreleased,130,3DDFA
+Academia,Hosted access (no API),4,ALM 1.0
+Industry,Unreleased,211,4 layer QRNN (h=2500)
+Industry,API access,163,AlexaTM 20B
+Industry,Hosted access (no API),42,AFM-on-device
+Industry,Limited access,3,Claude Mythos 5.2

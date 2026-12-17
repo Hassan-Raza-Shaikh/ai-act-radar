@@ -21,7 +21,7 @@ src/run_queries.py          runs queries/*.rq -> out/results/*.csv
 src/verify_links.py         prints the Wikidata label of every linked ID (needs internet)
 queries/cq01..cq13.rq       the 13 competency questions (+ coverage.rq, unknown_status.rq)
 app/                        FastAPI web app (model lookup, graph view, LLM answer checker)
-tests/                      46 tests (pipeline + app) on a synthetic fixture (fictional models)
+tests/                      47 tests (pipeline + app) on a synthetic fixture (fictional models)
 out/                        generated graph, reasoning report and query results
 ```
 
@@ -32,7 +32,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # Java 11+ must be installed for HermiT
 ./run_all.sh                             # convert -> reason (~3 min) -> queries
 ./run_all.sh --federated                 # also CQ11-CQ13 (calls Wikidata + DBpedia)
-pytest -q tests                          # 46 tests
+pytest -q tests                          # 47 tests
 uvicorn app.main:app --reload            # http://127.0.0.1:8000
 ```
 

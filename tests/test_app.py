@@ -125,3 +125,12 @@ def test_route_prefers_forward_links():
     from app import trace
     # a forward hop is cheaper than stepping back from a shared chip to another model
     assert trace._cost("m", "m", trace.O + "trainedOn") < trace._cost("chip", "other", trace.O + "trainedOn")
+
+
+def test_ruler_marks_threshold_and_model(client):
+    r = client.get("/api/ruler", params={"model": "alpha-big", "claim": "3.8e25"})
+    assert r.status_code == 200
+    svg = r.json()["svg"]
+    assert svg.startswith("<svg") and "Article 51 presumption" in svg
+    assert "Alpha-Big" in svg and "claim" in svg
+    assert "href='/model/alpha-big'" in client.get("/").text

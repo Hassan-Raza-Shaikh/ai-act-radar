@@ -1,0 +1,18 @@
+# CQ6  Which models are closed (API-only, hosted, limited or unreleased), split by industry and academia? (reasoner: ClosedModel). A joint industry-academia model counts in both rows.
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sector ?accessLabel (COUNT(DISTINCT ?model) AS ?models) (SAMPLE(?modelName) AS ?example)
+WHERE {
+  ?model a ara-o:ClosedModel ;
+         ara-o:modelName ?modelName ;
+         ara-o:hasAccessLevel/rdfs:label ?accessLabel ;
+         ara-o:developedBy ?org .
+  { ?org a ara-o:Company .             BIND("Industry" AS ?sector) }
+  UNION
+  { ?org a ara-o:AcademicInstitution . BIND("Academia" AS ?sector) }
+}
+GROUP BY ?sector ?accessLabel
+ORDER BY ?sector DESC(?models)

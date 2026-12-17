@@ -1,0 +1,33 @@
+# CQ13 Grouping systemic-risk models by the developer country, what is each country population and GDP? (federated: DBpedia)
+# Only ?dbr is bound when the SERVICE call runs: DBpedia's Virtuoso returns nothing when the
+# VALUES block a client sends carries variables the remote pattern does not use.
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbp: <http://dbpedia.org/property/>
+SELECT ?countryName ?models (SAMPLE(?pop) AS ?population) (SAMPLE(?gdpN) AS ?gdpNominal) (SAMPLE(?gdpP) AS ?gdpPpp)
+WHERE {
+  {
+    SELECT DISTINCT ?dbr WHERE {
+      ?m a ara-o:SystemicRiskModel ; ara-o:developedBy/ara-o:basedIn/owl:sameAs ?dbr .
+      FILTER(STRSTARTS(STR(?dbr), "http://dbpedia.org/resource/"))
+    }
+  }
+  SERVICE <https://dbpedia.org/sparql> {
+    OPTIONAL { ?dbr dbo:populationTotal ?pop }
+    OPTIONAL { ?dbr dbp:gdpNominal ?gdpN }
+    OPTIONAL { ?dbr dbp:gdpPpp ?gdpP }
+  }
+  {
+    SELECT ?country ?countryName (COUNT(DISTINCT ?m2) AS ?models)
+    WHERE { ?m2 a ara-o:SystemicRiskModel ; ara-o:developedBy/ara-o:basedIn ?country .
+            ?country rdfs:label ?countryName . }
+    GROUP BY ?country ?countryName
+  }
+  ?country owl:sameAs ?dbr .
+}
+GROUP BY ?countryName ?models
+ORDER BY DESC(?models)

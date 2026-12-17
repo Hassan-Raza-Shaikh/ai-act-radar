@@ -1,0 +1,15 @@
+# Data coverage: how many Epoch rows each lower-bound answer covers (Section 4 of the proposal).
+# Stub base models (named only in the 'Base model' column) are excluded: they have no dcterms:source.
+PREFIX ara-o:   <http://example.org/ara/ontology#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT (COUNT(?m) AS ?models)
+       (SUM(?hc) AS ?computeReported) (COUNT(?m) - SUM(?hc) AS ?computeNotReported)
+       (SUM(?hh) AS ?hardwareReported) (SUM(?ha) AS ?accessReported) (SUM(?hb) AS ?baseModelReported)
+WHERE {
+  ?m a ara-o:AIModel ; dcterms:source ?src .
+  BIND(IF(EXISTS { ?m ara-o:trainingComputeFLOP ?c }, 1, 0) AS ?hc)
+  BIND(IF(EXISTS { ?m ara-o:trainedOn ?h }, 1, 0) AS ?hh)
+  BIND(IF(EXISTS { ?m ara-o:hasAccessLevel ?a }, 1, 0) AS ?ha)
+  BIND(IF(EXISTS { ?m ara-o:hasBaseModel ?b }, 1, 0) AS ?hb)
+}

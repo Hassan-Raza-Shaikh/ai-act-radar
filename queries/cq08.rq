@@ -1,0 +1,32 @@
+# CQ8  How has the median training compute of language models changed each year since 2018? (SPARQL has no MEDIAN: each model is ranked inside its year; the middle one or two are averaged.)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?year ?n (AVG(?c) AS ?medianCompute)
+WHERE {
+  {
+    SELECT ?year (COUNT(DISTINCT ?x) AS ?n)
+    WHERE { ?x a ara-o:LanguageModel ; ara-o:trainingComputeFLOP ?cx ; ara-o:publicationDate ?dx .
+            BIND(YEAR(?dx) AS ?year) FILTER(?year >= 2018) }
+    GROUP BY ?year
+  }
+  {
+    SELECT ?m ?c ?y (COUNT(?o) AS ?below)
+    WHERE {
+      ?m a ara-o:LanguageModel ; ara-o:trainingComputeFLOP ?c ; ara-o:publicationDate ?d .
+      BIND(YEAR(?d) AS ?y)
+      FILTER(?y >= 2018)
+      OPTIONAL {
+        ?o a ara-o:LanguageModel ; ara-o:trainingComputeFLOP ?co ; ara-o:publicationDate ?do .
+        FILTER(YEAR(?do) = ?y && (?co < ?c || (?co = ?c && STR(?o) < STR(?m))))
+      }
+    }
+    GROUP BY ?m ?c ?y
+  }
+  FILTER(?y = ?year)
+  FILTER(?below = FLOOR((?n - 1) / 2) || ?below = CEIL((?n - 1) / 2))
+}
+GROUP BY ?year ?n
+ORDER BY ?year

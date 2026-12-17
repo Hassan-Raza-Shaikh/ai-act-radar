@@ -1,0 +1,22 @@
+# CQ4  Which models were trained on export-controlled chips, and which of those come from Chinese organisations? (reasoner: ExportExposedModel + SPARQL)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?modelName (GROUP_CONCAT(DISTINCT ?chipName; separator=", ") AS ?chips)
+       (GROUP_CONCAT(DISTINCT ?orgName; separator=", ") AS ?developers)
+       (MAX(?isChinese) AS ?chineseDeveloper)
+WHERE {
+  ?model a ara-o:ExportExposedModel ;
+         ara-o:modelName ?modelName ;
+         ara-o:trainedOn ?chip .
+  ?chip a ara-o:ExportControlledChip ; rdfs:label ?chipName .
+  OPTIONAL {
+    ?model ara-o:developedBy ?org . ?org rdfs:label ?orgName .
+    OPTIONAL { ?org ara-o:basedIn/rdfs:label ?country }
+  }
+  BIND(IF(BOUND(?country) && ?country = "China", 1, 0) AS ?isChinese)
+}
+GROUP BY ?modelName
+ORDER BY DESC(?chineseDeveloper) ?modelName

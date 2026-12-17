@@ -1,0 +1,16 @@
+# CQ9  Which hardware type was used to train the largest number of models above 1e24 FLOP?
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?hardwareName ?kind (COUNT(DISTINCT ?model) AS ?models)
+WHERE {
+  ?model ara-o:trainingComputeFLOP ?c ; ara-o:trainedOn ?hw .
+  FILTER(?c > "1.0E24"^^xsd:double)
+  ?hw rdfs:label ?hardwareName .
+  OPTIONAL { VALUES ?k { ara-o:GPU ara-o:TPU } ?hw a ?k . BIND(STRAFTER(STR(?k), "#") AS ?kind) }
+}
+GROUP BY ?hardwareName ?kind
+ORDER BY DESC(?models)
+LIMIT 10

@@ -1,0 +1,21 @@
+# CQ11 For every organisation with a systemic-risk model: founding year, headquarters and parent organisation (federated: Wikidata)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?orgName (GROUP_CONCAT(DISTINCT ?modelName; separator=", ") AS ?models)
+       (SAMPLE(?founded) AS ?inception) (SAMPLE(?hqLabel) AS ?headquarters) (SAMPLE(?parentLabel) AS ?parent)
+WHERE {
+  ?m a ara-o:SystemicRiskModel ; ara-o:modelName ?modelName ; ara-o:developedBy ?org .
+  ?org rdfs:label ?orgName ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL { ?wd wdt:P571 ?founded }
+    OPTIONAL { ?wd wdt:P159 ?hq . ?hq rdfs:label ?hqLabel FILTER(lang(?hqLabel) = "en") }
+    OPTIONAL { ?wd wdt:P749 ?parent . ?parent rdfs:label ?parentLabel FILTER(lang(?parentLabel) = "en") }
+  }
+}
+GROUP BY ?orgName
+ORDER BY ?orgName

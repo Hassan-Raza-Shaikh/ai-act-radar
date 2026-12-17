@@ -1,0 +1,15 @@
+# CQ5  Which models were developed jointly by two or more organisations? (reasoner: CollaborativeModel)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?modelName (COUNT(DISTINCT ?org) AS ?orgCount) (GROUP_CONCAT(DISTINCT ?orgName; separator=", ") AS ?developers)
+WHERE {
+  ?model a ara-o:CollaborativeModel ;
+         ara-o:modelName ?modelName ;
+         ara-o:developedBy ?org .
+  ?org rdfs:label ?orgName .
+}
+GROUP BY ?modelName
+ORDER BY DESC(?orgCount) ?modelName

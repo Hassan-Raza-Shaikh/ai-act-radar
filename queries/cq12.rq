@@ -1,0 +1,23 @@
+# CQ12 Who manufactures each chip used to train frontier (systemic-risk) models, and in which country is the manufacturer based? (federated: Wikidata)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?chipName ?makerName ?countryLabel (COUNT(DISTINCT ?m) AS ?frontierModels)
+WHERE {
+  ?m a ara-o:SystemicRiskModel ; ara-o:trainedOn ?chip .
+  ?chip rdfs:label ?chipName .
+  OPTIONAL {
+    ?chip ara-o:manufacturedBy ?maker . ?maker rdfs:label ?makerName .
+    OPTIONAL {
+      ?maker owl:sameAs ?wd . FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?wd wdt:P17 ?country . ?country rdfs:label ?countryLabel FILTER(lang(?countryLabel) = "en")
+      }
+    }
+  }
+}
+GROUP BY ?chipName ?makerName ?countryLabel
+ORDER BY DESC(?frontierModels)

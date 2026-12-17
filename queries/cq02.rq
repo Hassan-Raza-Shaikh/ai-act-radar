@@ -1,0 +1,16 @@
+# CQ2  Which open-weight models cross 1e25 FLOP and so lose the Art. 53(2) open-source exemption? (reasoner: OpenFrontierModel)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?modelName ?compute ?accessLabel (GROUP_CONCAT(DISTINCT ?orgName; separator=", ") AS ?developers)
+WHERE {
+  ?model a ara-o:OpenFrontierModel ;
+         ara-o:modelName ?modelName ;
+         ara-o:trainingComputeFLOP ?compute ;
+         ara-o:hasAccessLevel/rdfs:label ?accessLabel .
+  OPTIONAL { ?model ara-o:developedBy/rdfs:label ?orgName }
+}
+GROUP BY ?modelName ?compute ?accessLabel
+ORDER BY DESC(?compute)

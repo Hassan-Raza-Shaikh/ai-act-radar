@@ -1,0 +1,11 @@
+# Models whose systemic-risk status is unknown: no training compute in the source.
+PREFIX ara-o:   <http://example.org/ara/ontology#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?modelName ?date
+WHERE {
+  ?m a ara-o:AIModel ; ara-o:modelName ?modelName ; dcterms:source ?src .
+  FILTER NOT EXISTS { ?m ara-o:trainingComputeFLOP ?c }
+  OPTIONAL { ?m ara-o:publicationDate ?date }
+}
+ORDER BY DESC(?date)

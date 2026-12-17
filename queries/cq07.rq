@@ -1,0 +1,18 @@
+# CQ7  What is the largest model, by parameter count, that each organisation has released, and when?
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?orgName ?modelName ?params ?date
+WHERE {
+  {
+    SELECT ?org (MAX(?p) AS ?params)
+    WHERE { ?m ara-o:developedBy ?org ; ara-o:parameterCount ?p . }
+    GROUP BY ?org
+  }
+  ?org rdfs:label ?orgName .
+  ?model ara-o:developedBy ?org ; ara-o:parameterCount ?params ; ara-o:modelName ?modelName .
+  OPTIONAL { ?model ara-o:publicationDate ?date }
+}
+ORDER BY DESC(?params)

@@ -1,0 +1,14 @@
+# CQ10 What did each systemic-risk model cost to train (2023 USD), and how much power did training draw?
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?modelName ?compute (ROUND(?cost) AS ?costUSD2023) (ROUND(?w / 10000) / 100 AS ?powerDrawMW) ?hours
+WHERE {
+  ?model a ara-o:SystemicRiskModel ; ara-o:modelName ?modelName ; ara-o:trainingComputeFLOP ?compute .
+  OPTIONAL { ?model ara-o:trainingCostUSD2023 ?cost }
+  OPTIONAL { ?model ara-o:trainingPowerDrawW ?w }
+  OPTIONAL { ?model ara-o:trainingTimeHours ?hours }
+}
+ORDER BY DESC(?cost)

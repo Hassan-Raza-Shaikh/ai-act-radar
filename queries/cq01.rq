@@ -1,0 +1,16 @@
+# CQ1  Which models were trained with at least 1e25 FLOP, and who developed them? (reasoner: SystemicRiskModel)
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?model ?modelName ?compute (GROUP_CONCAT(DISTINCT ?orgName; separator=", ") AS ?developers) ?confidence
+WHERE {
+  ?model a ara-o:SystemicRiskModel ;
+         ara-o:modelName ?modelName ;
+         ara-o:trainingComputeFLOP ?compute .
+  OPTIONAL { ?model ara-o:developedBy/rdfs:label ?orgName }
+  OPTIONAL { ?model ara-o:estimateConfidence ?confidence }
+}
+GROUP BY ?model ?modelName ?compute ?confidence
+ORDER BY DESC(?compute)

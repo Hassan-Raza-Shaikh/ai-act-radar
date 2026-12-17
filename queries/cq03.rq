@@ -1,0 +1,15 @@
+# CQ3  Which models are fine-tuned, directly or indirectly, from a given base model? (reasoner: transitive derivedFrom). Change the VALUES line to pick the base.
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?derivedName ?direct
+WHERE {
+  VALUES ?baseName { "GPT-4o" }  # e.g. "Alpha-Big" in the test fixture
+  ?base ara-o:modelName ?baseName .
+  ?model ara-o:derivedFrom ?base ;
+         ara-o:modelName ?derivedName .
+  BIND(EXISTS { ?model ara-o:hasBaseModel ?base } AS ?direct)
+}
+ORDER BY DESC(?direct) ?derivedName

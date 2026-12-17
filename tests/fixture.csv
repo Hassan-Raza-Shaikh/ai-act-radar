@@ -1,0 +1,10 @@
+Model,Organization,Publication date,Domain,Task,Parameters,Training compute (FLOP),Training dataset,Training dataset size (total),Training hardware,Hardware quantity,Training time (hours),Training compute cost (2023 USD),Training power draw (W),Base model,Model accessibility,Country (of organization),Organization categorization,Confidence,Citations,Link,Reference
+Alpha-Big,Lab A,2024-07-23,Language,"Language modeling,Code generation",405000000000,3.8e+25,Web Corpus X,1.5e13,NVIDIA H100 SXM5 80GB,16384,2142,6.0e7,2.5e7,,Open weights (restricted use),United States of America,Industry,Confident,500,https://example.com/alpha,Alpha paper
+Alpha-Tune,Lab B,2024-09-01,Language,Chat,405000000000,3.9e+25,,,,,,,,Alpha-Big,Open weights (unrestricted),China,Industry,Likely,10,,
+Alpha-Tune-2,Lab C,2024-10-01,Language,Chat,8000000000,,,,,,,,,Alpha-Tune,Open weights (non-commercial),United Kingdom of Great Britain and Northern Ireland,Academia,,0,,
+Beta-Closed,Lab B,2025-03-01,"Language,Multimodal",Chat,,2.0e+25,,,NVIDIA H800,2048,,,,,API access,China,Industry,Speculative,,https://example.com/beta,
+Gamma-Small,"Lab A,Uni D",2023-01-15,Vision,Image classification,1000000000,1.0e+23,,,Google TPU v4,512,,,,,Open weights (unrestricted),"United States of America,Canada","Industry,Academia",Confident,1200,,
+Delta-Hosted,Lab E,2022-05-01,Speech,Speech recognition,,9.99e+24,,,"NVIDIA A100 SXM4 40 GB,NVIDIA V100",1024,,,,,Hosted access (no API),United States of America,Industry,Likely,30,,
+Epsilon-Unknown,Gov F,2021-02-02,Games,Chess,,,,,,,,,,,Unreleased,France,Government,Unknown,,,
+Zeta-NoAccess,Collective G,2020-06-06,Biology,Protein folding,,1e25,,,,,,,,,,Germany,Research collective,Confident,5,,
+Eta-FT-Of-Missing,Lab C,2025-01-01,Language,Chat,7000000000,,,,,,,,,Not-In-Dataset-7B,Open weights (unrestricted),United Kingdom of Great Britain and Northern Ireland,Academia,,,,

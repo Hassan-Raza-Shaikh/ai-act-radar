@@ -7,6 +7,7 @@ Run:
 from __future__ import annotations
 
 from dataclasses import asdict
+from functools import lru_cache
 from html import escape
 
 from fastapi import FastAPI, HTTPException, Query
@@ -14,9 +15,11 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import checker, graphview, kg, ruler, trace
+import random
 
-app = FastAPI(title="AI Act Radar", version="1.2")
+from . import checker, graphview, kg, ruler, trace, whatif
+
+app = FastAPI(title="AI Act Radar", version="1.3")
 STATIC = kg.ROOT / "app" / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 ARA = "http://example.org/ara/model/"
@@ -63,13 +66,62 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
 .search{display:grid;grid-template-columns:1fr auto;gap:0;max-width:560px;margin:18px 0 6px}
 .results td:first-child a{text-decoration:none;font-weight:500}.results td:first-child a:hover{text-decoration:underline}
 .note{font-size:13px;color:var(--muted);margin:2px 0 0}
+/* race */
+.race{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;margin:14px 0 6px}
+.race-plot{position:relative}
+#race{width:100%;height:440px;display:block;background:var(--paper)}
+#race-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:5px 9px;white-space:nowrap}
+.race-ctl{display:flex;gap:14px;align-items:center;margin-top:8px}.race-ctl button{white-space:nowrap}.race-ctl input{flex:1}
+.race-ctl input{border:0;padding:0;background:none;accent-color:var(--red);height:44px}
+.race-side{background:var(--paper);border-left:1.5px solid var(--ink);padding:0 0 0 18px}
+.race-side span{display:block;font-size:13px;color:var(--muted)}
+.big{font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums;margin:2px 0 14px}
+.big.red{color:var(--red)}
+#race-list{list-style:none;margin:0;padding:0;max-height:250px;overflow:auto;font-size:14px}
+#race-list li{padding:5px 0;border-bottom:1px solid var(--rule)}#race-list li span{font-size:12.5px}
+#race-list li:first-child{animation:pop .5s}
+@keyframes pop{from{background:#fde3e1}to{background:transparent}}
+/* play */
+.score{display:flex;gap:28px;margin:6px 0 16px}.score div span{display:block;font-size:12.5px;color:var(--muted)}.score b{font-size:24px;font-variant-numeric:tabular-nums}
+.quiz{background:#fff;border:1.5px solid var(--ink);padding:22px 24px}
+.quiz .rule{color:var(--red);font-weight:600;font-size:14px;margin:0 0 4px}
+.quiz .qq{font-size:26px;line-height:1.2;font-weight:650;letter-spacing:-.5px;margin:0 0 6px}
+.quiz code{font-size:13px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 20px;margin:16px 0 18px}
+.facts div{border-left:3px solid var(--rule);padding:2px 10px}.facts span{display:block;font-size:12.5px;color:var(--muted)}.facts b{font-weight:500}
+.ans{display:flex;flex-wrap:wrap;gap:10px}.ans button{flex:1 1 180px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);min-height:48px}
+.ans button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.ans button.right{background:var(--found);border-color:var(--found);color:#fff}.ans button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.ans button:disabled{cursor:default}
+.ans kbd{font:12px var(--sans);opacity:.6;margin-left:6px}
+.verdict{margin-top:18px;border-left:5px solid var(--unknown);padding:4px 0 4px 16px}.verdict.ok{border-color:var(--found)}.verdict.no{border-color:var(--red)}
+.verdict h2{margin-bottom:2px}
+#p-steps{margin:12px 0;padding-left:20px;font-size:14.5px}
+#p-steps li{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;padding:2px 0}
+#p-steps li.on{opacity:1;transform:none}
+#p-steps .s-ok{color:var(--found)}#p-steps .s-fail{color:var(--red)}#p-steps .s-unknown{color:var(--unknown);font-weight:600}
+.ghost{background:none;color:var(--muted);padding:0;font-weight:400;text-decoration:underline}.ghost:hover{background:none;color:var(--ink)}
+/* build a model */
+.build{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:14px}
+.build fieldset{border:0;padding:0;margin:0 0 16px}.build select{width:100%;padding:10px;font:inherit;border:1.5px solid var(--ink);background:#fff;border-radius:0}
+.build input[type=range]{border:0;padding:0;accent-color:var(--red);height:40px;background:none}
+.build .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.build .chk input{width:auto}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.presets button{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:7px 12px;font-weight:500;font-size:14px}
+.presets button:hover{background:var(--ink);color:var(--paper)}
+#w-out{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+#w-out li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;border:1.5px dashed var(--rule);background:var(--paper);transition:background .25s,border-color .25s}
+#w-out .st{font-size:13px;font-weight:600;color:var(--unknown)}#w-out code,#w-out .why{grid-column:1/-1;font-size:13px;color:var(--muted)}
+#w-out .c-yes{border:1.5px solid var(--found);background:#eef8f2}#w-out .c-yes .st{color:var(--found)}
+#w-out .c-no .st{color:var(--red)}
+@media (max-width:900px){.race,.build{grid-template-columns:1fr}.race-side{border-left:0;border-top:1.5px solid var(--ink);padding:12px 0 0}#race{height:340px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){header{flex-wrap:wrap;gap:14px;padding:14px 20px}main{padding:22px 20px}h1{font-size:36px}.strip{grid-template-columns:1fr 1fr}}
 """
 
 
 def page(title: str, body: str, here: str = "") -> HTMLResponse:
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == here else ""}>{t}</a>'
-                  for h, t in (("/", "Models"), ("/graph", "Graph"), ("/checker", "Answer checker"), ("/docs", "API")))
+                  for h, t in (("/", "Models"), ("/play", "Play"), ("/whatif", "Build a model"), ("/graph", "Graph"), ("/checker", "Answer checker"), ("/docs", "API")))
     return HTMLResponse(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · AI Act Radar</title>
 <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,9 +142,12 @@ def fmt_num(x, unit=""):
 @app.get("/", response_class=HTMLResponse)
 def home(q: str = ""):
     s = kg.stats()
-    lede = (f"<p class='lede'>Each dot is one of the {len(ruler.models()):,} models whose training compute Epoch reports. "
-            f"Past the red line the EU AI Act presumes systemic risk: the reasoner puts <em>{s.get('SystemicRiskModel', 0)} models</em> there, "
-            f"{s.get('OpenFrontierModel', 0)} of them with open weights. Click any dot to open the model.</p>")
+    race = ruler.race_points()
+    first = next((p for p in race if p["risk"]), None)
+    lede = (f"<p class='lede'>Each dot is a notable AI model, placed by release date and training compute. "
+            f"Past the red line the EU AI Act presumes systemic risk. For years nothing came close; "
+            + (f"then {escape(first['name'])} crossed it, and the reasoner now puts "
+               f"<em>{s.get('SystemicRiskModel', 0)} models</em> there.</p>" if first else "</p>"))
     results = ""
     if q:
         rows = kg.search(q)
@@ -100,10 +155,17 @@ def home(q: str = ""):
             f"<tr><td><a href='/model/{escape(r['slug'])}'>{escape(r['name'])}</a></td><td class='muted'>{r['date'] or ''}</td>"
             f"<td>{ruler.fmt_flop(r['compute']) + ' FLOP' if r['compute'] else '<span class=muted>compute not reported</span>'}</td></tr>" for r in rows) + "</table>" \
             + ("" if rows else "<p class='muted'>No model matches. Try part of the name, such as Llama or Qwen.</p>") + "</section>"
-    return page("Models", f"""<h1>Every notable AI model, by training compute</h1>{lede}
-<div class="sheet">{ruler.draw()}</div>
-<p class="note">{s.get('AIModel', 0) - len(ruler.models()):,} more models have no compute figure, so the reasoner cannot place them either side of the line.</p>
-<form role="search" class="search"><input id="q" name="q" aria-label="Model name" placeholder="Find a model: Llama, GPT-4, Qwen" value="{escape(q)}"><button>Find</button></form>{results}""", "/")
+    return page("Models", f"""<h1>The race to 10²⁵ FLOP</h1>{lede}
+<div class="race"><div class="race-plot"><canvas id="race" role="img" aria-label="Scatter of {len(race)} models by release date and training compute, with the 10^25 FLOP line"></canvas>
+<div id="race-tip" hidden></div>
+<div class="race-ctl"><button id="race-play">Play the race</button><input type="range" id="race-year" step="0.02" aria-label="Year shown"></div></div>
+<div class="race-side"><span>Year</span><div class="big" id="race-y">2026</div><span>Past the line</span><div class="big red" id="race-n">{s.get('SystemicRiskModel', 0)}</div>
+<span>Newest first. A ringed dot has open weights.</span><ol id="race-list"></ol></div></div>
+<p class="note">The dashed line is the frontier: the largest training run so far. Red means HermiT inferred SystemicRiskModel. Click a dot to open the model.</p>
+<form role="search" class="search"><input id="q" name="q" aria-label="Model name" placeholder="Find a model: Llama, GPT-4, Qwen" value="{escape(q)}"><button>Find</button></form>{results}
+<section><h2>Every model, by training compute</h2><div class="sheet">{ruler.draw()}</div>
+<p class="note">{s.get('AIModel', 0) - len(ruler.models()):,} more models have no compute figure, so the reasoner cannot place them either side of the line.</p></section>
+<script src="/static/race.js"></script>""", "/")
 
 
 def _lede(f) -> str:
@@ -214,9 +276,9 @@ def api_model(slug: str):
 
 
 @app.get("/api/ruler")
-def api_ruler(model: str | None = None, claim: float | None = None):
+def api_ruler(model: str | None = None, claim: float | None = None, label: str = "The chatbot's claim"):
     """The compute ruler as SVG, optionally with one model ringed and a claimed figure marked."""
-    marks = [{"value": claim, "label": "The chatbot's claim", "kind": "claim"}] if claim else []
+    marks = [{"value": claim, "label": label[:40], "kind": "claim"}] if claim else []
     return {"svg": ruler.draw(highlight=model, marks=marks, compact=False)}
 
 
@@ -280,3 +342,106 @@ def api_trace_rule(slug: str, rule: str = "systemic"):
     if t is None:
         raise HTTPException(404, "Unknown model or rule")
     return t
+
+
+# ---------------------------------------------------------------- race, play, build a model
+
+@app.get("/api/race")
+def api_race():
+    """Every model with compute and a date, for the time-lapse on the home page."""
+    return ruler.race_points()
+
+
+PLAY_RULES = ["systemic", "open_frontier", "export", "collaborative", "lineage"]
+DEFINITIONS = {
+    "systemic": "SystemicRiskModel ≡ AIModel ⊓ ∃ trainingComputeFLOP.xsd:double[≥ 1e25]",
+    "open_frontier": "OpenFrontierModel ≡ SystemicRiskModel ⊓ OpenModel",
+    "export": "ExportExposedModel ≡ AIModel ⊓ ∃ trainedOn.{A100, A800, H100, H800}",
+    "collaborative": "CollaborativeModel ≡ AIModel ⊓ ≥ 2 developedBy.Organization",
+    "lineage": "FineTunedModel ≡ AIModel ⊓ ∃ hasBaseModel.AIModel",
+}
+
+
+@lru_cache(maxsize=1)
+def _play_pool() -> list[str]:
+    return [str(r["m"]).rsplit("/", 1)[-1] for r in kg.q("SELECT ?m WHERE { ?m a ara-o:AIModel ; dcterms:source ?s }")]
+
+
+@app.get("/api/play/question")
+def api_play_question(avoid: str = "", seed: int | None = None):
+    """A random model and rule. The wanted answer (yes / no / unknown) is drawn first, so the
+    three buttons are right about equally often; the answer itself is not sent."""
+    rnd = random.Random(seed)
+    pool = _play_pool()
+    want = rnd.choice(["yes", "no", "unknown"])
+    pick = None
+    for _ in range(400):
+        rule = rnd.choice(PLAY_RULES)
+        slug = rnd.choice(pool)
+        if slug == avoid:
+            continue
+        t = trace.rule(graphview.model_iri(slug), rule)
+        if t and (pick is None or t["result"]["verdict"] == want):
+            pick = (slug, rule)
+            if t["result"]["verdict"] == want:
+                break
+    slug, rule = pick
+    f = kg.model(ARA + slug)
+    devs = ", ".join(d["name"] for d in f.developers)
+    facts = [
+        ("Developed by", devs + (f" ({len(f.developers)} organisations)" if len(f.developers) > 1 else "")),
+        ("Training compute", f"{ruler.fmt_flop(f.compute)} FLOP" if f.compute else ""),
+        ("Access", f.access or ""),
+        ("Trained on", ", ".join(f.hardware)),
+        ("Base model", f.base or ""),
+        ("Released", f.date or ""),
+    ]
+    return {"slug": slug, "name": f.name, "rule": rule, "rule_label": trace.RULES[rule],
+            "cls": trace.RULE_CLASS[rule], "definition": DEFINITIONS[rule], "facts": facts}
+
+
+@app.get("/play", response_class=HTMLResponse)
+def play_page():
+    return page("Play", """<h1>Out-reason the reasoner</h1>
+<p class="lede">A real model from the graph, one rule from the ontology. Decide what HermiT concluded, then watch the rule's path
+light up step by step. Careful with the third button: when a fact is missing, the open-world reasoner <em>does not assume it is false</em>.</p>
+<div class="score"><div><span>Score</span><b id="p-score">0 of 0</b></div><div><span>Streak</span><b id="p-streak">0</b></div><div><span>Best streak</span><b id="p-best">0</b></div>
+<div><span>&nbsp;</span><button class="ghost" id="p-reset">Reset score</button></div></div>
+<div class="quiz" aria-live="polite"><p class="rule" id="p-rule"></p><p class="qq" id="p-q"></p><code id="p-def"></code>
+<div class="facts" id="p-facts"></div>
+<div class="ans" id="p-ans"><button data-a="yes">Yes, it's in<kbd>Y</kbd></button><button data-a="no">No, it's out<kbd>N</kbd></button><button data-a="unknown">The reasoner can't tell<kbd>U</kbd></button></div>
+<div class="verdict" id="p-verdict" hidden><h2 id="p-head"></h2><p class="note" id="p-sum"></p><ol id="p-steps"></ol>
+<div class="race-ctl"><button id="p-next">Next model</button><a id="p-graph" href="/graph">Watch it in the graph</a></div></div></div>
+<script src="/static/play.js"></script>""", "/play")
+
+
+@app.get("/api/whatif")
+def api_whatif(compute: float | None = Query(None, gt=0, lt=1e40), access: str | None = None, chip: str | None = None,
+               labs: int = Query(1, ge=0, le=6), base: bool = False):
+    """Classify an imaginary model with HermiT against the real T-Box."""
+    return whatif.classify(compute, access, chip, labs, base)
+
+
+@app.get("/whatif", response_class=HTMLResponse)
+def whatif_page():
+    acc = "".join(f"<option value='{k}'>{v}</option>" for k, v in (
+        ("", "Not reported"), ("api", "API access"), ("hosted", "Hosted access (no API)"), ("unreleased", "Unreleased"),
+        ("open", "Open weights (unrestricted)"), ("open-restricted", "Open weights (restricted use)"),
+        ("open-noncommercial", "Open weights (non-commercial)")))
+    chips = "<option value=''>Not reported</option>" + "".join(f"<option value='{k}'>{escape(v)}</option>" for k, v in whatif.CHIPS.items())
+    return page("Build a model", f"""<h1>Build a model, watch the law react</h1>
+<p class="lede">Describe an imaginary model. Every change is sent to HermiT, which classifies it against the same ontology as the
+real graph. Leave a fact out and see the difference between <em>not in the class</em> and <em>unknown</em>.</p>
+<div class="build"><div>
+<div class="presets"><button data-preset="frontier">A closed frontier model</button><button data-preset="open">An open giant</button>
+<button data-preset="small">A small fine-tune</button><button data-preset="blank">Nothing known</button></div>
+<fieldset><label for="w-c">Training compute: <b id="w-cv"></b></label><input type="range" id="w-c" min="20" max="27.5" step="0.1" value="25.4">
+<label class="chk"><input type="checkbox" id="w-cn"> Compute not reported</label></fieldset>
+<fieldset><label for="w-a">Access</label><select id="w-a">{acc}</select></fieldset>
+<fieldset><label for="w-h">Trained on</label><select id="w-h">{chips}</select></fieldset>
+<fieldset><label for="w-l">Developing organisations: <b id="w-lv"></b></label><input type="range" id="w-l" min="0" max="4" step="1" value="1"></fieldset>
+<fieldset><label class="chk"><input type="checkbox" id="w-b"> Fine-tuned from a base model</label></fieldset>
+</div><div><div id="w-rul"></div><p class="note" id="w-status" aria-live="polite"></p><ul id="w-out"></ul>
+<p class="note">"Not inferred" means the facts given do not meet the definition. "Unknown" means a fact the definition needs was left out,
+so the open-world reasoner cannot decide either way.</p></div></div>
+<script src="/static/whatif.js"></script>""", "/whatif")

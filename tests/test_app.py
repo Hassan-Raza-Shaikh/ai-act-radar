@@ -134,3 +134,33 @@ def test_ruler_marks_threshold_and_model(client):
     assert svg.startswith("<svg") and "Article 51 presumption" in svg
     assert "Alpha-Big" in svg and "claim" in svg
     assert "href='/model/alpha-big'" in client.get("/").text
+
+
+def test_race(client):
+    pts = client.get("/api/race").json()
+    assert pts and all({"slug", "year", "log", "risk"} <= set(p) for p in pts)
+    assert any(p["slug"] == "alpha-big" and p["risk"] for p in pts)
+    assert "The race to 10" in client.get("/").text
+
+
+def test_play_question(client):
+    assert client.get("/play").status_code == 200
+    for seed in range(8):
+        q = client.get(f"/api/play/question?seed={seed}").json()
+        assert q["rule"] in ("systemic", "open_frontier", "export", "collaborative", "lineage")
+        assert "verdict" not in str(q)  # the answer is not sent with the question
+        t = client.get(f"/api/trace/rule/{q['slug']}?rule={q['rule']}").json()
+        assert t["result"]["verdict"] in ("yes", "no", "unknown")
+
+
+def test_whatif_uses_hermit(client):
+    assert client.get("/whatif").status_code == 200
+    big = client.get("/api/whatif?compute=3e25&access=open&chip=nvidia-h100&labs=2&base=1").json()
+    assert {"SystemicRiskModel", "OpenFrontierModel", "ExportExposedModel", "CollaborativeModel", "FineTunedModel"} <= set(big["inferred"])
+    assert big["subject_to"] == ["EU AI Act, Article 51"]
+    small = client.get("/api/whatif?compute=1e23&access=api&chip=nvidia-h20&labs=1").json()
+    st = {c["class"]: c["status"] for c in small["classes"]}
+    assert st["ClosedModel"] == "yes" and st["SystemicRiskModel"] == "no" and st["ExportExposedModel"] == "no"
+    blank = client.get("/api/whatif?labs=0").json()
+    st = {c["class"]: c["status"] for c in blank["classes"]}
+    assert st["SystemicRiskModel"] == "unknown" and st["OpenModel"] == "unknown" and st["ClosedModel"] == "unknown"

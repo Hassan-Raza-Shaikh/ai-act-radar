@@ -6,8 +6,9 @@ Hassan Raza (2024229), Hamza Arif (2024206). Instructor: Engr. Aneeqa Ramzan.
 Epoch AI's *Notable AI Models* dataset turned into an OWL ontology and RDF knowledge
 graph in which **HermiT classifies models into EU AI Act and export-control
 categories**. Organisations, chips, countries and some models are linked to Wikidata
-and DBpedia for federated queries. A FastAPI web app offers model lookup and an
-**LLM answer checker**.
+and DBpedia for federated queries. A FastAPI web app offers model lookup, an
+**LLM answer checker**, a time-lapse of the race to 10^25 FLOP, a quiz against the reasoner and a
+build-a-model sandbox classified live by HermiT.
 
 ## Layout
 
@@ -20,8 +21,8 @@ src/reason.py               HermiT via owlready2 -> materialised graph (out/kg-i
 src/run_queries.py          runs queries/*.rq -> out/results/*.csv
 src/verify_links.py         prints the Wikidata label of every linked ID (needs internet)
 queries/cq01..cq13.rq       the 13 competency questions (+ coverage.rq, unknown_status.rq)
-app/                        FastAPI web app (model lookup, graph view, LLM answer checker)
-tests/                      47 tests (pipeline + app) on a synthetic fixture (fictional models)
+app/                        FastAPI web app (race, play, build a model, graph view, LLM answer checker)
+tests/                      50 tests (pipeline + app) on a synthetic fixture (fictional models)
 out/                        generated graph, reasoning report and query results
 ```
 
@@ -32,7 +33,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # Java 11+ must be installed for HermiT
 ./run_all.sh                             # convert -> reason (~3 min) -> queries
 ./run_all.sh --federated                 # also CQ11-CQ13 (calls Wikidata + DBpedia)
-pytest -q tests                          # 47 tests
+pytest -q tests                          # 50 tests
 uvicorn app.main:app --reload            # http://127.0.0.1:8000
 ```
 
@@ -69,6 +70,21 @@ model and its labs, countries and chips; dashed links were added by HermiT. Thre
 The page uses vis-network, vendored in `app/static/vis-network/` so it works offline.
 The graph is read once with SPARQL into a small in-memory index (`app/graphview.py`),
 so searches answer instantly; the traces are in `app/trace.py`.
+
+**The race (home page).** Every model with a compute figure and a date, plotted by release
+date against training compute (`/api/race`). It replays from 2010 once per visit; each model the
+reasoner put in `SystemicRiskModel` is named as it crosses the red line. The dashed step line is the
+frontier (largest run so far).
+
+**Play: out-reason the reasoner** (`/play`). A random real model and one defined class; you answer
+yes, no or "the reasoner can't tell". The answer key is the same rule trace the graph view uses
+(`/api/trace/rule`), and the wanted answer is drawn first so all three buttons come up about equally.
+Keys Y, N and U answer.
+
+**Build a model** (`/whatif`, `app/whatif.py`). Describe an imaginary model (compute, access, chip,
+number of labs, base model). The app adds that one individual to the T-Box and runs HermiT on it, so
+the classes come from the reasoner in about half a second. Facts left out stay out: the page shows
+*not inferred* when the facts fail a definition and *unknown* when a fact it needs is missing.
 
 **Answer checker with Claude.** Claims are extracted with rules by default. If the
 `anthropic` package is installed and you have credentials (`ant auth login`, or set

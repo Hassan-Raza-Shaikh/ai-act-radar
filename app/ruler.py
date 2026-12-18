@@ -114,3 +114,29 @@ def draw(highlight: str | None = None, marks: list[dict] | None = None, compact:
             f"against the 10^25 FLOP line'><line x1='{X0}' x2='{X1}' y1='{base}' y2='{base}' stroke='var(--ink)'/>"
             f"<line x1='18' x2='76' y1='{base}' y2='{base}' stroke='var(--ink)'/>"
             + "".join(ticks) + low_label + "".join(dots) + thr + "".join(extra) + ring + "</svg>")
+
+
+@lru_cache(maxsize=1)
+def race_points() -> list[dict]:
+    """Models with both compute and a publication date, for the time-lapse on the home page.
+
+    year is a decimal year (2023.2 is about March 2023); risk comes from the reasoner's
+    SystemicRiskModel class, not from comparing numbers here.
+    """
+    rows = kg.q("""SELECT ?m ?name ?c ?d ?org (BOUND(?r) AS ?risk) (BOUND(?o) AS ?open) WHERE {
+        ?m ara-o:trainingComputeFLOP ?c ; ara-o:modelName ?name ; ara-o:publicationDate ?d ; dcterms:source ?src .
+        OPTIONAL { ?m a ara-o:SystemicRiskModel . BIND(1 AS ?r) }
+        OPTIONAL { ?m a ara-o:OpenModel . BIND(1 AS ?o) }
+        OPTIONAL { ?m ara-o:developedBy/rdfs:label ?org } } ORDER BY ?d""")
+    seen, out = set(), []
+    for r in rows:
+        slug = str(r["m"]).rsplit("/", 1)[-1]
+        if slug in seen:
+            continue
+        seen.add(slug)
+        d = r["d"].toPython()
+        year = d.year + (d.timetuple().tm_yday - 1) / 366
+        out.append({"slug": slug, "name": str(r["name"]), "year": round(year, 3), "log": round(math.log10(float(r["c"])), 3),
+                    "risk": bool(r["risk"]), "open": bool(r["open"]), "org": str(r["org"]) if r["org"] else "",
+                    "date": d.strftime("%B %Y")})
+    return out

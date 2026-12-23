@@ -14,13 +14,19 @@ build-a-model sandbox classified live by HermiT.
 
 ```
 ontology/ara-ontology.ttl   T-Box: 29 classes (22 named + 7 defined), 12 object + 11 datatype properties
+ontology/ara-shapes.ttl     SHACL checks for the graph, run by GraphDB
 data/notable_ai_models.csv  Epoch AI download (CC BY 4.0), 1,104 rows x 48 columns, sha256 5e0ae390…
 data/links.csv              hand-made owl:sameAs / skos:closeMatch table to Wikidata + DBpedia
 src/convert.py              CSV -> A-Box (out/abox.ttl)
 src/reason.py               HermiT via owlready2 -> materialised graph (out/kg-inferred.ttl)
 src/run_queries.py          runs queries/*.rq -> out/results/*.csv
+src/graphdb_check.py        runs the queries on GraphDB, compares with rdflib -> out/graphdb/
+src/protege_input.py        builds the files in protege/ for Protégé
 src/verify_links.py         prints the Wikidata label of every linked ID (needs internet)
 queries/cq01..cq13.rq       the 13 competency questions (+ coverage.rq, unknown_status.rq)
+queries/graphdb/            CQ11 and CQ13 rewritten for GraphDB's federation
+protege/                    the graph and two small scenario files for Protégé
+evidence/                   Protégé and GraphDB screenshots, by rubric item
 app/                        FastAPI web app (race, play, build a model, graph view, LLM answer checker)
 tests/                      50 tests (pipeline + app) on a synthetic fixture (fictional models)
 out/                        generated graph, reasoning report and query results
@@ -40,10 +46,24 @@ pytest -q tests                          # 50 tests
 uvicorn app.main:app --reload            # http://127.0.0.1:8000
 ```
 
-**GraphDB.** Create a repository `ara` (ruleset: *No inference*, because the graph is
-already materialised by HermiT), import `out/kg-inferred.ttl`, and paste any file from
-`queries/` into the SPARQL tab. GraphDB runs the `SERVICE` clauses of CQ11-CQ13 itself.
-To point the web app at GraphDB: `ARA_SPARQL=http://localhost:7200/repositories/ara uvicorn app.main:app`.
+**GraphDB.** We use GraphDB 10.8.14 in Docker, whose Free edition needs no licence file
+(versions 11 and later do). The user agent is set because Wikidata refuses GraphDB's default one.
+
+```bash
+docker run -d --name ara-graphdb -p 127.0.0.1:7200:7200 -e GDB_HEAP_SIZE=2g \
+  -e GDB_JAVA_OPTS='-Dhttp.agent=sparql-federation-client/1.0 -Dgraphdb.external-url=http://localhost:7200/' \
+  -v ara-graphdb-home:/opt/graphdb/home ontotext/graphdb:10.8.14
+curl -F "config=@graphdb-ara-config.ttl" localhost:7200/rest/repositories
+curl -H 'Content-Type: text/turtle' --data-binary @out/kg-inferred.ttl localhost:7200/repositories/ara/statements
+python src/graphdb_check.py              # runs all 15 queries on GraphDB, compares with rdflib
+ARA_SPARQL=http://localhost:7200/repositories/ara uvicorn app.main:app   # the app on GraphDB
+```
+
+The Workbench is at http://localhost:7200 and the SPARQL endpoint at
+http://localhost:7200/repositories/ara. The ruleset is *empty* because HermiT already materialised
+the graph. `queries/graphdb/` holds the versions of CQ11 and CQ13 that work with GraphDB's
+federation. `ontology/ara-shapes.ttl` holds SHACL checks; GraphDB runs them with
+`curl -H 'Content-Type: text/turtle' --data-binary @ontology/ara-shapes.ttl localhost:7200/rest/repositories/ara/validate/text`.
 
 **Federated results already in `out/results/`.** On 16 Dec 2026 CQ11 and CQ12 were run
 in two steps (the local half on our graph, the remote half on query.wikidata.org, joined on
@@ -52,12 +72,13 @@ the Wikidata IDs): see `cq11_wikidata.csv` and `cq12_wikidata.csv`. CQ13 was rew
 DBpedia returns blanks); its result is `cq13_dbpedia.csv`. All 69 Wikidata IDs in
 `data/links.csv` were checked against their live labels.
 
-**Tools we swapped.** The proposal named Protégé and GraphDB Free. We did the reasoning with
-owlready2, which ships the same HermiT reasoner, and ran SPARQL with rdflib, so the whole
-pipeline runs from one script. The files open unchanged in both tools if you want to check:
+**Protégé.** Run `python src/protege_input.py`, open `protege/ara-protege.ttl` in Protégé 5.6.9,
+then *Reasoner → HermiT → Start reasoner* (about 3 minutes). It holds the T-Box, the facts the
+rules depend on, and labels. `protege/ara-inconsistent.ttl` has one chip that is both a GPU and a
+TPU, so HermiT must reject it. For OWLViz, set the path of Graphviz's `dot` in the settings.
+The scripted pipeline uses the same reasoner through owlready2.
 
-**Protégé.** Open `ontology/ara-ontology.ttl` for the T-Box, or `out/abox.ttl`
-merged with it for the full A-Box, then *Reasoner → HermiT → Start reasoner*.
+**Evidence.** `evidence/` has the Protégé and GraphDB screenshots; see `evidence/README.md`.
 
 **Graph view.** Open http://127.0.0.1:8000/graph. It starts with every systemic-risk
 model and its labs, countries and chips; dashed links were added by HermiT. Three tabs:

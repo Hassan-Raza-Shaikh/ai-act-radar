@@ -1,0 +1,30 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ara-o: <http://example.org/ara/ontology#> .
+@prefix ex:    <http://example.org/ara/shapes#> .
+
+# Closed-world checks run by GraphDB. OWL reasoning cannot do these: under the open-world
+# assumption a missing or repeated value is not an error, while SHACL reports it.
+
+ex:ModelShape a sh:NodeShape ; sh:targetClass ara-o:AIModel ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path ara-o:modelName ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ara-o:hasAccessLevel ; sh:maxCount 1 ; sh:class ara-o:AccessLevel ] ;
+    sh:property [ sh:path ara-o:trainingComputeFLOP ; sh:maxCount 1 ; sh:datatype xsd:double ; sh:minExclusive 0.0e0 ] ;
+    sh:property [ sh:path ara-o:publicationDate ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ara-o:developedBy ; sh:class ara-o:Organization ] ;
+    sh:property [ sh:path ara-o:trainedOn ; sh:class ara-o:Hardware ] ;
+    sh:property [ sh:path ara-o:hasBaseModel ; sh:maxCount 1 ; sh:class ara-o:AIModel ] .
+
+ex:OrganizationShape a sh:NodeShape ; sh:targetClass ara-o:Organization ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path ara-o:basedIn ; sh:maxCount 1 ; sh:class ara-o:Country ] .
+
+ex:HardwareShape a sh:NodeShape ; sh:targetClass ara-o:Hardware ;
+    sh:property [ sh:path ara-o:manufacturedBy ; sh:maxCount 1 ; sh:class ara-o:Company ] .
+
+# The threshold rule again, written as a check on what HermiT inferred
+ex:SystemicRiskShape a sh:NodeShape ; sh:targetClass ara-o:SystemicRiskModel ;
+    sh:property [ sh:path ara-o:trainingComputeFLOP ; sh:minCount 1 ; sh:minInclusive 1.0e25 ] ;
+    sh:property [ sh:path ara-o:subjectTo ; sh:hasValue ara-o:EU_AI_Act_Art51 ] .

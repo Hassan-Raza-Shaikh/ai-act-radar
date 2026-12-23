@@ -1,0 +1,412 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{araBlue}{RGB}{37,99,235}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{balance}
+\def\UrlBreaks{\do\/\do-\do.\do_}
+
+\newcommand{\cls}[1]{\mbox{#1}}
+\newcommand{\flop}[1]{$10^{#1}$}
+
+\lstdefinelanguage{turtle}{morekeywords={a},sensitive=true,morecomment=[l]{\#},morestring=[b]"}
+\lstdefinelanguage{py}{morekeywords={import,from,def,return,for,in},sensitive=true,morecomment=[l]{\#},morestring=[b]\"}
+\lstdefinelanguage{sparql}{morekeywords={SELECT,WHERE,OPTIONAL,GROUP,BY,ORDER,DESC,SERVICE,PREFIX,AS,a,DISTINCT},sensitive=true,morecomment=[l]{\#},morestring=[b]"}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  frame=none, backgroundcolor=\color{black!5}, xleftmargin=2pt, xrightmargin=2pt, framesep=2pt,
+  aboveskip=4pt, belowskip=2pt,
+  breaklines=true, breakatwhitespace=true,
+  captionpos=t, abovecaptionskip=2pt, belowcaptionskip=4pt,
+  upquote=true,
+  literate={^}{\textasciicircum}1
+}
+
+\AtBeginDocument{\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt minus 1pt}}
+\begin{document}
+
+\title{\fontsize{20}{24}\selectfont AI Act Radar: An OWL Graph Reasoning over the EU AI Act}
+
+\author{\IEEEauthorblockN{Hassan Raza (2024229) and Hamza Arif (2024206)}}
+
+\maketitle
+
+\begin{abstract}
+The EU AI Act presumes that a general-purpose AI model carries systemic risk once it is trained with more than \flop{25} FLOP, and US export controls restrict the chips used to train such models. The facts needed to apply these rules are public, but they sit in Epoch AI's spreadsheet of 1,104 notable models. A spreadsheet cannot apply a legal definition, follow a fine-tune back to its base model or tell a missing value from a false one. We built AI Act Radar, an OWL~2 ontology whose seven defined classes encode the compute threshold, the open-source exemption and export-control exposure, turned the dataset into an RDF knowledge graph and let the HermiT reasoner classify every model. Thirteen SPARQL competency questions query the graph, three of them together with Wikidata and DBpedia, and a web application lets users explore it and check chatbot answers against it. The final graph has 28,955 triples and is consistent. Protégé gives the same classes, and GraphDB serves the graph as a SPARQL endpoint and passes a SHACL check. HermiT puts 26 models in the systemic-risk class, 6 open-weight models past the threshold, 124 models trained on export-controlled chips and 501 closed models, and every count matches a separate check on the raw CSV. Half the models do not report compute, so these numbers are lower bounds. Future work is to model the newer threshold-based export rules and to put the endpoint online.
+\end{abstract}
+
+\begin{IEEEkeywords}
+knowledge graph, OWL 2, HermiT, SPARQL, linked data, EU AI Act
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+AI models are now regulated partly by how much compute went into training them. Under the EU AI Act \cite{euaiact}, a general-purpose model trained with more than \flop{25} FLOP is presumed to carry systemic risk (Article 51) and has to be evaluated, tested and reported on (Article 55). Open-source models skip some of these duties under Article 53(2), but not once they cross the same line. The chips are regulated too: since 2022 US export controls have restricted sales of advanced NVIDIA accelerators to China, and the 2023 update also caught the A800 and H800 made for the Chinese market \cite{bis2022,bis2023}.
+
+The best public record of these models is Epoch AI's \emph{Notable AI Models} dataset \cite{epoch}. Its own numbers show why the question keeps getting harder. The first models above \flop{25} FLOP appeared in 2023, and 26 have crossed since (4 in 2023, 6 in 2024, 8 in 2025 and 8 in 2026). Over the same years fewer new models report their compute at all, from 55\% in 2023 to 27\% in 2026 (Fig.~\ref{fig:stats}). Across the whole dataset, 556 of 1,104 models give no compute figure.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=3.6cm,
+  ybar, bar width=11pt, ymin=0, ymax=100, ytick={0,25,50,75,100},
+  symbolic x coords={2021,2022,2023,2024,2025,2026}, xtick=data,
+  ylabel={\% reporting compute}, ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}\%}, nodes near coords style={font=\scriptsize},
+  ymajorgrids, grid style={black!12}, axis lines*=left, enlarge x limits=0.1]
+\addplot[fill=araBlue, draw=none] coordinates {(2021,78) (2022,66) (2023,55) (2024,46) (2025,37) (2026,27)};
+\end{axis}
+\end{tikzpicture}
+\caption{Share of new models each year that report training compute in Epoch AI's dataset \cite{epoch}, counted by us from the 16 December 2026 download.}
+\label{fig:stats}
+\end{figure}
+
+This leaves three problems. First, the data is a spreadsheet, not linked data, so it cannot be queried together with Wikidata \cite{wikidata} or DBpedia \cite{dbpedia} for facts Epoch does not hold, such as who owns a lab. Second, a legal category has to be applied the same way to every model, and a spreadsheet leaves that to each reader. Third, a model with no compute figure is not ``below the line''; its status is unknown, and any honest tool has to say so. People also ask chatbots about these models, and the answers are often wrong \cite{ji2023}.
+
+Our target users are students, journalists and policy analysts. A typical use case is a question such as ``which open-weight models lose the open-source exemption, and why?''. The answer should name the models, show the rule that put them there, and say which models cannot be judged because their data is missing.
+
+We address all three with AI Act Radar, an OWL~2 ontology \cite{owl2} and knowledge graph. The legal rules are written as defined classes, the HermiT reasoner \cite{hermit} sorts the models, and OWL's open-world assumption keeps ``unknown'' apart from ``no''. We could not find earlier work that writes a compute-based legal threshold as OWL axioms and applies it to a real catalogue of models, and Epoch's data had never been published as linked data (Section~\ref{sec:data}).
+
+The rest of the paper is organised as follows. Section~\ref{sec:related} covers related work, Section~\ref{sec:method} our method, Section~\ref{sec:results} the results and discussion, and Section~\ref{sec:conclusion} the conclusion and future work.
+
+\section{Related Work}\label{sec:related}
+\emph{Legal ontologies.} LKIF Core \cite{hoekstra2007} models basic legal concepts such as norms and roles, and LegalRuleML \cite{athan2013} is a standard for writing legal rules in machine-readable form. The European Legislation Identifier (ELI) \cite{eli} gives EU laws stable IRIs, and we reuse it for the AI Act and Article 51. These works describe the law; we apply one of its rules to real data.
+
+\emph{Compute and AI governance.} Sevilla \emph{et al.} \cite{sevilla2022} used Epoch's data to show how fast training compute has grown, and Sastry \emph{et al.} \cite{sastry2024} argue that compute is a practical lever for regulation because it is measurable and concentrated in a few chips. Both explain why the AI Act and the export controls are written around compute.
+
+\emph{Vocabularies for models.} ML-Schema \cite{mlschema} describes machine learning models, and PROV-O \cite{prov}, the W3C Organization Ontology \cite{org} and DCAT \cite{dcat} cover derivation, organisations and datasets. We hang our own classes under them so other tools can read our graph.
+
+\emph{Knowledge graphs and language models.} Pan \emph{et al.} \cite{pan2024} describe ways to make language models more factual with knowledge graphs, one being to check their output against a graph. Our answer checker is a small case of that idea, for the facts in Epoch's dataset.
+
+\section{Methodology}\label{sec:method}
+Our method has four steps. We first drew a conceptual model of the domain and wrote it, with the legal rules, as an OWL ontology (the T-Box). We then generated RDF facts from the CSV in Python (the A-Box), ran the HermiT reasoner from Python, and answered our competency questions with SPARQL from code. The core lines of each step are in Listing~\ref{lst:code} in the Appendix. One script runs them all, so the same CSV always gives the same graph. Last, we opened the result in Protégé and GraphDB to check it with tools that share no code with ours. Fig.~\ref{fig:pipeline} shows how the steps connect.
+
+\begin{figure}[!h]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize,
+  st/.style={draw,rounded corners=2pt,minimum height=8mm,text width=16mm,align=center,fill=gray!10,inner sep=2pt},
+  io/.style={draw,minimum height=8mm,text width=16mm,align=center,inner sep=2pt},
+  >={Stealth[length=4pt]}, node distance=4mm and 3mm]
+\node[io] (csv) {Epoch CSV\\(1,104 rows)};
+\node[st,right=of csv] (conv) {convert.py\\clean, link};
+\node[io,right=of conv] (abox) {A-Box\\26,394 triples};
+\node[st,right=of abox] (hermit) {HermiT\\(owlready2)};
+\node[io,above=of conv] (links) {links.csv\\(69 IDs)};
+\node[io,above=of hermit] (tbox) {T-Box\\(ontology)};
+\node[io,below=of hermit] (kg) {Reasoned KG\\28,955 triples};
+\node[st,right=of kg] (prot) {Protégé\\HermiT check};
+\node[st,right=of hermit] (gdb) {GraphDB\\endpoint};
+\node[st,left=of kg] (sparql) {SPARQL\\CQ1 to CQ13};
+\node[io,left=of sparql] (app) {Web app and\\answer checker};
+\node[io,left=of app] (lod) {Wikidata,\\DBpedia};
+\draw[->] (csv) -- (conv);
+\draw[->] (links) -- (conv);
+\draw[->] (conv) -- (abox);
+\draw[->] (abox) -- (hermit);
+\draw[->] (tbox) -- (hermit);
+\draw[->] (hermit) -- (kg);
+\draw[->] (kg) -- (sparql);
+\draw[->] (kg) -- (prot);
+\draw[->] (kg.north east) -- (gdb.south west);
+\draw[->] (sparql) -- (app);
+\draw[<->,dashed] (sparql.south) |- ++(0,-0.35) -| node[pos=0.25,below,font=\tiny]{SERVICE} (lod.south);
+\end{tikzpicture}}
+\caption{The pipeline. Protégé and GraphDB check the reasoned graph independently. The dashed link is a federated query to Wikidata and DBpedia.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Data}\label{sec:data}
+We used Epoch AI's dataset \cite{epoch} (CC~BY~4.0), downloaded on 16 December 2026: 1,104 rows and 48 columns. Compute is reported for 548 models, hardware for 371 and access level for 853. We did not fill in any missing value. Before converting it we checked, on 16 December 2026, that it was not already linked data. Epoch's download page offers CSV files only (the notable models file was last updated on 9 December 2026), and Wikidata has no property for training compute at all. A third check, the LOD Cloud diagram, could not be done because the site did not load.
+
+\subsection{Conceptual model}\label{sec:concept}
+Fig.~\ref{fig:concept} shows the conceptual model. A model sits in the middle because almost every fact in Epoch's table is about a model. A model is developed by organisations, which are based in countries; it is trained on hardware, which has a maker; it has an access level and may be derived from another model. The one link that never comes from the data is \cls{subjectTo}, which ties a model to Article 51 and is added by the reasoner.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,minimum height=6mm,minimum width=19mm,align=center,fill=black!5},
+  main/.style={box,fill=araBlue!15,draw=araBlue,thick},
+  law/.style={box,fill=red!8,draw=red!60!black},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  >={Stealth[length=5pt]}]
+\node[main] (m) at (0,0) {AIModel};
+\node[box] (a) at (-4.0,0) {AccessLevel};
+\node[box] (o) at (4.0,0) {Organization};
+\node[box] (c) at (4.0,-1.9) {Country};
+\node[box] (h) at (0,-1.9) {Hardware};
+\node[box] (x) at (-4.0,-1.9) {Export-\\controlled chip};
+\node[box] (d) at (-2.4,1.9) {TrainingDataset};
+\node[law] (r) at (2.4,1.9) {Regulation\\(AI Act Art.\ 51)};
+\draw[->] (m) -- node[lab,above=3pt]{hasAccessLevel} (a);
+\draw[->] (m) -- node[lab,above=3pt]{developedBy} (o);
+\draw[->] (o) -- node[lab,right=1pt]{basedIn} (c);
+\draw[->] (m) -- node[lab,left=1pt]{trainedOn} (h);
+\draw[->] (h.east) -- node[lab,sloped,below=4pt,pos=0.5]{manufacturedBy} (o.south west);
+\draw[-{Triangle[open,length=6pt,width=6pt]}] (x) -- node[lab,below=1pt]{subClassOf} (h);
+\draw[->] (m) -- node[lab,left=2pt]{trainedWith} (d);
+\draw[->,dashed,red!60!black,thick] (m) -- node[lab,right=2pt]{subjectTo} (r);
+\draw[->] (m.north) ++(-0.25,0) arc[start angle=200,end angle=-20,radius=0.27] node[lab,above=7pt,xshift=-6pt]{derivedFrom};
+\end{tikzpicture}}
+\caption{Conceptual model. Boxes are classes and arrows are properties. Solid arrows come from the data; the dashed \cls{subjectTo} link is added by HermiT. The loop on \cls{AIModel} is \cls{derivedFrom}, which is transitive.}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Ontology design}\label{sec:onto}
+Each box in Fig.~\ref{fig:concept} became an OWL class and each arrow an object property, with the same names. The T-Box has 29 classes (22 named and 7 defined), 12 object properties and 11 datatype properties such as compute and parameter count. Each core class sits under a published vocabulary, for example \cls{AIModel} under \texttt{mls:Model} and \cls{developedBy} under \texttt{prov:wasAttributedTo}. Two classes are closed lists (\texttt{owl:oneOf}): the four export-controlled NVIDIA chips (A100, A800, H100, H800) and Epoch's seven access levels.
+
+
+The rules live in seven defined classes (Table~\ref{tab:defined}). Together they use every restriction type from the course: a datatype facet, existential and value restrictions, intersection, complement and a qualified cardinality. The converter never asserts these classes, so every member comes from the reasoner.
+
+\begin{table*}[t]
+\caption{Defined classes, their OWL definitions and the competency questions that use them}
+\label{tab:defined}
+\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.4cm}cl@{}}
+\toprule
+Class & Definition (DL notation) & Restriction type & Members & CQs \\
+\midrule
+\cls{SystemicRiskModel} & $\mathit{AIModel} \sqcap{}$ $\exists \mathit{trainingComputeFLOP}.\mathit{double}[\geq 10^{25}]$, and $\sqsubseteq \exists\mathit{subjectTo}.\{\mathit{Art51}\}$ & datatype facet, hasValue & 26 & CQ1, CQ7, CQ10 \\
+\cls{OpenModel} & $\mathit{AIModel} \sqcap{}$ $\exists \mathit{hasAccessLevel}.\{\mathit{OWUnrestricted},$ $\mathit{OWNonCommercial},$ $\mathit{OWRestricted}\}$ & existential over enumeration & 352 & CQ2, CQ6 \\
+\cls{OpenFrontierModel} & $\mathit{SystemicRiskModel} \sqcap \mathit{OpenModel}$ & intersection & 6 & CQ2 \\
+\cls{ClosedModel} & $\mathit{AIModel} \sqcap \neg \mathit{OpenModel}$ & complement & 501 & CQ6 \\
+\cls{ExportExposedModel} & $\mathit{AIModel} \sqcap \exists \mathit{trainedOn}.\mathit{ExportControlledChip}$ & existential & 124 & CQ4 \\
+\cls{CollaborativeModel} & $\mathit{AIModel} \sqcap \geq 2\, \mathit{developedBy}.\mathit{Organization}$ & qualified cardinality & 295 & CQ5 \\
+\cls{FineTunedModel} & $\mathit{AIModel} \sqcap \exists \mathit{hasBaseModel}.\mathit{AIModel}$ & existential & 144 & CQ3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Graph generation in Python}\label{sec:kg}
+The script \texttt{convert.py} reads the CSV with pandas and builds the graph with rdflib \cite{rdflib}, one triple at a time (Listing~\ref{lst:code}). Three steps needed care. Epoch writes the same chip in many ways (``NVIDIA H100 SXM5 80GB'', ``Nvidia H100 80G''), so we normalise chip names; this took 74 raw strings down to 60 chip families, and without it the export-control list matched very few models. When a model is fine-tuned from a model outside the dataset, we add a stub for the parent (44 cases) so the lineage is kept. And because OWL does not assume that two names mean two different things, we declare each model's co-developers \texttt{owl:AllDifferent}; otherwise the reasoner cannot prove that a model has two developers. Finally, 69 hand-checked links tie our organisations, chips, countries and models to Wikidata and DBpedia with \texttt{owl:sameAs} or \texttt{skos:closeMatch}. The result is an A-Box of 26,394 triples about 1,148 models (1,104 rows plus 44 stubs), 376 organisations, 27 countries and 60 chip families. Appendix~\ref{app:turtle} shows one model.
+
+\subsection{Reasoning in Python}\label{sec:reason}
+The script \texttt{reason.py} loads the T-Box and A-Box into owlready2 \cite{owlready} and calls HermiT with property-value inference switched on, so it infers class memberships as well as links such as \cls{subjectTo} and the transitive \cls{derivedFrom}. The inferred triples are written back into one reasoned graph. Under the open-world assumption a model with no compute figure is never a \cls{SystemicRiskModel}, and a model with no access level is neither open nor closed. Proving that a model is closed (``not open'') only works because \cls{hasAccessLevel} is functional and the access levels are declared different. The first run took nine minutes; giving HermiT only the facts the rules need brought it to under three, with identical results. To see how a class is inferred, take Llama 3.1-405B (Appendix~\ref{app:turtle}). Its compute is $3.8\times10^{25}$, which satisfies the facet in \cls{SystemicRiskModel}, so HermiT adds the class and, through the hasValue axiom, the link to Article 51. Its access level is one of the three open-weight values, so it is also an \cls{OpenModel}, and the intersection of the two makes it an \cls{OpenFrontierModel}. Nobody wrote any of these classes into the data.
+
+\subsection{SPARQL queries in code}
+Each of the 13 competency questions is a SPARQL file \cite{sparql}. The script \texttt{run\_queries.py} loads the reasoned graph with rdflib, runs every query and saves the answers as CSV files. CQ11 to CQ13 also call Wikidata or DBpedia through a \texttt{SERVICE} clause.
+
+\subsection{Visualisation and reasoning in Protégé}\label{sec:protege}
+We opened the ontology together with the reasoned graph in Protégé 5.6.9. The loaded file has 11,889 axioms, 36 classes, 15 object properties and 3,108 individuals; 29 of the classes and 12 of the properties are ours and the rest come from the vocabularies we reuse. Protégé's own HermiT found it consistent in 170~s. Fig.~\ref{fig:owlviz} shows the inferred hierarchy in OWLViz. The four kinds of organisation only appear under \cls{Organization} after reasoning, because the ontology defines \cls{Organization} as their union and never states the subclass links.
+
+We then ran the reasoning scenarios in Table~\ref{tab:scen}. For Llama 3.1-405B, Protégé's explanation of why it is an \cls{OpenFrontierModel} uses six axioms: that it is an AI model, its access level, its compute of $3.8\times10^{25}$, and the definitions of \cls{OpenModel}, \cls{SystemicRiskModel} and \cls{OpenFrontierModel}. Two scenarios used small separate files. Following the transitive \cls{derivedFrom} chain on the full graph had not finished after two minutes, so we ran it on nine real models, and the contradiction test uses a made-up chip that is not in our graph.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/owlviz-crop.png}
+\caption{Inferred class hierarchy in Protégé (OWLViz). Defined classes are orange.}
+\label{fig:owlviz}
+\end{figure}
+
+\begin{table}[t]
+\caption{Reasoning scenarios run in Protégé with HermiT}
+\label{tab:scen}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Scenario & What HermiT did \\
+\midrule
+Compute threshold & 26 models classified as \cls{SystemicRiskModel} \\
+Open frontier & 6 models; explanation for Llama 3.1-405B lists six axioms \\
+Open world & 522 models proven below \flop{25}; 600 of 1,148 left undecided as they have no compute value \\
+Lineage (9 models) & Four models inferred to derive from GPT-4o, one of them stated \\
+Contradiction & A test chip typed as both GPU and TPU makes the ontology inconsistent; Protégé names the three axioms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/race-crop.png}
+\caption{The web app's home page. Each dot is a model; red dots are those HermiT classified as \cls{SystemicRiskModel}.}
+\label{fig:race}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/7-path-found.png}
+\caption{Graph view: a path from Llama 3.1-405B to China, found by breadth-first search. The dashed link to Article 51 was added by HermiT.}
+\label{fig:path}
+\end{figure}
+
+\subsection{Validation and SPARQL endpoint in GraphDB}\label{sec:graphdb}
+We loaded the reasoned graph into GraphDB 10.8.14 Free, running in Docker, as a repository called \texttt{ara} with 28,955 triples. GraphDB serves it as a SPARQL endpoint at the address \url{http://localhost:7200/repositories/ara}, which runs on our machine and is not on the public internet. A SHACL shape that restates the compute rule found no violations. As a control we raised the shape's threshold to $10^{26}$ and it reported 22, the same number a SPARQL count gives. GraphDB's class hierarchy and visual graph views show the same classes as Protégé. All 12 local queries return the same rows in GraphDB as in rdflib; Fig.~\ref{fig:gdbgraph} shows CQ2. CQ11 timed out and CQ13 came back empty as first written, so we rewrote both for GraphDB, and they now query Wikidata and DBpedia live. The web app can read from this endpoint instead of the Turtle file.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/graphdb-cq02-crop.png}
+\caption{CQ2 run in GraphDB's SPARQL editor on the \texttt{ara} repository. It returns the same six open-weight models past \flop{25} FLOP as rdflib.}
+\label{fig:gdbgraph}
+\end{figure*}
+
+\subsection{End-user application}
+A FastAPI web app reads only the reasoned graph, through SPARQL. It has a time-lapse of models crossing \flop{25} FLOP (Fig.~\ref{fig:race}), an interactive graph view that animates path searches and rule checks (Fig.~\ref{fig:path}), a quiz against the reasoner, a sandbox that classifies an imaginary model in about half a second, and a checker that tests a chatbot's claims against the graph. These cover the use case from Section~\ref{sec:intro}: a user can look up a model, see which rules apply to it and why, and see where the data runs out.
+
+\section{Results and Discussion}\label{sec:results}
+\emph{Classification.} HermiT found the graph consistent and added 2,140 triples, giving 28,955 in total. The member counts in Table~\ref{tab:defined} are all inferred: 26 systemic-risk models, 6 of them with open weights, 124 trained on export-controlled chips, 501 closed models, 295 built by two or more organisations and 144 fine-tunes. HermiT also added a \cls{subjectTo} link to Article 51 for each systemic-risk model and 169 \cls{derivedFrom} edges, including the transitive ones.
+
+\emph{Competency questions.} Table~\ref{tab:cq} gives the answers to CQ1 to CQ10, and the Appendix gives CQ2 in full (Listing~\ref{lst:cq2}). The query only asks for members of \cls{OpenFrontierModel}; the work of deciding who belongs was done by the reasoner. Run on the graph before reasoning, it returns nothing. CQ6 adds up to 553, more than 501, because a model built by a company and a university counts in both rows.
+
+\begin{table*}[t]
+\caption{Competency questions CQ1 to CQ10: the core SPARQL pattern of each query and its answer on the 16 December 2026 data}
+\label{tab:cq}
+\centering
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash\ttfamily\scriptsize}p{5.6cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+CQ & Question & \normalfont\footnotesize Core SPARQL pattern & Answer \\
+\midrule
+1 & Which models reach \flop{25} FLOP, and who built them? & ?m a ara-o:SystemicRiskModel ; ara-o:developedBy ?org & 26 models; largest is GPT-6 Astra ($9.4\times10^{26}$) \\
+2 & Which open-weight models cross \flop{25} FLOP? & ?m a ara-o:OpenFrontierModel & 6, led by Llama 3.1-405B and Kimi K3 \\
+3 & Which models descend from a given base model? & ?m ara-o:derivedFrom ara:model/gpt-4o & GPT-4o: 4, three only via the transitive chain \\
+4 & Which models used export-controlled chips, and which are Chinese? & ?m a ara-o:ExportExposedModel ; ara-o:developedBy/ ara-o:basedIn ?country & 124 models, 29 with a Chinese developer \\
+5 & Which models have two or more developers? & ?m a ara-o:CollaborativeModel & 295; StarCoder has the most (37) \\
+6 & Which models are closed, by industry and academia? & ?m a ara-o:ClosedModel ; ara-o:developedBy/a ?category & industry 419, academia 134 \\
+7 & What is each organisation's largest model? & MAX(?params) \dots{} GROUP BY ?org & 313 rows; xAI's Grok 3 and 4 top it at 3T \\
+8 & How has median language-model compute changed since 2018? & ORDER BY ?compute, then the middle value per YEAR(?date) & $6.9\times10^{17}$ (2018) to $4.8\times10^{24}$ (2026) \\
+9 & Which chips trained the most models above \flop{24} FLOP? & ?m ara-o:trainedOn ?chip . FILTER(?compute >= 1e24) & H100 (20), A100 (9), TPU v4 (7) \\
+10 & What did each systemic-risk model cost to train? & ?m a ara-o:SystemicRiskModel ; ara-o:trainingCostUSD2023 ?cost & Grok 4 highest at \$387.8M \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\emph{Linked data.} The links add facts Epoch does not have. Of the 17 linked developers of systemic-risk models, seven were founded in 2021 or later (CQ11). Every frontier chip traces back to three makers: Nvidia and Google in the US and Huawei in China (CQ12, Listing~\ref{lst:cq12}). The 26 models come from four countries: the US (19), China (5), France (1) and Saudi Arabia (1), so the US has about a quarter of China's population and nearly four times its systemic-risk models (CQ13, Table~\ref{tab:cq13}).
+
+\begin{table}[t]
+\caption{CQ13: systemic-risk models by developer country, with DBpedia figures}
+\label{tab:cq13}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Country & Models & Population & GDP (nominal, USD) \\
+\midrule
+United States & 19 & 340.1M & 30.5T \\
+China & 5 & 1,408.3M & 19.2T \\
+France & 1 & 68.6M & 3.2T \\
+Saudi Arabia & 1 & not on DBpedia & 1.1T \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Validation.} Python, Protégé and GraphDB give the same count for all seven defined classes (Table~\ref{tab:tools}), and the counts and the CQ8 medians also match a pandas check on the raw CSV. A suite of 50 tests runs the pipeline on a small made-up dataset with known answers, including a model at exactly \flop{25} FLOP. Given a typical chatbot paragraph on Llama 3.1-405B, the answer checker found six of its seven claims supported; the seventh, that the model escapes the systemic-risk rules, was contradicted by the graph.
+
+\begin{table}[t]
+\caption{Members of each defined class in the three tools}
+\label{tab:tools}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Python & Protégé & GraphDB \\
+\midrule
+\cls{SystemicRiskModel} & 26 & 26 & 26 \\
+\cls{OpenModel} & 352 & 352 & 352 \\
+\cls{OpenFrontierModel} & 6 & 6 & 6 \\
+\cls{ClosedModel} & 501 & 501 & 501 \\
+\cls{ExportExposedModel} & 124 & 124 & 124 \\
+\cls{CollaborativeModel} & 295 & 295 & 295 \\
+\cls{FineTunedModel} & 144 & 144 & 144 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Discussion.} The numbers are lower bounds. Half the models report no compute, so 556 stay unknown, and Epoch's figures are estimates, so a model near the line could fall either way. Reasoning takes about three minutes, and so does CQ8 in rdflib.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We set out to see whether a legal rule could be written as OWL axioms and applied by a reasoner, and all in all it worked. From 1,104 models HermiT found 26 presumed to carry systemic risk, 6 open-weight models that lose the open-source exemption and 124 trained on export-controlled chips, and every count matched the raw data, Protégé and GraphDB. The part we like most is that a model with no compute figure stays unknown and does not quietly pass as safe, which is exactly what a spreadsheet filter gets wrong. Some things could have been better. The data is the weak spot: half the models report no compute and the share keeps falling, so our counts are lower bounds. We also kept the law simple. We modelled only the compute presumption of Article 51, while the Commission can designate models on other grounds, and our export rule is a fixed list of four chips, while the real controls use performance thresholds that newer chips will cross. Next we would model those thresholds, add Commission designations as a second route into the systemic-risk class and put the GraphDB endpoint online, rebuilt on each new Epoch release. After that, the graph could link each flagged model to the duties it then has under Article 55, so a user sees what the classification actually means for the developer.
+
+\raggedbottom
+\appendix
+\section{Code, queries and data}\label{app:turtle}
+Listings~\ref{lst:cq2} and~\ref{lst:cq12} are two of our competency questions in full: CQ2 asks only for an inferred class, and CQ12 sends part of the query to Wikidata. Listing~\ref{lst:code} gives the core lines of the three Python scripts. Listing~\ref{lst:llama} shows Llama 3.1-405B after reasoning; lines marked \texttt{\# inferred} were added by HermiT and the rest come from Epoch's row or our link table.
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[language=sparql,caption={CQ2: open-weight models past the threshold.},label={lst:cq2}]
+SELECT ?name ?compute ?access WHERE {
+  ?m a ara-o:OpenFrontierModel ;      # inferred class
+     ara-o:modelName ?name ;
+     ara-o:trainingComputeFLOP ?compute ;
+     ara-o:hasAccessLevel/rdfs:label ?access .
+} ORDER BY DESC(?compute)
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[language=py,caption={Core lines of the three Python steps (abridged).},label={lst:code}]
+# 1. Graph generation (convert.py, rdflib)
+g = Graph()
+m = iri("model", name)
+g.add((m, RDF.type, O.AIModel))
+g.add((m, O.developedBy, iri("org", org)))
+g.serialize("out/abox.ttl", format="turtle")
+
+# 2. Reasoning (reason.py, owlready2 + HermiT)
+world = ow.World()
+onto = world.get_ontology(f"file://{nt}").load()
+ow.sync_reasoner_hermit(world, infer_property_values=True)
+
+# 3. SPARQL from code (run_queries.py, rdflib)
+kg = Graph(); kg.parse("out/kg-inferred.ttl")
+rows = kg.query(Path("queries/cq02.rq").read_text())
+\end{lstlisting}
+\end{minipage}
+
+
+
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[language=sparql,caption={CQ12 (abridged): who makes the frontier chips, via Wikidata.},label={lst:cq12}]
+SELECT ?chip ?maker ?country (COUNT(?m) AS ?n) WHERE {
+  ?m a ara-o:SystemicRiskModel ; ara-o:trainedOn ?c .
+  ?c rdfs:label ?chip ; ara-o:manufacturedBy ?mk .
+  ?mk rdfs:label ?maker ; owl:sameAs ?wd .
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P17/rdfs:label ?country .
+    FILTER(lang(?country) = "en") }
+} GROUP BY ?chip ?maker ?country
+\end{lstlisting}
+\end{minipage}
+
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[language=turtle,caption={Llama 3.1-405B in the reasoned graph (abridged).},label={lst:llama}]
+ara:model/llama-3-1-405b
+  a ara-o:LanguageModel ,
+    ara-o:SystemicRiskModel ,   # inferred
+    ara-o:OpenFrontierModel ,   # inferred
+    ara-o:ExportExposedModel ;  # inferred
+  ara-o:developedBy ara:org/meta-ai ;
+  ara-o:hasAccessLevel ara-o:OWRestricted ;
+  ara-o:trainedOn ara:hardware/nvidia-h100 ;
+  ara-o:trainingComputeFLOP 3.8e+25 ;
+  ara-o:subjectTo ara-o:EU_AI_Act_Art51 ;  # inferred
+  skos:closeMatch wd:Q125522232 .
+\end{lstlisting}
+\end{minipage}
+
+
+\section*{Acknowledgment}
+We thank our instructor, Engr.\ Aneeqa Ramzan, for her guidance, and Epoch AI for publishing their data openly. Code and data: \url{https://github.com/Hassan-Raza-Shaikh/ai-act-radar}.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,27 @@
+modelName,compute,costUSD2023,powerDrawMW,hours
+Grok 4,5.0E26,387803482.0,,
+GPT-4.5,3.8E26,365973638.0,,3000.0
+Grok 3,3.5E26,217835546.0,109.95,2160.0
+Llama 3.1-405B,3.8E25,52885434.0,22.62,2142.0
+Llama 4 Behemoth (preview),5.184E25,44584457.0,43.93,
+GPT-4 (Mar 2023),2.1E25,37334305.0,19.94,2280.0
+Grok-2,2.96E25,31599117.0,,
+Gemini 1.0 Ultra,5.0E25,30719420.0,38.42,2400.0
+Claude 3.5 Sonnet,2.7E25,25870993.0,,
+Nemotron-4 340B,1.8E25,21271018.0,8.49,2200.0
+Inflection-2,1.001E25,13459784.0,6.94,
+MAI-Base-2,2.4E25,,37.19,912.0
+Mistral Large 4,1.24E25,,8.83,1080.0
+GPT-4 (Jun 2023),2.1E25,,19.9,2280.0
+GPT-6 Astra,9.4E26,,232.67,
+Pangu Ultra,1.0692E25,,6.43,
+Aramco Metabrain AI,1.05E25,,,
+Claude 3.7 Sonnet,3.35E25,,,
+Composer 2.5,3.87E25,,,
+Doubao-pro,2.505E25,,,
+GPT-5,6.6E25,,,
+Inkling,1.1E25,,,
+Kimi K3,2.0001E25,,,
+LongCat-2.0,1.008E25,,,
+Qwen3-Max,1.512E25,,,
+Composer 2,2.32E25,,,

@@ -1,0 +1,128 @@
+[
+  {
+    "query": "coverage",
+    "seconds": 0.126,
+    "graphdb_rows": 1,
+    "rdflib_rows": 1,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq01",
+    "seconds": 0.012,
+    "graphdb_rows": 26,
+    "rdflib_rows": 26,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq02",
+    "seconds": 0.008,
+    "graphdb_rows": 6,
+    "rdflib_rows": 6,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq03",
+    "seconds": 0.009,
+    "graphdb_rows": 4,
+    "rdflib_rows": 4,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq04",
+    "seconds": 0.028,
+    "graphdb_rows": 124,
+    "rdflib_rows": 124,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq05",
+    "seconds": 0.029,
+    "graphdb_rows": 295,
+    "rdflib_rows": 295,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq06",
+    "seconds": 0.031,
+    "graphdb_rows": 6,
+    "rdflib_rows": 6,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq07",
+    "seconds": 0.037,
+    "graphdb_rows": 313,
+    "rdflib_rows": 313,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq08",
+    "seconds": 0.28,
+    "graphdb_rows": 9,
+    "rdflib_rows": 9,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq09",
+    "seconds": 0.015,
+    "graphdb_rows": 10,
+    "rdflib_rows": 10,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq10",
+    "seconds": 0.011,
+    "graphdb_rows": 26,
+    "rdflib_rows": 26,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "unknown_status",
+    "seconds": 0.031,
+    "graphdb_rows": 556,
+    "rdflib_rows": 556,
+    "identical": true,
+    "only_graphdb": [],
+    "only_rdflib": []
+  },
+  {
+    "query": "cq11",
+    "seconds": 12.667,
+    "graphdb_rows": 17,
+    "live": true
+  },
+  {
+    "query": "cq12",
+    "seconds": 10.156,
+    "graphdb_rows": 7,
+    "live": true
+  },
+  {
+    "query": "cq13",
+    "seconds": 11.804,
+    "graphdb_rows": 4,
+    "live": true
+  }
+]

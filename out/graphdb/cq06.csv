@@ -1,0 +1,7 @@
+sector,accessLabel,models,example
+Academia,Unreleased,130,WGAN-GP
+Academia,Hosted access (no API),4,NetSurfP-2.0
+Industry,Unreleased,211,OmniVec
+Industry,API access,163,Yi-Large
+Industry,Hosted access (no API),42,SWE 1.6
+Industry,Limited access,3,GPT-5.4-Cyber

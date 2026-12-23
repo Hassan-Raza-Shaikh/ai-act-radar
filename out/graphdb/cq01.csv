@@ -1,0 +1,27 @@
+model,modelName,compute,developers,confidence
+http://example.org/ara/model/gpt-6-astra,GPT-6 Astra,9.4E26,OpenAI,Likely
+http://example.org/ara/model/grok-4,Grok 4,5.0E26,xAI,Speculative
+http://example.org/ara/model/gpt-4-5,GPT-4.5,3.8E26,OpenAI,Likely
+http://example.org/ara/model/grok-3,Grok 3,3.5E26,xAI,Likely
+http://example.org/ara/model/gpt-5,GPT-5,6.6E25,OpenAI,Speculative
+http://example.org/ara/model/llama-4-behemoth-preview,Llama 4 Behemoth (preview),5.184E25,Meta AI,Likely
+http://example.org/ara/model/gemini-1-0-ultra,Gemini 1.0 Ultra,5.0E25,Google DeepMind,Speculative
+http://example.org/ara/model/composer-2-5,Composer 2.5,3.87E25,Cursor,Likely
+http://example.org/ara/model/llama-3-1-405b,Llama 3.1-405B,3.8E25,Meta AI,Confident
+http://example.org/ara/model/claude-3-7-sonnet,Claude 3.7 Sonnet,3.35E25,Anthropic,Likely
+http://example.org/ara/model/grok-2,Grok-2,2.96E25,xAI,Confident
+http://example.org/ara/model/claude-3-5-sonnet,Claude 3.5 Sonnet,2.7E25,Anthropic,Speculative
+http://example.org/ara/model/doubao-pro,Doubao-pro,2.505E25,ByteDance,Likely
+http://example.org/ara/model/mai-base-2,MAI-Base-2,2.4E25,Microsoft,Confident
+http://example.org/ara/model/composer-2,Composer 2,2.32E25,Cursor,Confident
+http://example.org/ara/model/gpt-4-jun-2023,GPT-4 (Jun 2023),2.1E25,OpenAI,Likely
+http://example.org/ara/model/gpt-4-mar-2023,GPT-4 (Mar 2023),2.1E25,OpenAI,Likely
+http://example.org/ara/model/kimi-k3,Kimi K3,2.0001E25,Moonshot,Speculative
+http://example.org/ara/model/nemotron-4-340b,Nemotron-4 340B,1.8E25,Nvidia,Confident
+http://example.org/ara/model/qwen3-max,Qwen3-Max,1.512E25,Alibaba,Speculative
+http://example.org/ara/model/mistral-large-4,Mistral Large 4,1.24E25,Mistral AI,Confident
+http://example.org/ara/model/inkling,Inkling,1.1E25,Thinking Machines,Likely
+http://example.org/ara/model/pangu-ultra,Pangu Ultra,1.0692E25,Huawei,Confident
+http://example.org/ara/model/aramco-metabrain-ai,Aramco Metabrain AI,1.05E25,Saudi Aramco,Likely
+http://example.org/ara/model/longcat-2-0,LongCat-2.0,1.008E25,Meituan Inc,Likely
+http://example.org/ara/model/inflection-2,Inflection-2,1.001E25,Inflection AI,Confident

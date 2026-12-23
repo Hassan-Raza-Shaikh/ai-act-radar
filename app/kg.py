@@ -7,6 +7,7 @@ otherwise ARA_KG (default out/kg-inferred.ttl) is loaded into memory.
 from __future__ import annotations
 
 import os
+import threading
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -39,9 +40,15 @@ def graph() -> Graph:
     return g
 
 
+# FastAPI answers requests in several threads, but rdflib's SPARQL parser is not thread-safe:
+# two first queries at the same moment can leave it broken until the app restarts.
+_lock = threading.Lock()
+
+
 def q(sparql: str, **bindings) -> list[dict]:
-    res = graph().query(PREFIXES + sparql, initBindings=bindings or None)
-    return [{str(k): (r[k] if r[k] is not None else None) for k in res.vars} for r in res]
+    with _lock:
+        res = graph().query(PREFIXES + sparql, initBindings=bindings or None)
+        return [{str(k): (r[k] if r[k] is not None else None) for k in res.vars} for r in res]
 
 
 def _esc(s: str) -> str:

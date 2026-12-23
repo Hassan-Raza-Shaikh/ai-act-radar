@@ -1,0 +1,7 @@
+*
+!app
+!src/normalize.py
+!ontology
+!out/kg-inferred.ttl
+!out/inferred-only.ttl
+**/__pycache__

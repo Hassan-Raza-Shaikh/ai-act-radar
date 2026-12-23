@@ -46,6 +46,11 @@ pytest -q tests                          # 50 tests
 uvicorn app.main:app --reload            # http://127.0.0.1:8000
 ```
 
+**Hosted demo.** `Dockerfile` packages the app with a Java runtime, so HermiT also runs online, and
+`vercel.json` tells Vercel to run that container. It serves the materialised graph from memory (no GraphDB)
+and the answer checker uses its rules only. Try it locally with
+`docker build -t ai-act-radar . && docker run --rm -p 8000:80 ai-act-radar`.
+
 **GraphDB.** We use GraphDB 10.8.14 in Docker, whose Free edition needs no licence file
 (versions 11 and later do). The user agent is set because Wikidata refuses GraphDB's default one.
 

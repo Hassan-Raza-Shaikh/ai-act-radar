@@ -31,7 +31,9 @@ DEFINED = ["SystemicRiskModel", "OpenModel", "OpenFrontierModel", "ClosedModel",
 def graph() -> Graph:
     endpoint = os.environ.get("ARA_SPARQL")
     if endpoint:
-        return Graph(store=SPARQLStore(endpoint))
+        # No default prefixes: rdflib would send its own next to PREFIXES, and GraphDB
+        # refuses a query that declares the same prefix twice.
+        return Graph(store=SPARQLStore(endpoint), bind_namespaces="none")
     g = Graph()
     g.parse(os.environ.get("ARA_KG", ROOT / "out" / "kg-inferred.ttl"))
     return g

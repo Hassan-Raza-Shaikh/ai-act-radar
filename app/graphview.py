@@ -97,8 +97,8 @@ def index() -> Index:
 
 @lru_cache(maxsize=1)
 def inferred() -> set[tuple[str, str, str]]:
-    if os.environ.get("ARA_SPARQL"):
-        return set()
+    # Also used with GraphDB, which serves the same materialised graph and cannot say
+    # which of its triples HermiT added.
     path = os.environ.get("ARA_INFERRED", kg.ROOT / "out" / "inferred-only.ttl")
     try:
         g = Graph().parse(path)

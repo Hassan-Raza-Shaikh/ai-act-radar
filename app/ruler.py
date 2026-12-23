@@ -27,9 +27,9 @@ def x_of(log10: float) -> float:
 
 @lru_cache(maxsize=1)
 def models() -> list[dict]:
-    rows = kg.q("""SELECT ?m ?name ?c (BOUND(?r) AS ?risk) WHERE {
+    rows = kg.q("""SELECT ?m ?name ?c ?risk WHERE {
         ?m ara-o:trainingComputeFLOP ?c ; ara-o:modelName ?name ; dcterms:source ?src .
-        OPTIONAL { ?m a ara-o:SystemicRiskModel . BIND(1 AS ?r) } } ORDER BY ?c""")
+        BIND(EXISTS { ?m a ara-o:SystemicRiskModel } AS ?risk) } ORDER BY ?c""")
     out = []
     for r in rows:
         c = float(r["c"])
@@ -123,11 +123,11 @@ def race_points() -> list[dict]:
     year is a decimal year (2023.2 is about March 2023); risk comes from the reasoner's
     SystemicRiskModel class, not from comparing numbers here.
     """
-    rows = kg.q("""SELECT ?m ?name ?c ?d ?org (BOUND(?r) AS ?risk) (BOUND(?o) AS ?open) WHERE {
+    rows = kg.q("""SELECT ?m ?name ?c ?d ?org ?risk ?open WHERE {
         ?m ara-o:trainingComputeFLOP ?c ; ara-o:modelName ?name ; ara-o:publicationDate ?d ; dcterms:source ?src .
-        OPTIONAL { ?m a ara-o:SystemicRiskModel . BIND(1 AS ?r) }
-        OPTIONAL { ?m a ara-o:OpenModel . BIND(1 AS ?o) }
-        OPTIONAL { ?m ara-o:developedBy/rdfs:label ?org } } ORDER BY ?d""")
+        OPTIONAL { ?m ara-o:developedBy/rdfs:label ?org }
+        BIND(EXISTS { ?m a ara-o:SystemicRiskModel } AS ?risk)
+        BIND(EXISTS { ?m a ara-o:OpenModel } AS ?open) } ORDER BY ?d ?name ?org""")
     seen, out = set(), []
     for r in rows:
         slug = str(r["m"]).rsplit("/", 1)[-1]

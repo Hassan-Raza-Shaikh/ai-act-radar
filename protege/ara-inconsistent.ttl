@@ -1,0 +1,405 @@
+@prefix ara: <http://example.org/ara/> .
+@prefix ara-o: <http://example.org/ara/ontology#> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/ara/hardware/test-chip> a ara-o:GPU,
+        ara-o:TPU .
+
+ara:ontology a owl:Ontology ;
+    rdfs:label "AI Act Radar ontology"@en ;
+    dcterms:creator "Hamza Arif (2024206)",
+        "Hassan Raza (2024229)" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://epoch.ai/data/ai-models> ;
+    dcterms:title "AI Act Radar: AI models, the compute behind them, and the rules that apply to them"@en ;
+    rdfs:comment "Classifies Epoch AI's notable AI models into EU AI Act and US export-control categories with OWL 2 DL reasoning (HermiT)."@en ;
+    owl:versionInfo "1.0" .
+
+ara-o:BiologyModel a owl:Class ;
+    rdfs:label "Biology model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:ClosedModel a owl:Class ;
+    rdfs:label "Closed model"@en ;
+    rdfs:comment "CQ6: API-only, hosted, limited or unreleased. Provable because hasAccessLevel is functional and the access levels are pairwise different."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Class ;
+                        owl:complementOf ara-o:OpenModel ] ) ] .
+
+ara-o:CollaborativeModel a owl:Class ;
+    rdfs:label "Collaborative model"@en ;
+    rdfs:comment "CQ5: developed jointly by two or more organisations."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                        owl:onClass ara-o:Organization ;
+                        owl:onProperty ara-o:developedBy ] ) ] .
+
+ara-o:ExportExposedModel a owl:Class ;
+    rdfs:label "Export-exposed model"@en ;
+    rdfs:comment "CQ4: trained on at least one US export-controlled chip."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Restriction ;
+                        owl:onProperty ara-o:trainedOn ;
+                        owl:someValuesFrom ara-o:ExportControlledChip ] ) ] .
+
+ara-o:FineTunedModel a owl:Class ;
+    rdfs:label "Fine-tuned model"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Restriction ;
+                        owl:onProperty ara-o:hasBaseModel ;
+                        owl:someValuesFrom ara-o:AIModel ] ) ] .
+
+ara-o:GameModel a owl:Class ;
+    rdfs:label "Game-playing model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:LanguageModel a owl:Class ;
+    rdfs:label "Language model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:MultimodalModel a owl:Class ;
+    rdfs:label "Multimodal model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:OpenFrontierModel a owl:Class ;
+    rdfs:label "Open frontier model"@en ;
+    rdfs:comment "CQ2: open-weight and above the systemic-risk threshold, so it loses the open-source exemption of Art. 53(2)."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:SystemicRiskModel ara-o:OpenModel ) ] .
+
+ara-o:SpeechModel a owl:Class ;
+    rdfs:label "Speech model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:VisionModel a owl:Class ;
+    rdfs:label "Vision model"@en ;
+    rdfs:subClassOf ara-o:AIModel .
+
+ara-o:basedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "based in"@en ;
+    rdfs:domain ara-o:Organization ;
+    rdfs:range ara-o:Country .
+
+ara-o:citationCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "citation count"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:integer .
+
+ara-o:estimateConfidence a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "estimate confidence"@en ;
+    rdfs:comment "Epoch's confidence in the compute estimate: Confident, Likely, Speculative or Unknown."@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:string .
+
+ara-o:hardwareQuantity a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hardware quantity"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:integer .
+
+ara-o:hasReferencePaper a owl:ObjectProperty ;
+    rdfs:label "has reference paper"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:Publication .
+
+ara-o:manufacturedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "manufactured by"@en ;
+    rdfs:domain ara-o:Hardware ;
+    rdfs:range ara-o:Company ;
+    rdfs:subPropertyOf schema1:manufacturer .
+
+ara-o:modelName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "model name"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:string .
+
+ara-o:parameterCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "parameter count"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:decimal .
+
+ara-o:performsTask a owl:ObjectProperty ;
+    rdfs:label "performs task"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:Task .
+
+ara-o:publicationDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "publication date"@en ;
+    rdfs:comment "Aligned with dcterms:issued. Stored as xsd:dateTime (midnight) because xsd:date is not in the OWL 2 datatype map, so HermiT rejects it."@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:dateTime .
+
+ara-o:trainedWith a owl:ObjectProperty ;
+    rdfs:label "trained with"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:TrainingDataset .
+
+ara-o:trainingCostUSD2023 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "training compute cost (2023 USD)"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:decimal .
+
+ara-o:trainingDatasetSize a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "training dataset size"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:decimal .
+
+ara-o:trainingPowerDrawW a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "training power draw (W)"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:decimal .
+
+ara-o:trainingTimeHours a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "training time (hours)"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:decimal .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:isPartOf a owl:AnnotationProperty .
+
+dcterms:issued a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+schema1:url a owl:AnnotationProperty .
+
+skos:closeMatch a owl:AnnotationProperty .
+
+eli:LegalResource a owl:Class ;
+    rdfs:label "ELI legal resource"@en .
+
+ara-o:AcademicInstitution a owl:Class ;
+    rdfs:label "Academic institution"@en ;
+    rdfs:comment "Epoch category: Academia."@en .
+
+ara-o:EU_AI_Act a ara-o:Regulation ;
+    rdfs:label "Regulation (EU) 2024/1689 (Artificial Intelligence Act)"@en ;
+    schema1:url "http://data.europa.eu/eli/reg/2024/1689/oj" ;
+    owl:sameAs dbr:Artificial_Intelligence_Act,
+        wd:Q108456694 .
+
+ara-o:EU_AI_Act_Art51 a ara-o:Regulation ;
+    rdfs:label "EU AI Act, Article 51 (classification of GPAI models with systemic risk)"@en ;
+    dcterms:isPartOf ara-o:EU_AI_Act ;
+    schema1:url "http://data.europa.eu/eli/reg/2024/1689/oj" .
+
+ara-o:ExportControlledChip a owl:Class ;
+    rdfs:label "Export-controlled chip"@en ;
+    rdfs:comment "US export controls (BIS, Oct 2022; extended to A800/H800 in Oct 2023)."@en ;
+    rdfs:subClassOf ara-o:GPU ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( <http://example.org/ara/hardware/nvidia-a100> <http://example.org/ara/hardware/nvidia-a800> <http://example.org/ara/hardware/nvidia-h100> <http://example.org/ara/hardware/nvidia-h800> ) ] .
+
+ara-o:GovernmentLab a owl:Class ;
+    rdfs:label "Government lab"@en ;
+    rdfs:comment "Epoch category: Government."@en .
+
+ara-o:ResearchCollective a owl:Class ;
+    rdfs:label "Research collective"@en ;
+    rdfs:comment "Epoch category: Research collective."@en .
+
+ara-o:SystemicRiskModel a owl:Class ;
+    rdfs:label "Systemic-risk model"@en ;
+    rdfs:comment "CQ1: GPAI model presumed to have systemic risk, cumulative training compute >= 1e25 FLOP (EU AI Act Art. 51(2))."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue ara-o:EU_AI_Act_Art51 ;
+            owl:onProperty ara-o:subjectTo ] ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Restriction ;
+                        owl:onProperty ara-o:trainingComputeFLOP ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:double ;
+                                owl:withRestrictions ( [ xsd:minInclusive 1e+25 ] ) ] ] ) ] .
+
+ara-o:derivedFrom a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "derived from"@en ;
+    rdfs:comment "Lineage, direct or indirect. Transitive, so a fine-tune of a fine-tune is derived from the original base."@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:AIModel ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ara-o:developedBy a owl:ObjectProperty ;
+    rdfs:label "developed by"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:Organization ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+ara-o:hasAccessLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has access level"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:AccessLevel .
+
+ara-o:hasBaseModel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has base model"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:AIModel ;
+    rdfs:subPropertyOf ara-o:derivedFrom ;
+    owl:inverseOf ara-o:isBaseModelOf .
+
+ara-o:isBaseModelOf a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is base model of"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:AIModel .
+
+ara-o:subjectTo a owl:ObjectProperty ;
+    rdfs:label "subject to"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:Regulation .
+
+ara-o:trainedOn a owl:ObjectProperty ;
+    rdfs:label "trained on"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range ara-o:Hardware .
+
+ara-o:trainingComputeFLOP a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "training compute (FLOP)"@en ;
+    rdfs:domain ara-o:AIModel ;
+    rdfs:range xsd:double .
+
+schema1:Country a owl:Class ;
+    rdfs:label "schema.org Country"@en .
+
+schema1:Product a owl:Class ;
+    rdfs:label "schema.org Product"@en .
+
+schema1:ScholarlyArticle a owl:Class ;
+    rdfs:label "schema.org ScholarlyArticle"@en .
+
+schema1:manufacturer a owl:ObjectProperty .
+
+dcat:Dataset a owl:Class ;
+    rdfs:label "DCAT Dataset"@en .
+
+mls:Model a owl:Class ;
+    rdfs:label "ML Schema model"@en .
+
+org:Organization a owl:Class ;
+    rdfs:label "W3C Organization"@en .
+
+prov:wasAttributedTo a owl:ObjectProperty .
+
+prov:wasDerivedFrom a owl:ObjectProperty .
+
+ara-o:APIAccess a ara-o:AccessLevel ;
+    rdfs:label "API access"@en .
+
+ara-o:Company a owl:Class ;
+    rdfs:label "Company"@en ;
+    rdfs:comment "Epoch category: Industry."@en .
+
+ara-o:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:subClassOf schema1:Country .
+
+ara-o:GPU a owl:Class ;
+    rdfs:label "GPU"@en ;
+    rdfs:subClassOf ara-o:Hardware ;
+    owl:disjointWith ara-o:TPU .
+
+ara-o:HostedAccess a ara-o:AccessLevel ;
+    rdfs:label "Hosted access (no API)"@en .
+
+ara-o:LimitedAccess a ara-o:AccessLevel ;
+    rdfs:label "Limited access"@en .
+
+ara-o:OpenModel a owl:Class ;
+    rdfs:label "Open-weight model"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ara-o:AIModel [ a owl:Restriction ;
+                        owl:onProperty ara-o:hasAccessLevel ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( ara-o:OWUnrestricted ara-o:OWNonCommercial ara-o:OWRestricted ) ] ] ) ] .
+
+ara-o:Publication a owl:Class ;
+    rdfs:label "Publication"@en ;
+    rdfs:subClassOf schema1:ScholarlyArticle .
+
+ara-o:TPU a owl:Class ;
+    rdfs:label "TPU"@en ;
+    rdfs:subClassOf ara-o:Hardware .
+
+ara-o:Task a owl:Class ;
+    rdfs:label "Task"@en .
+
+ara-o:TrainingDataset a owl:Class ;
+    rdfs:label "Training dataset"@en ;
+    rdfs:subClassOf dcat:Dataset .
+
+ara-o:Unreleased a ara-o:AccessLevel ;
+    rdfs:label "Unreleased"@en .
+
+ara-o:OWNonCommercial a ara-o:AccessLevel ;
+    rdfs:label "Open weights (non-commercial)"@en .
+
+ara-o:OWRestricted a ara-o:AccessLevel ;
+    rdfs:label "Open weights (restricted use)"@en .
+
+ara-o:OWUnrestricted a ara-o:AccessLevel ;
+    rdfs:label "Open weights (unrestricted)"@en .
+
+ara-o:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:subClassOf org:Organization ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( ara-o:Company ara-o:AcademicInstitution ara-o:GovernmentLab ara-o:ResearchCollective ) ] .
+
+ara-o:Regulation a owl:Class ;
+    rdfs:label "Regulation"@en ;
+    rdfs:subClassOf eli:LegalResource .
+
+ara-o:Hardware a owl:Class ;
+    rdfs:label "Hardware"@en ;
+    rdfs:comment "Accelerator family used for training. Variants (e.g. 'NVIDIA H100 SXM5 80GB') are normalised to the chip family."@en ;
+    rdfs:subClassOf schema1:Product .
+
+ara-o:AccessLevel a owl:Class ;
+    rdfs:label "Access level"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ara-o:OWUnrestricted ara-o:OWNonCommercial ara-o:OWRestricted ara-o:APIAccess ara-o:HostedAccess ara-o:LimitedAccess ara-o:Unreleased ) ] .
+
+ara-o:AIModel a owl:Class ;
+    rdfs:label "AI model"@en ;
+    rdfs:comment "A trained machine learning model listed by Epoch AI."@en ;
+    rdfs:subClassOf mls:Model .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ara-o:AIModel ara-o:Organization ara-o:Country ara-o:Hardware ara-o:TrainingDataset ara-o:Task ara-o:AccessLevel ara-o:Publication ara-o:Regulation ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ara-o:OWUnrestricted ara-o:OWNonCommercial ara-o:OWRestricted ara-o:APIAccess ara-o:HostedAccess ara-o:LimitedAccess ara-o:Unreleased ) .
+

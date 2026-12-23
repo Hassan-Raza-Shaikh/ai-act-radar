@@ -24,6 +24,9 @@ queries/cq01..cq13.rq       the 13 competency questions (+ coverage.rq, unknown_
 app/                        FastAPI web app (race, play, build a model, graph view, LLM answer checker)
 tests/                      50 tests (pipeline + app) on a synthetic fixture (fictional models)
 out/                        generated graph, reasoning report and query results
+report/                     IEEE report: LaTeX source, refs.bib, figures and the compiled PDF
+demo/                       demo videos (ai-act-radar-demo-rubric.mp4 is the 88-second one for review)
+ui-screenshots/             screenshots of every page of the app
 ```
 
 ## Run it

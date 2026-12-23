@@ -1,0 +1,9 @@
+2026-12-23 18:40:18.080 [Classification Thread] INFO  OWLReasonerManager    ------------------------------- Running Reasoner -------------------------------
+2026-12-23 18:40:18.211 [Classification Thread] INFO  OWLReasonerManager    Pre-computing inferences:
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - class hierarchy
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - object property hierarchy
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - data property hierarchy
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - class assertions
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - object property assertions
+2026-12-23 18:40:18.212 [Classification Thread] INFO  OWLReasonerManager        - same individuals
+2026-12-23 18:43:08.219 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 170138 ms by HermiT

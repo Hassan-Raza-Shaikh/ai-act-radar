@@ -1,0 +1,28 @@
+# CQ13 for GraphDB: population and GDP of each country that develops systemic-risk models (federated: DBpedia)
+# Same question as queries/cq13.rq, with the remote part written as a subquery: GraphDB then puts
+# its country list inside the subquery, which DBpedia's Virtuoso accepts. The numbers are
+# aggregated outside, because Virtuoso rejects GraphDB's row index inside a GROUP BY.
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX dbo:   <http://dbpedia.org/ontology/>
+PREFIX dbp:   <http://dbpedia.org/property/>
+SELECT ?countryName ?models (MAX(?pop) AS ?population) (MAX(?gdpN) AS ?gdpNominal) (MAX(?gdpP) AS ?gdpPpp)
+WHERE {
+  {
+    SELECT ?countryName ?dbr (COUNT(DISTINCT ?m) AS ?models) WHERE {
+      ?m a ara-o:SystemicRiskModel ; ara-o:developedBy/ara-o:basedIn ?country .
+      ?country rdfs:label ?countryName ; owl:sameAs ?dbr .
+      FILTER(STRSTARTS(STR(?dbr), "http://dbpedia.org/resource/"))
+    } GROUP BY ?countryName ?dbr
+  }
+  SERVICE <https://dbpedia.org/sparql> {
+    SELECT ?dbr ?pop ?gdpN ?gdpP WHERE {
+      ?dbr a dbo:Country ; dbp:gdpNominal ?gdpN .
+      OPTIONAL { ?dbr dbo:populationTotal ?pop }
+      OPTIONAL { ?dbr dbp:gdpPpp ?gdpP }
+    }
+  }
+}
+GROUP BY ?countryName ?models
+ORDER BY DESC(?models)

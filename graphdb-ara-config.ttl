@@ -1,0 +1,13 @@
+# GraphDB repository "ara". Ruleset "empty" = no inference: HermiT already
+# materialised the graph, so GraphDB only stores, checks and serves it.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rep: <http://www.openrdf.org/config/repository#> .
+@prefix sr: <http://www.openrdf.org/config/repository/sail#> .
+@prefix sail: <http://www.openrdf.org/config/sail#> .
+@prefix graphdb: <http://www.ontotext.com/config/graphdb#> .
+[] a rep:Repository ; rep:repositoryID "ara" ; rdfs:label "AI Act Radar knowledge graph" ;
+   rep:repositoryImpl [ rep:repositoryType "graphdb:SailRepository" ;
+     sr:sailImpl [ sail:sailType "graphdb:Sail" ; graphdb:ruleset "empty" ;
+       graphdb:disable-sameAs "true" ; graphdb:check-for-inconsistencies "false" ;
+       graphdb:enable-context-index "false" ; graphdb:enablePredicateList "true" ;
+       graphdb:enable-literal-index "true" ; graphdb:in-memory-literal-properties "true" ] ] .

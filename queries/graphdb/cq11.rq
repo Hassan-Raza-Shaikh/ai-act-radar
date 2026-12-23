@@ -1,0 +1,27 @@
+# CQ11 for GraphDB: founding year, headquarters and parent of every organisation with a systemic-risk model (federated: Wikidata)
+# Same question as queries/cq11.rq. GraphDB sends its organisations as VALUES at the end of the
+# remote query, so the remote pattern starts with a required label triple instead of an OPTIONAL;
+# otherwise Wikidata scans every founding date first and times out.
+# Wikidata lists several founding years for Saudi Aramco; all are shown.
+PREFIX ara-o: <http://example.org/ara/ontology#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX wdt:   <http://www.wikidata.org/prop/direct/>
+SELECT ?orgName ?models (GROUP_CONCAT(DISTINCT STR(YEAR(?founded)); separator="/") AS ?founding) (SAMPLE(?hqLabel) AS ?headquarters) (SAMPLE(?parentLabel) AS ?parent)
+WHERE {
+  {
+    SELECT ?orgName ?wd (COUNT(DISTINCT ?m) AS ?models) WHERE {
+      ?m a ara-o:SystemicRiskModel ; ara-o:developedBy ?org .
+      ?org rdfs:label ?orgName ; owl:sameAs ?wd .
+      FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+    } GROUP BY ?orgName ?wd
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd rdfs:label ?wdLabel . FILTER(lang(?wdLabel) = "en")
+    OPTIONAL { ?wd wdt:P571 ?founded }
+    OPTIONAL { ?wd wdt:P159 ?hq . ?hq rdfs:label ?hqLabel . FILTER(lang(?hqLabel) = "en") }
+    OPTIONAL { ?wd wdt:P749 ?parent . ?parent rdfs:label ?parentLabel . FILTER(lang(?parentLabel) = "en") }
+  }
+}
+GROUP BY ?orgName ?models
+ORDER BY ?orgName
